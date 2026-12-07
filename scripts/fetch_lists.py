@@ -65,6 +65,9 @@ def parse(raw):
     data = json.loads(raw.split("\n", 1)[1] if raw.startswith(")]}'") else raw)
     head = data[0]
     title = head[4] if len(head) > 4 and isinstance(head[4], str) else ""
+    # Listenbeschreibung: ein weiterer Klartext im Kopf (keine IDs/Links)
+    description = next((x for i, x in enumerate(head) if i != 4 and isinstance(x, str) and " " in x.strip()
+                        and not x.startswith("http")), "")
     places = []
     for p in (head[8] if len(head) > 8 and isinstance(head[8], list) else []):
         if not isinstance(p, list) or len(p) < 3:
@@ -82,7 +85,7 @@ def parse(raw):
                 break
         places.append({"name": name.strip(), "note": note.strip(), "address": address,
                        "lat": coords[0] if coords else None, "lng": coords[1] if coords else None})
-    return title, places
+    return title, description, places
 
 
 def main():
@@ -97,11 +100,11 @@ def main():
             lid, final = list_id(entry["url"])
             _, raw = get(GETLIST.format(id=lid))
             (raw_dir / f"{lid}.txt").write_text(raw, "utf-8")
-            title, places = parse(raw)
+            title, description, places = parse(raw)
             if not places:
                 raise RuntimeError("Liste leer oder Format geändert")
             lists.append({"id": lid, "title": title or entry.get("title", f"Liste {i + 1}"), "url": entry["url"],
-                          "system": entry.get("system", ""), "speaker": entry.get("speaker", ""), "places": places})
+                          "description": description.strip(), "system": entry.get("system", ""), "speaker": entry.get("speaker", ""), "places": places})
             print(f"OK  {title!r}: {len(places)} Orte")
         except Exception as e:  # letzten Stand dieser Liste behalten
             errors += 1
