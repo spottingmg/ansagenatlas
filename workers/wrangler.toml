@@ -1,0 +1,7 @@
+name = "ansagenatlas"
+main = "worker.js"
+compatibility_date = "2026-11-01"
+
+[vars]
+REPO = "spottingmg/ansagenatlas"
+ORIGIN = "https://spottingmg.github.io"
