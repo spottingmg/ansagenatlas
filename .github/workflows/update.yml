@@ -55,6 +55,7 @@ jobs:
           cp data.json _site/ 2>/dev/null || echo '{"lists":[]}' > _site/data.json
           cp manual.json _site/ 2>/dev/null || echo '[]' > _site/manual.json
           cp config.json _site/ 2>/dev/null || echo '{"api":""}' > _site/config.json
+          cp stations.json _site/
       - uses: actions/configure-pages@v5
         with:
           enablement: true
