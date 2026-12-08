@@ -35,7 +35,15 @@ input,select,textarea{min-height:44px;padding:8px 12px;border-radius:8px;border:
 .top h1{font-size:clamp(32px,5vw,48px);font-weight:800}
 .top p{margin:8px 0 22px;max-width:62ch;color:#c9d6ff}
 .sbox{display:flex;gap:10px;flex-wrap:wrap}
-.sbox input{flex:1 1 320px;font-size:20px;min-height:56px;border:0;background:#fff;color:#101828}
+.sbox input{width:100%;font-size:20px;min-height:56px;border:0;background:#fff;color:#101828}
+.ac{flex:1 1 320px;position:relative}
+.sug{position:absolute;top:100%;left:0;right:0;z-index:1500;margin:6px 0 0;padding:6px;list-style:none;background:#fff;color:#101828;border-radius:10px;box-shadow:0 14px 34px #0008;max-height:min(360px,60vh);overflow-y:auto}
+.sug li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 12px;border-radius:7px;cursor:pointer;min-height:44px}
+.sug li.on,.sug li:hover{background:#dde6ff}
+.sug .nm{font-weight:700}.sug .nm mark{background:none;color:var(--blue);text-decoration:underline}
+.sug .tg{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+.sug .tg span{font-size:13px;white-space:nowrap;border-radius:999px;padding:1px 8px;background:#eef1f6}
+.share{margin-top:14px;background:transparent;color:#fff;border-color:#3a5bc0}
 .board{margin-top:22px;background:#06194f;border-radius:14px;box-shadow:inset 0 0 0 2px #1d3d9e,0 18px 40px #0006;padding:clamp(16px,3vw,28px);min-height:230px}
 .board .st{font-size:clamp(28px,4.5vw,44px);font-weight:800;line-height:1.05}
 .board .sub{color:#c9d6ff;margin:4px 0 16px}
@@ -53,7 +61,10 @@ input,select,textarea{min-height:44px;padding:8px 12px;border-radius:8px;border:
   <h1>Ansagen-Atlas</h1>
   <p>Bahnhof eintippen: Die Tafel zeigt, ob dort DSA, DSA+, IRIS oder IRIS+ läuft und ob noch Alisa Palmer oder schon Heiko Grauel spricht. Grundlage sind eure Google-Maps-Listen, stündlich automatisch abgeglichen.</p>
   <div class="sbox">
-    <input id="q" type="search" placeholder="z. B. Mönchengladbach Hbf" autocomplete="off" aria-label="Bahnhof suchen">
+    <div class="ac">
+      <input id="q" type="search" placeholder="z. B. Mönchengladbach Hbf" autocomplete="off" aria-label="Bahnhof suchen" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sug">
+      <ul class="sug" id="sug" role="listbox" hidden></ul>
+    </div>
     <select id="fs" aria-label="System filtern"><option value="">Alle Systeme</option><option>DSA</option><option>DSA+</option><option>IRIS</option><option>IRIS+</option><option>S-Bahn Berlin</option><option>S-Bahn Hamburg</option><option>S-Bahn München</option><option value="?">System unbekannt</option></select>
     <select id="fp" aria-label="Sprecher filtern"><option value="">Alle Sprecher</option><option>Alisa Palmer</option><option>Heiko Grauel</option><option>Alisa Palmer + Heiko Grauel</option><option>Alisa Palmer (nur Abfertigung/Zugbetrieb)</option><option value="?">Sprecher unbekannt</option></select>
   </div>
@@ -192,11 +203,16 @@ function showBoard(d){
   $('board').innerHTML = `<div class="st">${esc(d.name)}</div>
     <div class="sub">Aus: ${esc(d.lists.join(', '))} · <a href="${esc(mapsLink(d))}" target="_blank" rel="noopener">in Google Maps öffnen</a> · ${photoLink(d.name)}${d.address ? ' · ' + esc(d.address) : ''}</div>
     <div class="rows">${boardRows(d)}</div>
-    ${d.note ? `<div class="ticker">Notiz: ${esc(d.note)}</div>` : ''}`;
+    ${d.note ? `<div class="ticker">Notiz: ${esc(d.note)}</div>` : ''}
+    <button class="share" data-share="${esc(d.name)}">Link teilen</button>`;
 }
+function setURL(name){
+  try { history.replaceState(null, '', name ? '?bf=' + encodeURIComponent(name) : location.pathname); } catch (e) {}
+}
+function shareURL(name){ return location.origin + location.pathname + '?bf=' + encodeURIComponent(name); }
 function pick(name){
   const d = data.find(x => x.name === name); if (!d) return;
-  $('q').value = d.name; render();
+  hideSug(); $('q').value = d.name; render(); setURL(d.name);
   if (map && d.lat != null) map.setView([d.lat, d.lng], Math.max(map.getZoom(), 12));
   $('board').scrollIntoView({behavior:'smooth', block:'center'});
 }
@@ -251,12 +267,69 @@ function renderSources(){
     + `<p class="small mut">Letzte Änderung der Listen: ${esc(when)}</p>`;
 }
 
-document.addEventListener('click', e => { const t = e.target.closest('[data-pick]'); if (t) pick(t.dataset.pick); });
-['q','fs','fp'].forEach(id => $(id).addEventListener('input', render));
+// Vorschläge unter der Suche
+let sugIdx = -1, sugItems = [];
+function hideSug(){ $('sug').hidden = true; $('q').setAttribute('aria-expanded', 'false'); sugIdx = -1; }
+function showSug(){
+  const q = norm($('q').value);
+  if (!q) { hideSug(); return; }
+  const ws = q.split(' ');
+  sugItems = data.filter(d => matches(d) && ws.every(w => norm(d.name).includes(w)))
+    .sort((a,b) => (norm(a.name).startsWith(q) ? 0 : 1) - (norm(b.name).startsWith(q) ? 0 : 1) || a.name.localeCompare(b.name,'de'))
+    .slice(0, 10);
+  if (!sugItems.length) { hideSug(); return; }
+  const raw = $('q').value.trim();
+  $('sug').innerHTML = sugItems.map((d, i) => {
+    const n = d.name, k = n.toLowerCase().indexOf(raw.toLowerCase());
+    const nm = raw && k >= 0 ? esc(n.slice(0, k)) + '<mark>' + esc(n.slice(k, k + raw.length)) + '</mark>' + esc(n.slice(k + raw.length)) : esc(n);
+    return `<li role="option" id="sug${i}" data-pick="${esc(n)}"${i === sugIdx ? ' class="on" aria-selected="true"' : ''}><span class="nm">${nm}</span><span class="tg">${
+      sortF(d.f).map(f => `<span>${esc(lbl(f.sys))} · ${esc(short(f.spk))}</span>`).join('')}</span></li>`;
+  }).join('');
+  $('sug').hidden = false; $('q').setAttribute('aria-expanded', 'true');
+}
+function moveSug(step){
+  if ($('sug').hidden || !sugItems.length) return;
+  sugIdx = (sugIdx + step + sugItems.length) % sugItems.length;
+  $('sug').querySelectorAll('li').forEach((li, i) => { li.classList.toggle('on', i === sugIdx); li.setAttribute('aria-selected', i === sugIdx); });
+  const li = $('sug').children[sugIdx]; if (li) { li.scrollIntoView({block: 'nearest'}); $('q').setAttribute('aria-activedescendant', li.id); }
+}
+$('q').addEventListener('input', () => { sugIdx = -1; render(); showSug(); if (!$('q').value.trim()) setURL(null); });
+$('q').addEventListener('focus', showSug);
+$('q').addEventListener('keydown', e => {
+  if (e.key === 'ArrowDown') { e.preventDefault(); if ($('sug').hidden) showSug(); moveSug(1); }
+  else if (e.key === 'ArrowUp') { e.preventDefault(); moveSug(-1); }
+  else if (e.key === 'Enter') { const d = sugItems[sugIdx >= 0 ? sugIdx : 0]; if (d && !$('sug').hidden) { e.preventDefault(); pick(d.name); } }
+  else if (e.key === 'Escape') hideSug();
+});
+document.addEventListener('pointerdown', e => { if (!e.target.closest('.ac')) hideSug(); });
+
+// Link teilen
+async function share(name, btn){
+  const url = shareURL(name);
+  try {
+    if (navigator.share && matchMedia('(pointer:coarse)').matches) { await navigator.share({title: name + ' – Ansagen-Atlas', url}); return; }
+    await navigator.clipboard.writeText(url); btn.textContent = 'Link kopiert ✓';
+  } catch (e) {
+    if (e && e.name === 'AbortError') return;
+    const inp = document.createElement('input'); inp.value = url; inp.readOnly = true; inp.style.cssText = 'width:100%;margin-top:10px;color:#101828;background:#fff';
+    btn.replaceWith(inp); inp.select();
+  }
+  setTimeout(() => { if (btn.isConnected) btn.textContent = 'Link teilen'; }, 2500);
+}
+
+document.addEventListener('click', e => {
+  const s = e.target.closest('[data-share]'); if (s) { share(s.dataset.share, s); return; }
+  const t = e.target.closest('[data-pick]'); if (t) pick(t.dataset.pick);
+});
+['fs','fp'].forEach(id => $(id).addEventListener('input', () => { render(); showSug(); }));
 
 fetch('data.json?' + Date.now(), {cache: 'no-store'})
   .then(r => r.ok ? r.json() : Promise.reject(r.status))
-  .then(j => { meta = {updated: j.updated, lists: j.lists || []}; data = build(j); render(); renderSources(); })
+  .then(j => {
+    meta = {updated: j.updated, lists: j.lists || []}; data = build(j); render(); renderSources();
+    const bf = new URLSearchParams(location.search).get('bf');
+    if (bf) { const d = data.find(x => norm(x.name) === norm(bf)); if (d) pick(d.name); else { $('q').value = bf; render(); } }
+  })
   .catch(err => { render(); $('src').innerHTML = `<p class="mut">data.json konnte nicht geladen werden (${esc(err)}).</p>`; });
 }
 </script>
