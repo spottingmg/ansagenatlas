@@ -5680,6 +5680,4059 @@
      "address": "",
      "lat": 53.78358,
      "lng": 9.48424
+    },
+    {
+     "name": "Kremperheide",
+     "note": "",
+     "address": "",
+     "lat": 53.881173399999994,
+     "lng": 9.4803322
+    },
+    {
+     "name": "Krempe",
+     "note": "",
+     "address": "",
+     "lat": 53.83509,
+     "lng": 9.48219
+    },
+    {
+     "name": "Baden (Kr Verden)",
+     "note": "",
+     "address": "",
+     "lat": 53.0079384,
+     "lng": 9.0811377
+    },
+    {
+     "name": "Dernau",
+     "note": "",
+     "address": "",
+     "lat": 50.5297656,
+     "lng": 7.0416789
+    },
+    {
+     "name": "Rech",
+     "note": "",
+     "address": "",
+     "lat": 50.515299999999996,
+     "lng": 7.036344
+    },
+    {
+     "name": "Mayschoß",
+     "note": "",
+     "address": "",
+     "lat": 50.517233,
+     "lng": 7.0204629999999995
+    },
+    {
+     "name": "Ahrbrück",
+     "note": "",
+     "address": "",
+     "lat": 50.489332999999995,
+     "lng": 6.9722349999999995
+    },
+    {
+     "name": "Nieder-Wöllstadt",
+     "note": "",
+     "address": "61206 Wöllstadt",
+     "lat": 50.2801638,
+     "lng": 8.7674735
+    },
+    {
+     "name": "Menden",
+     "note": "",
+     "address": "",
+     "lat": 50.7801991,
+     "lng": 7.1497353
+    },
+    {
+     "name": "Friedrich-Wilhelms-Hütte",
+     "note": "",
+     "address": "",
+     "lat": 50.802291,
+     "lng": 7.1598089
+    },
+    {
+     "name": "Neermoor",
+     "note": "",
+     "address": "",
+     "lat": 53.305499999999995,
+     "lng": 7.43737
+    },
+    {
+     "name": "Hilchenbach Bahnhof B 508",
+     "note": "",
+     "address": "57271 Hilchenbach",
+     "lat": 50.992142799999996,
+     "lng": 8.106154499999999
+    },
+    {
+     "name": "Alsdorf",
+     "note": "",
+     "address": "",
+     "lat": 50.780885,
+     "lng": 7.8904819999999996
+    },
+    {
+     "name": "Herdorf",
+     "note": "",
+     "address": "",
+     "lat": 50.778495799999995,
+     "lng": 7.953071199999999
+    },
+    {
+     "name": "Struthütten Bf",
+     "note": "",
+     "address": "",
+     "lat": 50.78141,
+     "lng": 7.97338
+    },
+    {
+     "name": "Altenseelbach",
+     "note": "",
+     "address": "",
+     "lat": 50.783856,
+     "lng": 7.9925972
+    },
+    {
+     "name": "Oberkassel",
+     "note": "",
+     "address": "",
+     "lat": 50.715126999999995,
+     "lng": 7.1594764
+    },
+    {
+     "name": "Aßlar Bahnhof",
+     "note": "",
+     "address": "",
+     "lat": 50.588631799999995,
+     "lng": 8.4626737
+    },
+    {
+     "name": "Werdorf",
+     "note": "",
+     "address": "35614 Aßlar",
+     "lat": 50.592838799999996,
+     "lng": 8.417066799999999
+    },
+    {
+     "name": "Kierberg",
+     "note": "",
+     "address": "Kierberger Str. 158A, 50321 Brühl",
+     "lat": 50.83819,
+     "lng": 6.8883399999999995
+    },
+    {
+     "name": "Hürth-Kalscheuren",
+     "note": "",
+     "address": "Rodenkirchener Str. 1, 50354 Hürth",
+     "lat": 50.8756718,
+     "lng": 6.9098248
+    },
+    {
+     "name": "Bahnhof Kamp-Bornhofen",
+     "note": "",
+     "address": "Bahnhofstraße 10, 56341 Kamp-Bornhofen",
+     "lat": 50.227908299999996,
+     "lng": 7.618273599999999
+    },
+    {
+     "name": "Blumberg",
+     "note": "",
+     "address": "16356 Ahrensfelde",
+     "lat": 52.6051521,
+     "lng": 13.6119595
+    },
+    {
+     "name": "Stendal, Vorbahnhof",
+     "note": "",
+     "address": "39576 Stendal",
+     "lat": 52.595815599999995,
+     "lng": 11.8710674
+    },
+    {
+     "name": "Leiferde(b Gifhorn)",
+     "note": "",
+     "address": "38542 Leiferde",
+     "lat": 52.456452999999996,
+     "lng": 10.427937
+    },
+    {
+     "name": "Meinersen",
+     "note": "",
+     "address": "38536 Meinersen",
+     "lat": 52.449188,
+     "lng": 10.321114
+    },
+    {
+     "name": "Dedenhausen",
+     "note": "",
+     "address": "31311 Uetze",
+     "lat": 52.432235399999996,
+     "lng": 10.2390916
+    },
+    {
+     "name": "Wemmetsweiler Rathaus",
+     "note": "",
+     "address": "",
+     "lat": 49.369603399999995,
+     "lng": 7.085772599999999
+    },
+    {
+     "name": "Bubach",
+     "note": "",
+     "address": "",
+     "lat": 49.410865199999996,
+     "lng": 6.948597299999999
+    },
+    {
+     "name": "Mannheim-Käfertal",
+     "note": "Premium",
+     "address": "",
+     "lat": 49.5019919,
+     "lng": 8.5037217
+    },
+    {
+     "name": "Gäufelden",
+     "note": "Premium",
+     "address": "",
+     "lat": 48.559661,
+     "lng": 8.850308
+    },
+    {
+     "name": "Schliengen",
+     "note": "",
+     "address": "",
+     "lat": 47.761596999999995,
+     "lng": 7.568935
+    },
+    {
+     "name": "Dornstetten",
+     "note": "Premium",
+     "address": "",
+     "lat": 48.469635,
+     "lng": 8.5032141
+    },
+    {
+     "name": "Sulz(Neckar)",
+     "note": "",
+     "address": "",
+     "lat": 48.3666516,
+     "lng": 8.6371057
+    },
+    {
+     "name": "Bahnhaltepunkt Halbmeil",
+     "note": "",
+     "address": "",
+     "lat": 48.2907969,
+     "lng": 8.2703594
+    },
+    {
+     "name": "Hegne",
+     "note": "",
+     "address": "",
+     "lat": 47.706039,
+     "lng": 9.099566
+    },
+    {
+     "name": "Peißenberg Nord",
+     "note": "",
+     "address": "",
+     "lat": 47.8155429,
+     "lng": 11.0768233
+    },
+    {
+     "name": "Peißenberg",
+     "note": "",
+     "address": "",
+     "lat": 47.797444,
+     "lng": 11.060412399999999
+    },
+    {
+     "name": "Hohenpeißenberg",
+     "note": "",
+     "address": "",
+     "lat": 47.7890154,
+     "lng": 10.998833
+    },
+    {
+     "name": "Allersberg (Rothsee)",
+     "note": "",
+     "address": "90584 Allersberg",
+     "lat": 49.2623568,
+     "lng": 11.212286599999999
+    },
+    {
+     "name": "Marktoberdorf",
+     "note": "",
+     "address": "87616 Marktoberdorf",
+     "lat": 47.7790064,
+     "lng": 10.614474099999999
+    },
+    {
+     "name": "Peiting Nord",
+     "note": "",
+     "address": "",
+     "lat": 47.8012194,
+     "lng": 10.9269836
+    },
+    {
+     "name": "Leipheim",
+     "note": "",
+     "address": "89340 Leipheim",
+     "lat": 48.4497297,
+     "lng": 10.214627199999999
+    },
+    {
+     "name": "Gersthofen",
+     "note": "",
+     "address": "",
+     "lat": 48.4234022,
+     "lng": 10.861012599999999
+    },
+    {
+     "name": "Bopfingen",
+     "note": "",
+     "address": "",
+     "lat": 48.855152999999994,
+     "lng": 10.351707
+    },
+    {
+     "name": "Langlau",
+     "note": "",
+     "address": "",
+     "lat": 49.118742999999995,
+     "lng": 10.859352
+    },
+    {
+     "name": "Rödental Mitte",
+     "note": "",
+     "address": "",
+     "lat": 50.295781399999996,
+     "lng": 11.0506224
+    },
+    {
+     "name": "Chemnitz Süd",
+     "note": "",
+     "address": "",
+     "lat": 50.823724899999995,
+     "lng": 12.9261591
+    },
+    {
+     "name": "Flöha",
+     "note": "Premium",
+     "address": "",
+     "lat": 50.854336599999996,
+     "lng": 13.075423299999999
+    },
+    {
+     "name": "Frankenstein(Sachs)",
+     "note": "",
+     "address": "",
+     "lat": 50.902600899999996,
+     "lng": 13.2283394
+    },
+    {
+     "name": "Niesky",
+     "note": "",
+     "address": "",
+     "lat": 51.298688899999995,
+     "lng": 14.831873
+    },
+    {
+     "name": "Petershain",
+     "note": "",
+     "address": "",
+     "lat": 51.316583099999995,
+     "lng": 14.750619599999998
+    },
+    {
+     "name": "Mücka",
+     "note": "",
+     "address": "",
+     "lat": 51.319463,
+     "lng": 14.708158599999999
+    },
+    {
+     "name": "Klitten",
+     "note": "",
+     "address": "",
+     "lat": 51.3489478,
+     "lng": 14.5886508
+    },
+    {
+     "name": "Uhyst",
+     "note": "",
+     "address": "",
+     "lat": 51.362976499999995,
+     "lng": 14.5077875
+    },
+    {
+     "name": "Müllrose",
+     "note": "",
+     "address": "",
+     "lat": 52.24185,
+     "lng": 14.434168
+    },
+    {
+     "name": "Beeskow, Schneeberg Bhf",
+     "note": "",
+     "address": "",
+     "lat": 52.1645853,
+     "lng": 14.330314999999999
+    },
+    {
+     "name": "Oegeln",
+     "note": "",
+     "address": "",
+     "lat": 52.172776999999996,
+     "lng": 14.270726999999999
+    },
+    {
+     "name": "Kummersdorf (LOS)",
+     "note": "",
+     "address": "",
+     "lat": 52.27514,
+     "lng": 13.87378
+    },
+    {
+     "name": "Friedersdorf (b Königs Wusterhausen)",
+     "note": "",
+     "address": "",
+     "lat": 52.289707,
+     "lng": 13.786812
+    },
+    {
+     "name": "Laage (Meckl)",
+     "note": "",
+     "address": "",
+     "lat": 53.9191231,
+     "lng": 12.3402082
+    },
+    {
+     "name": "Rövershagen Karls Erlebnisdorf (Purkshof)",
+     "note": "",
+     "address": "",
+     "lat": 54.16,
+     "lng": 12.238299999999999
+    },
+    {
+     "name": "Bodenfelde",
+     "note": "",
+     "address": "",
+     "lat": 51.6370565,
+     "lng": 9.5614387
+    },
+    {
+     "name": "Knesebeck",
+     "note": "Premium",
+     "address": "",
+     "lat": 52.6781258,
+     "lng": 10.690616499999999
+    },
+    {
+     "name": "Wahrenholz",
+     "note": "Premium",
+     "address": "",
+     "lat": 52.608002,
+     "lng": 10.606954
+    },
+    {
+     "name": "Katharinenheerd",
+     "note": "",
+     "address": "",
+     "lat": 54.3342117,
+     "lng": 8.830760999999999
+    },
+    {
+     "name": "Süderdeich",
+     "note": "",
+     "address": "",
+     "lat": 54.2013925,
+     "lng": 8.9107734
+    },
+    {
+     "name": "Reinsbüttel",
+     "note": "",
+     "address": "",
+     "lat": 54.1810751,
+     "lng": 8.9065146
+    },
+    {
+     "name": "Büsum",
+     "note": "",
+     "address": "",
+     "lat": 54.1338947,
+     "lng": 8.867035
+    },
+    {
+     "name": "St. Goar Bahnhof",
+     "note": "",
+     "address": "56329 Sankt Goar",
+     "lat": 50.15016,
+     "lng": 7.714589999999999
+    },
+    {
+     "name": "Mainz, Mombach Bahnhof Bstg B",
+     "note": "",
+     "address": "55120 Mainz",
+     "lat": 50.0216614,
+     "lng": 8.2285534
+    },
+    {
+     "name": "Bahnhof, Bacharach",
+     "note": "",
+     "address": "55422 Bacharach",
+     "lat": 50.056512999999995,
+     "lng": 7.768923999999999
+    },
+    {
+     "name": "Sinzheim Nord",
+     "note": "",
+     "address": "76547 Sinzheim",
+     "lat": 48.7706102,
+     "lng": 8.1696206
+    },
+    {
+     "name": "Sinzheim",
+     "note": "",
+     "address": "76547 Sinzheim",
+     "lat": 48.760028999999996,
+     "lng": 8.1586072
+    },
+    {
+     "name": "Baden-Baden Rebland",
+     "note": "",
+     "address": "Rungsstraße 14, 76534 Baden-Baden",
+     "lat": 48.7338573,
+     "lng": 8.1465519
+    },
+    {
+     "name": "Bühl",
+     "note": "",
+     "address": "77815 Bühl",
+     "lat": 48.6963629,
+     "lng": 8.129568599999999
+    },
+    {
+     "name": "Kork",
+     "note": "",
+     "address": "77694 Kehl",
+     "lat": 48.570201999999995,
+     "lng": 7.8744
+    },
+    {
+     "name": "Ettlingen West",
+     "note": "",
+     "address": "76275 Ettlingen",
+     "lat": 48.947038899999995,
+     "lng": 8.3880182
+    },
+    {
+     "name": "Konstanz Petershausen",
+     "note": "",
+     "address": "78467 Konstanz",
+     "lat": 47.6740433,
+     "lng": 9.1739643
+    },
+    {
+     "name": "Bahnhof, Treis-Karden",
+     "note": "",
+     "address": "56253 Treis-Karden",
+     "lat": 50.180085999999996,
+     "lng": 7.2993999999999994
+    },
+    {
+     "name": "Brannenburg",
+     "note": "",
+     "address": "83098 Brannenburg",
+     "lat": 47.740902299999995,
+     "lng": 12.1067966
+    },
+    {
+     "name": "Bahnhof Höchst Mümling-Grumbach",
+     "note": "",
+     "address": "Im Wolfsgrund 2, 64739 Höchst im Odenwald",
+     "lat": 49.771924,
+     "lng": 8.985716
+    },
+    {
+     "name": "Bahnhof Mühltal",
+     "note": "",
+     "address": "Am bhf 4, 64367 Mühltal",
+     "lat": 49.832193399999994,
+     "lng": 8.703079299999999
+    },
+    {
+     "name": "Neckarzimmern",
+     "note": "",
+     "address": "74865 Neckarzimmern",
+     "lat": 49.3168416,
+     "lng": 9.136955
+    },
+    {
+     "name": "Bahnhof, Linz am Rhein",
+     "note": "",
+     "address": "53545 Linz am Rhein",
+     "lat": 50.56896,
+     "lng": 7.276072999999999
+    },
+    {
+     "name": "Bad Schönborn-Kronau",
+     "note": "",
+     "address": "76669 Bad Schönborn",
+     "lat": 49.219608799999996,
+     "lng": 8.6470647
+    },
+    {
+     "name": "Bahnhof Staffel",
+     "note": "Nur nach Limburg",
+     "address": "Am bhf 9, 65556 Limburg an der Lahn",
+     "lat": 50.3992739,
+     "lng": 8.0464457
+    },
+    {
+     "name": "Wasserburg (Günz)",
+     "note": "",
+     "address": "88142 Wasserburg am Bodensee",
+     "lat": 47.571625399999995,
+     "lng": 9.638791999999999
+    },
+    {
+     "name": "Offenau Bahnhof",
+     "note": "",
+     "address": "74254 Offenau",
+     "lat": 49.2463537,
+     "lng": 9.1648829
+    },
+    {
+     "name": "Maintal West",
+     "note": "",
+     "address": "63477 Maintal",
+     "lat": 50.1409285,
+     "lng": 8.8059111
+    },
+    {
+     "name": "Darmstadt-Eberstadt",
+     "note": "",
+     "address": "64297 Eberstadt",
+     "lat": 49.8142214,
+     "lng": 8.625833499999999
+    },
+    {
+     "name": "Bruchköbel Bahnhof",
+     "note": "",
+     "address": "63486 Bruchköbel",
+     "lat": 50.186310399999996,
+     "lng": 8.9202389
+    },
+    {
+     "name": "Oberbrechen",
+     "note": "",
+     "address": "65611 Brechen",
+     "lat": 50.3539135,
+     "lng": 8.189181399999999
+    },
+    {
+     "name": "Möckmühl Bahnhof",
+     "note": "",
+     "address": "74219 Möckmühl",
+     "lat": 49.3207874,
+     "lng": 9.3584319
+    },
+    {
+     "name": "Wilnsdorf-Rudersdorf",
+     "note": "",
+     "address": "57234 Wilnsdorf",
+     "lat": 50.8391472,
+     "lng": 8.1439158
+    },
+    {
+     "name": "Fronhausen (Lahn)",
+     "note": "",
+     "address": "35112 Fronhausen",
+     "lat": 50.7060611,
+     "lng": 8.6990182
+    },
+    {
+     "name": "Einsiedlerhof, Bahnhof",
+     "note": "",
+     "address": "67661 Kaiserslautern",
+     "lat": 49.43139,
+     "lng": 7.6616
+    },
+    {
+     "name": "Altenahr",
+     "note": "",
+     "address": "53505 Altenahr",
+     "lat": 50.5157169,
+     "lng": 6.9896708
+    },
+    {
+     "name": "Campingplatz Obernhof an der Lahn",
+     "note": "",
+     "address": "Am bhf, 56379 Obernhof",
+     "lat": 50.315942,
+     "lng": 7.851514
+    },
+    {
+     "name": "Karlsruhe-Mühlburg",
+     "note": "",
+     "address": "76189 Karlsruhe",
+     "lat": 49.014378,
+     "lng": 8.351471499999999
+    },
+    {
+     "name": "Ludwigshafen (KN)",
+     "note": "",
+     "address": "78351 Bodman-Ludwigshafen",
+     "lat": 47.815881999999995,
+     "lng": 9.053084
+    },
+    {
+     "name": "Überlingen Therme",
+     "note": "",
+     "address": "88662 Überlingen",
+     "lat": 47.7693452,
+     "lng": 9.1453721
+    },
+    {
+     "name": "Überlingen",
+     "note": "",
+     "address": "88662 Überlingen",
+     "lat": 47.7690352,
+     "lng": 9.1628296
+    },
+    {
+     "name": "Bahnhof Kluftern",
+     "note": "",
+     "address": "Bahnhofstraße 11, 88048 Friedrichshafen",
+     "lat": 47.6882964,
+     "lng": 9.409099
+    },
+    {
+     "name": "Uhldingen-Mühlhofen Bahnhof Fahrkarten",
+     "note": "",
+     "address": "88690 Uhldingen-Mühlhofen",
+     "lat": 47.736772699999996,
+     "lng": 9.248405199999999
+    },
+    {
+     "name": "Salem Bahnhof",
+     "note": "",
+     "address": "88682 Salem",
+     "lat": 47.758033999999995,
+     "lng": 9.296961
+    },
+    {
+     "name": "Sprendlingen, Bahnhof",
+     "note": "",
+     "address": "55576 Sprendlingen",
+     "lat": 49.859159999999996,
+     "lng": 7.98213
+    },
+    {
+     "name": "Insheim, Bahnhof",
+     "note": "",
+     "address": "76865 Insheim",
+     "lat": 49.15723,
+     "lng": 8.1516
+    },
+    {
+     "name": "Cölbe Bahnhof",
+     "note": "",
+     "address": "35091 Cölbe",
+     "lat": 50.84844,
+     "lng": 8.78647
+    },
+    {
+     "name": "Peißen",
+     "note": "",
+     "address": "06188 Landsberg",
+     "lat": 51.500741999999995,
+     "lng": 12.0595558
+    },
+    {
+     "name": "Darmstadt Südbahnhof",
+     "note": "",
+     "address": "64295 Darmstadt-West",
+     "lat": 49.855109999999996,
+     "lng": 8.6381
+    },
+    {
+     "name": "Darmstadt-Nord",
+     "note": "",
+     "address": "Darmstadt",
+     "lat": 49.8840187,
+     "lng": 8.6514922
+    },
+    {
+     "name": "Heidelberg-Kirchheim/Rohrbach",
+     "note": "",
+     "address": "69124 Heidelberg",
+     "lat": 49.3788585,
+     "lng": 8.6752621
+    },
+    {
+     "name": "Fürth-Unterfürberg",
+     "note": "",
+     "address": "",
+     "lat": 49.474871699999994,
+     "lng": 10.957289099999999
+    },
+    {
+     "name": "Lüdersdorf",
+     "note": "",
+     "address": "",
+     "lat": 53.832924399999996,
+     "lng": 10.8149027
+    },
+    {
+     "name": "Bernau am Chiemsee",
+     "note": "",
+     "address": "Lärchenstraße 21, 83233 Bernau am Chiemsee",
+     "lat": 47.8163595,
+     "lng": 12.3808185
+    },
+    {
+     "name": "Düsseldorf-Friedrichstadt",
+     "note": "",
+     "address": "40223 Düsseldorf",
+     "lat": 51.211791899999994,
+     "lng": 6.7887096
+    },
+    {
+     "name": "Oberneuland",
+     "note": "",
+     "address": "28355 Oberneuland",
+     "lat": 53.0871484,
+     "lng": 8.9375852
+    },
+    {
+     "name": "Sagehorn",
+     "note": "",
+     "address": "Schwarzer Weg 1, 28876 Oyten",
+     "lat": 53.0825289,
+     "lng": 9.010036399999999
+    },
+    {
+     "name": "Mönchengladbach-Lürrip",
+     "note": "",
+     "address": "41065 Mönchengladbach Ost",
+     "lat": 51.199529,
+     "lng": 6.4731366
+    },
+    {
+     "name": "Rommerskirchen",
+     "note": "",
+     "address": "41569 Rommerskirchen",
+     "lat": 51.039848199999994,
+     "lng": 6.700545
+    },
+    {
+     "name": "Großkorbetha",
+     "note": "",
+     "address": "Am bhf 3, 06688 Weißenfels",
+     "lat": 51.267301499999995,
+     "lng": 12.0227746
+    },
+    {
+     "name": "Anrath Bahnhof, Willich",
+     "note": "+ oder Premium…",
+     "address": "47877 Willich",
+     "lat": 51.285266,
+     "lng": 6.449688
+    },
+    {
+     "name": "Neuental-Zimmersrode Bahnhof P1",
+     "note": "",
+     "address": "Bahnhofstraße 9, 34599 Neuental",
+     "lat": 51.011977099999996,
+     "lng": 9.2253844
+    },
+    {
+     "name": "Leipzig Essener Straße",
+     "note": "",
+     "address": "04129 Leipzig",
+     "lat": 51.376357999999996,
+     "lng": 12.396987999999999
+    },
+    {
+     "name": "Bremerhaven-Lehe",
+     "note": "Premium",
+     "address": "Bürgermeister-Kirschbaum-Platz 7, 27580 Bremerhaven",
+     "lat": 53.5663919,
+     "lng": 8.6007835
+    },
+    {
+     "name": "Weiterstadt",
+     "note": "",
+     "address": "",
+     "lat": 49.909736599999995,
+     "lng": 8.5796143
+    },
+    {
+     "name": "Blankenloch",
+     "note": "Premium",
+     "address": "",
+     "lat": 49.0662905,
+     "lng": 8.464842899999999
+    },
+    {
+     "name": "Schwetzingen-Nordstadt",
+     "note": "Premium",
+     "address": "",
+     "lat": 49.3936,
+     "lng": 8.57267
+    },
+    {
+     "name": "Hagsfeld",
+     "note": "Premium",
+     "address": "",
+     "lat": 49.027520599999995,
+     "lng": 8.4538455
+    },
+    {
+     "name": "Niefern",
+     "note": "Premium",
+     "address": "75223 Niefern-Öschelbronn",
+     "lat": 48.9200711,
+     "lng": 8.769219099999999
+    },
+    {
+     "name": "Walheim(Württ)",
+     "note": "Premium",
+     "address": "74399 Walheim",
+     "lat": 49.010899099999996,
+     "lng": 9.1517666
+    },
+    {
+     "name": "Gundelsheim (Neckar)",
+     "note": "Premium",
+     "address": "74831 Gundelsheim",
+     "lat": 49.2829275,
+     "lng": 9.158208199999999
+    },
+    {
+     "name": "Bahnhof Hesseneck-Schöllenbach",
+     "note": "",
+     "address": "Ob. Siegfriedstraße 26A, 64754 Oberzent",
+     "lat": 49.5660514,
+     "lng": 9.067822399999999
+    },
+    {
+     "name": "Bahnhof Beerfelden-Hetzbach",
+     "note": "",
+     "address": "64743 Oberzent",
+     "lat": 49.594875699999996,
+     "lng": 8.9924802
+    },
+    {
+     "name": "Michelstadt Bahnhof",
+     "note": "",
+     "address": "64720 Michelstadt",
+     "lat": 49.68486,
+     "lng": 9.00145
+    },
+    {
+     "name": "Bad König-Zell Bahnhof",
+     "note": "",
+     "address": "64732 Bad König",
+     "lat": 49.719690299999996,
+     "lng": 8.9939719
+    },
+    {
+     "name": "Bad König Bahnhof",
+     "note": "",
+     "address": "64732 Bad König",
+     "lat": 49.738819299999996,
+     "lng": 9.0018995
+    },
+    {
+     "name": "Höchst (Odw.) Mümling-Grumbach Bahnhof",
+     "note": "Premium",
+     "address": "64739 Höchst im Odenwald",
+     "lat": 49.77176,
+     "lng": 8.985619999999999
+    },
+    {
+     "name": "Höchst (Odw.) Hetschbach Bahnhof",
+     "note": "Premium",
+     "address": "64739 Höchst im Odenwald",
+     "lat": 49.807719999999996,
+     "lng": 8.98313
+    },
+    {
+     "name": "Höchst (Odw.) Bahnhof",
+     "note": "Premium",
+     "address": "64739 Höchst im Odenwald",
+     "lat": 49.7945237,
+     "lng": 8.9887353
+    },
+    {
+     "name": "Groß-Umstadt-Wiebelsbach Bahnhof",
+     "note": "Premium",
+     "address": "64823 Groß-Umstadt",
+     "lat": 49.8332,
+     "lng": 8.9409
+    },
+    {
+     "name": "Geilenkirchen",
+     "note": "",
+     "address": "52511 Geilenkirchen",
+     "lat": 50.9610397,
+     "lng": 6.1245159
+    },
+    {
+     "name": "Otzberg-Lengfeld Bahnhof",
+     "note": "",
+     "address": "64853 Otzberg",
+     "lat": 49.83945,
+     "lng": 8.90274
+    },
+    {
+     "name": "Station Reinheim (Odenwald)",
+     "note": "Premium",
+     "address": "Bahnhofstraße 20, 64354 Reinheim",
+     "lat": 49.8299254,
+     "lng": 8.8364058
+    },
+    {
+     "name": "Mühltal-Nieder-Ramstadt Mühltal Bahnhof",
+     "note": "",
+     "address": "64367 Mühltal",
+     "lat": 49.8321214,
+     "lng": 8.7031066
+    },
+    {
+     "name": "Darmstadt Nord",
+     "note": "Premium",
+     "address": "64289 Darmstadt",
+     "lat": 49.8920825,
+     "lng": 8.653754
+    },
+    {
+     "name": "Elsholz",
+     "note": "",
+     "address": "14547 Beelitz",
+     "lat": 52.20415,
+     "lng": 12.95506
+    },
+    {
+     "name": "Buchholz (bei Treuenbrietzen)",
+     "note": "",
+     "address": "14547 Beelitz",
+     "lat": 52.1656955,
+     "lng": 12.9205612
+    },
+    {
+     "name": "Treuenbrietzen Süd",
+     "note": "",
+     "address": "14929 Treuenbrietzen",
+     "lat": 52.080999999999996,
+     "lng": 12.8807
+    },
+    {
+     "name": "Treuenbrietzen",
+     "note": "",
+     "address": "14929 Treuenbrietzen",
+     "lat": 52.0920188,
+     "lng": 12.857475299999999
+    },
+    {
+     "name": "Bensheim-Auerbach",
+     "note": "Premium",
+     "address": "64625 Bensheim",
+     "lat": 49.7019684,
+     "lng": 8.6132963
+    },
+    {
+     "name": "Zwingenberg",
+     "note": "Premium",
+     "address": "64673 Zwingenberg",
+     "lat": 49.725633599999995,
+     "lng": 8.6091681
+    },
+    {
+     "name": "Nackenheim, Bahnhof",
+     "note": "",
+     "address": "Im Bruhl, 55299 Nackenheim",
+     "lat": 49.918944499999995,
+     "lng": 8.3421386
+    },
+    {
+     "name": "Schwindegg",
+     "note": "",
+     "address": "84419 Schwindegg",
+     "lat": 48.2729673,
+     "lng": 12.249888799999999
+    },
+    {
+     "name": "Adendorf(Kr Lüneburg)",
+     "note": "Im Bau",
+     "address": "21365 Adendorf",
+     "lat": 53.282350199999996,
+     "lng": 10.454358899999999
+    },
+    {
+     "name": "Friedrichshafen Ost",
+     "note": "",
+     "address": "88046 Friedrichshafen",
+     "lat": 47.651620199999996,
+     "lng": 9.5019865
+    },
+    {
+     "name": "Eriskirch",
+     "note": "Premium",
+     "address": "88097 Eriskirch",
+     "lat": 47.628402,
+     "lng": 9.526672
+    },
+    {
+     "name": "Langenargen Bahnhof",
+     "note": "Premium",
+     "address": "88085 Langenargen",
+     "lat": 47.599228,
+     "lng": 9.544051999999999
+    },
+    {
+     "name": "Nonnenhorn",
+     "note": "",
+     "address": "88149 Nonnenhorn",
+     "lat": 47.575182899999994,
+     "lng": 9.612271999999999
+    },
+    {
+     "name": "Wasserburg",
+     "note": "",
+     "address": "88142 Wasserburg (Bodensee)",
+     "lat": 47.5717664,
+     "lng": 9.638909199999999
+    },
+    {
+     "name": "Nieder-Olm",
+     "note": "",
+     "address": "",
+     "lat": 49.905291399999996,
+     "lng": 8.204639
+    },
+    {
+     "name": "Wörrstadt",
+     "note": "",
+     "address": "55286 Wörrstadt",
+     "lat": 49.84625,
+     "lng": 8.114709999999999
+    },
+    {
+     "name": "Mainz-Gonsenheim",
+     "note": "",
+     "address": "55124 Gonsenheim",
+     "lat": 49.997861799999995,
+     "lng": 8.2143599
+    },
+    {
+     "name": "Laubenheim, Bahnhof",
+     "note": "Premium",
+     "address": "55130 Laubenheim",
+     "lat": 49.9612051,
+     "lng": 8.313980599999999
+    },
+    {
+     "name": "Mainz-Waggonfabrik",
+     "note": "",
+     "address": "55122 Mainz",
+     "lat": 50.0150504,
+     "lng": 8.2354795
+    },
+    {
+     "name": "Guntersblum",
+     "note": "Premium",
+     "address": "67583 Guntersblum",
+     "lat": 49.7915247,
+     "lng": 8.3512252
+    },
+    {
+     "name": "Nierstein",
+     "note": "Premium",
+     "address": "55283 Nierstein",
+     "lat": 49.8722594,
+     "lng": 8.342861899999999
+    },
+    {
+     "name": "Dienheim",
+     "note": "",
+     "address": "55276 Dienheim",
+     "lat": 49.8415131,
+     "lng": 8.3571089
+    },
+    {
+     "name": "Alsheim",
+     "note": "Premium",
+     "address": "67577 Alsheim",
+     "lat": 49.7653088,
+     "lng": 8.3425201
+    },
+    {
+     "name": "Mettenheim",
+     "note": "",
+     "address": "67582 Mettenheim",
+     "lat": 49.7397622,
+     "lng": 8.3340455
+    },
+    {
+     "name": "Osthofen",
+     "note": "Premium",
+     "address": "67574 Osthofen",
+     "lat": 49.7054111,
+     "lng": 8.3260981
+    },
+    {
+     "name": "Kirchweyhe(Weyhe)",
+     "note": "",
+     "address": "",
+     "lat": 52.9839352,
+     "lng": 8.8473243
+    },
+    {
+     "name": "Großenhain Cottbuser",
+     "note": "",
+     "address": "",
+     "lat": 51.2916746,
+     "lng": 13.5241843
+    },
+    {
+     "name": "Kronskamp",
+     "note": "",
+     "address": "",
+     "lat": 53.9335221,
+     "lng": 12.3152072
+    },
+    {
+     "name": "Gundersheim",
+     "note": "",
+     "address": "",
+     "lat": 49.6902098,
+     "lng": 8.1965339
+    },
+    {
+     "name": "Worms-Pfeddersheim",
+     "note": "",
+     "address": "",
+     "lat": 49.634809999999995,
+     "lng": 8.2800748
+    },
+    {
+     "name": "Monsheim, Bahnhof",
+     "note": "Premium",
+     "address": "",
+     "lat": 49.6334964,
+     "lng": 8.2078932
+    },
+    {
+     "name": "Nieder Flörsheim-Dalsheim",
+     "note": "",
+     "address": "",
+     "lat": 49.6570311,
+     "lng": 8.2044745
+    },
+    {
+     "name": "Alzey Süd",
+     "note": "",
+     "address": "",
+     "lat": 49.738133999999995,
+     "lng": 8.118732
+    },
+    {
+     "name": "Wallertheim",
+     "note": "",
+     "address": "",
+     "lat": 49.832648,
+     "lng": 8.049458
+    },
+    {
+     "name": "Gau Bickelheim",
+     "note": "",
+     "address": "",
+     "lat": 49.840292,
+     "lng": 8.020291
+    },
+    {
+     "name": "Sprendlingen",
+     "note": "",
+     "address": "",
+     "lat": 49.858912499999995,
+     "lng": 7.9821519
+    },
+    {
+     "name": "Neustadt(Weinstr) Süd",
+     "note": "",
+     "address": "",
+     "lat": 49.341616099999996,
+     "lng": 8.1571719
+    },
+    {
+     "name": "Knöringen-Essingen",
+     "note": "",
+     "address": "",
+     "lat": 49.2372692,
+     "lng": 8.1481111
+    },
+    {
+     "name": "Landau (Pfalz) West",
+     "note": "",
+     "address": "",
+     "lat": 49.195747999999995,
+     "lng": 8.107052
+    },
+    {
+     "name": "Albersweiler (Pfalz)",
+     "note": "",
+     "address": "",
+     "lat": 49.2185713,
+     "lng": 8.0242428
+    },
+    {
+     "name": "Annweiler am Trifels",
+     "note": "",
+     "address": "",
+     "lat": 49.205257599999996,
+     "lng": 7.966219799999999
+    },
+    {
+     "name": "Annweiler-Sarnstall",
+     "note": "",
+     "address": "",
+     "lat": 49.2087095,
+     "lng": 7.9372013
+    },
+    {
+     "name": "Rinnthal",
+     "note": "",
+     "address": "",
+     "lat": 49.217075,
+     "lng": 7.927918
+    },
+    {
+     "name": "Wilgartswiesen",
+     "note": "",
+     "address": "",
+     "lat": 49.209198099999995,
+     "lng": 7.882750499999999
+    },
+    {
+     "name": "Nagold",
+     "note": "",
+     "address": "",
+     "lat": 48.5558633,
+     "lng": 8.727688299999999
+    },
+    {
+     "name": "Hochdorf (b Horb)",
+     "note": "",
+     "address": "",
+     "lat": 48.4824397,
+     "lng": 8.7230248
+    },
+    {
+     "name": "Monbach-Neuhausen",
+     "note": "",
+     "address": "",
+     "lat": 48.7991616,
+     "lng": 8.7284463
+    },
+    {
+     "name": "Bad Neuenahr",
+     "note": "",
+     "address": "",
+     "lat": 50.5475278,
+     "lng": 7.1440594
+    },
+    {
+     "name": "Darmstadt Süd",
+     "note": "",
+     "address": "",
+     "lat": 49.8555409,
+     "lng": 8.636757
+    },
+    {
+     "name": "Auggen",
+     "note": "",
+     "address": "",
+     "lat": 47.789943799999996,
+     "lng": 7.586779699999999
+    },
+    {
+     "name": "Müllheim im Markgräflerland",
+     "note": "",
+     "address": "",
+     "lat": 47.8103602,
+     "lng": 7.5999782
+    },
+    {
+     "name": "Plessa",
+     "note": "",
+     "address": "",
+     "lat": 51.4709514,
+     "lng": 13.616583199999999
+    },
+    {
+     "name": "Elsterwerda-Biehla",
+     "note": "",
+     "address": "",
+     "lat": 51.4721699,
+     "lng": 13.518367999999999
+    },
+    {
+     "name": "Walsrode",
+     "note": "Zukunfstsbahnhof",
+     "address": "",
+     "lat": 52.8647621,
+     "lng": 9.6007179
+    },
+    {
+     "name": "Visselhövede",
+     "note": "Zukunftsbahnhof",
+     "address": "",
+     "lat": 52.980109999999996,
+     "lng": 9.56662
+    },
+    {
+     "name": "Bobitz",
+     "note": "",
+     "address": "",
+     "lat": 53.804499199999995,
+     "lng": 11.3626981
+    },
+    {
+     "name": "Grevesmühlen",
+     "note": "",
+     "address": "",
+     "lat": 53.857399,
+     "lng": 11.1847879
+    },
+    {
+     "name": "Grieben Bahnhof",
+     "note": "",
+     "address": "",
+     "lat": 53.851551,
+     "lng": 11.068311
+    },
+    {
+     "name": "Mainz-Mombach",
+     "note": "",
+     "address": "",
+     "lat": 50.022769999999994,
+     "lng": 8.22973
+    },
+    {
+     "name": "Mayen Ost",
+     "note": "Premium",
+     "address": "",
+     "lat": 50.329407499999995,
+     "lng": 7.2386691999999995
+    },
+    {
+     "name": "Roßtal-Wegbrücke",
+     "note": "",
+     "address": "",
+     "lat": 49.394994,
+     "lng": 10.8857653
+    },
+    {
+     "name": "Neuhof (b Zossen)",
+     "note": "",
+     "address": "",
+     "lat": 52.1395701,
+     "lng": 13.4794187
+    },
+    {
+     "name": "Zossen",
+     "note": "",
+     "address": "",
+     "lat": 52.2190489,
+     "lng": 13.438998199999999
+    },
+    {
+     "name": "Soltau",
+     "note": "Premium",
+     "address": "",
+     "lat": 52.982974999999996,
+     "lng": 9.8314513
+    },
+    {
+     "name": "Blankenburg (Harz)",
+     "note": "",
+     "address": "",
+     "lat": 51.7961561,
+     "lng": 10.960566199999999
+    },
+    {
+     "name": "Bahnhof TU-Lichtwiese",
+     "note": "",
+     "address": "",
+     "lat": 49.8608422,
+     "lng": 8.6875773
+    },
+    {
+     "name": "Bedburg-Hau Bahnhof",
+     "note": "",
+     "address": "",
+     "lat": 51.758052,
+     "lng": 6.1734789999999995
+    },
+    {
+     "name": "Wesel Feldmark",
+     "note": "",
+     "address": "",
+     "lat": 51.676665899999996,
+     "lng": 6.6164016
+    },
+    {
+     "name": "Hasbergen",
+     "note": "",
+     "address": "",
+     "lat": 52.2418006,
+     "lng": 7.9534213
+    },
+    {
+     "name": "Ibbenbüren",
+     "note": "Premium",
+     "address": "",
+     "lat": 52.2769234,
+     "lng": 7.7215146
+    },
+    {
+     "name": "Westerhausen",
+     "note": "",
+     "address": "",
+     "lat": 52.2360171,
+     "lng": 8.279149
+    },
+    {
+     "name": "Wissingen",
+     "note": "",
+     "address": "",
+     "lat": 52.258306,
+     "lng": 8.20483
+    },
+    {
+     "name": "Kleve",
+     "note": "",
+     "address": "",
+     "lat": 51.789567899999994,
+     "lng": 6.1462239
+    },
+    {
+     "name": "Chorin Bahnhof",
+     "note": "",
+     "address": "",
+     "lat": 52.9035209,
+     "lng": 13.869762999999999
+    },
+    {
+     "name": "Joachimsthal Kaiserbahnhof",
+     "note": "",
+     "address": "",
+     "lat": 52.96404,
+     "lng": 13.75503
+    },
+    {
+     "name": "Golzow",
+     "note": "",
+     "address": "",
+     "lat": 52.9140606,
+     "lng": 13.826808999999999
+    },
+    {
+     "name": "Oschersleben (Bode)",
+     "note": "",
+     "address": "",
+     "lat": 52.030852599999996,
+     "lng": 11.2262527
+    },
+    {
+     "name": "Münchehof(Harz)",
+     "note": "",
+     "address": "",
+     "lat": 51.848569999999995,
+     "lng": 10.18871
+    },
+    {
+     "name": "St. Goarshausen",
+     "note": "",
+     "address": "",
+     "lat": 50.1558527,
+     "lng": 7.714162999999999
+    },
+    {
+     "name": "Zweibrücken Hbf",
+     "note": "",
+     "address": "",
+     "lat": 49.246804999999995,
+     "lng": 7.356643
+    },
+    {
+     "name": "Herten-Westerholt",
+     "note": "",
+     "address": "",
+     "lat": 51.602118999999995,
+     "lng": 7.082377999999999
+    },
+    {
+     "name": "Uffenheim",
+     "note": "",
+     "address": "",
+     "lat": 49.5511425,
+     "lng": 10.2425949
+    },
+    {
+     "name": "Burgbernheim-Wildbad",
+     "note": "",
+     "address": "",
+     "lat": 49.443293999999995,
+     "lng": 10.312317
+    },
+    {
+     "name": "Oberdachstetten",
+     "note": "",
+     "address": "",
+     "lat": 49.418148599999995,
+     "lng": 10.422883299999999
+    },
+    {
+     "name": "Hirschaid Bahnhof",
+     "note": "",
+     "address": "",
+     "lat": 49.819592,
+     "lng": 10.991067
+    },
+    {
+     "name": "Haßfurt Bahnhof",
+     "note": "",
+     "address": "",
+     "lat": 50.033322999999996,
+     "lng": 10.509998
+    },
+    {
+     "name": "Offenau",
+     "note": "",
+     "address": "",
+     "lat": 49.2461759,
+     "lng": 9.1655109
+    },
+    {
+     "name": "Willebadessen",
+     "note": "",
+     "address": "",
+     "lat": 51.62213,
+     "lng": 9.011709999999999
+    },
+    {
+     "name": "Hofgeismar",
+     "note": "Premium",
+     "address": "",
+     "lat": 51.4992003,
+     "lng": 9.395500499999999
+    },
+    {
+     "name": "Grebenstein",
+     "note": "",
+     "address": "",
+     "lat": 51.4474848,
+     "lng": 9.419941099999999
+    },
+    {
+     "name": "Immenhausen (Hess)",
+     "note": "",
+     "address": "",
+     "lat": 51.42708,
+     "lng": 9.46444
+    },
+    {
+     "name": "Espenau-Mönchehof Bahnhof",
+     "note": "",
+     "address": "",
+     "lat": 51.390834,
+     "lng": 9.455623
+    },
+    {
+     "name": "Vellmar-Osterberg/EKZ",
+     "note": "",
+     "address": "",
+     "lat": 51.3541105,
+     "lng": 9.460863699999999
+    },
+    {
+     "name": "Stolberg(Rheinl)",
+     "note": "",
+     "address": "",
+     "lat": 50.7942301,
+     "lng": 6.2188263
+    },
+    {
+     "name": "Moers",
+     "note": "",
+     "address": "47443 Moers",
+     "lat": 51.451003299999996,
+     "lng": 6.6414674
+    },
+    {
+     "name": "Bahnhof Oerlinghausen",
+     "note": "",
+     "address": "",
+     "lat": 51.978258499999995,
+     "lng": 8.6674464
+    },
+    {
+     "name": "Wolfenbüttel Bahnhof",
+     "note": "",
+     "address": "38300 Wolfenbüttel",
+     "lat": 52.159169999999996,
+     "lng": 10.5322
+    },
+    {
+     "name": "Wörth (Isar)",
+     "note": "",
+     "address": "",
+     "lat": 48.6240106,
+     "lng": 12.333157799999999
+    },
+    {
+     "name": "Heimersheim/Lohrsdorf",
+     "note": "",
+     "address": "",
+     "lat": 50.5474119,
+     "lng": 7.1757874
+    },
+    {
+     "name": "Großburgwedel",
+     "note": "",
+     "address": "30938 Burgwedel",
+     "lat": 52.506356399999994,
+     "lng": 9.8574001
+    },
+    {
+     "name": "Marienau(Coppenbrügge)",
+     "note": "",
+     "address": "31863 Coppenbrügge",
+     "lat": 52.104949999999995,
+     "lng": 9.572554
+    },
+    {
+     "name": "Halle-Silberhöhe",
+     "note": "",
+     "address": "06130 Halle (Saale)",
+     "lat": 51.4455986,
+     "lng": 11.9662017
+    },
+    {
+     "name": "Feucht Ost",
+     "note": "",
+     "address": "",
+     "lat": 49.376121499999996,
+     "lng": 11.2204661
+    },
+    {
+     "name": "Mimberg",
+     "note": "",
+     "address": "",
+     "lat": 49.352868199999996,
+     "lng": 11.274054099999999
+    },
+    {
+     "name": "Oberferrieden",
+     "note": "",
+     "address": "",
+     "lat": 49.3314111,
+     "lng": 11.3332714
+    },
+    {
+     "name": "Postbauer-Heng",
+     "note": "",
+     "address": "",
+     "lat": 49.3084828,
+     "lng": 11.358499
+    },
+    {
+     "name": "Pölling",
+     "note": "",
+     "address": "",
+     "lat": 49.288603699999996,
+     "lng": 11.4127821
+    },
+    {
+     "name": "Mausheim",
+     "note": "",
+     "address": "",
+     "lat": 49.1198554,
+     "lng": 11.7687178
+    },
+    {
+     "name": "Reuth(b Erbendorf)",
+     "note": "",
+     "address": "",
+     "lat": 49.840039,
+     "lng": 12.118438
+    },
+    {
+     "name": "Bad Münstereifel Bf",
+     "note": "",
+     "address": "53902 Bad Münstereifel",
+     "lat": 50.559195599999995,
+     "lng": 6.7643292
+    },
+    {
+     "name": "Haidenaab-Göppmannsbühl",
+     "note": "",
+     "address": "",
+     "lat": 49.885658899999996,
+     "lng": 11.820076499999999
+    },
+    {
+     "name": "Kirchenlaibach",
+     "note": "",
+     "address": "",
+     "lat": 49.870247199999994,
+     "lng": 11.7763853
+    },
+    {
+     "name": "Fürth-Burgfarrnbach",
+     "note": "",
+     "address": "",
+     "lat": 49.4908783,
+     "lng": 10.9234326
+    },
+    {
+     "name": "Puschendorf",
+     "note": "",
+     "address": "",
+     "lat": 49.520762,
+     "lng": 10.828177
+    },
+    {
+     "name": "Hagenbüchach",
+     "note": "",
+     "address": "",
+     "lat": 49.5364195,
+     "lng": 10.767424799999999
+    },
+    {
+     "name": "Emskirchen",
+     "note": "",
+     "address": "",
+     "lat": 49.5548587,
+     "lng": 10.7098151
+    },
+    {
+     "name": "Neustadt (Aisch) Mitte",
+     "note": "",
+     "address": "",
+     "lat": 49.5742383,
+     "lng": 10.6097285
+    },
+    {
+     "name": "Markt Bibart",
+     "note": "",
+     "address": "",
+     "lat": 49.6458814,
+     "lng": 10.4256373
+    },
+    {
+     "name": "Langenprozelten",
+     "note": "",
+     "address": "",
+     "lat": 50.061634,
+     "lng": 9.6609228
+    },
+    {
+     "name": "Laufach",
+     "note": "",
+     "address": "",
+     "lat": 50.01067,
+     "lng": 9.277692
+    },
+    {
+     "name": "Bad Salzuflen-Sylbach Bahnhof",
+     "note": "",
+     "address": "",
+     "lat": 52.026517999999996,
+     "lng": 8.765232
+    },
+    {
+     "name": "Bürstadt (Ried)",
+     "note": "Nur Gleis 1&2 oben",
+     "address": "",
+     "lat": 49.645592,
+     "lng": 8.4586385
+    },
+    {
+     "name": "Altenbamberg",
+     "note": "",
+     "address": "",
+     "lat": 49.7868096,
+     "lng": 7.8308743
+    },
+    {
+     "name": "Buchbrunn-Mainstockheim",
+     "note": "",
+     "address": "",
+     "lat": 49.7628468,
+     "lng": 10.1455694
+    },
+    {
+     "name": "Dettelbach Bahnhof",
+     "note": "",
+     "address": "",
+     "lat": 49.787509199999995,
+     "lng": 10.0909389
+    },
+    {
+     "name": "Retzbach-Zellingen",
+     "note": "",
+     "address": "",
+     "lat": 49.9054716,
+     "lng": 9.813954599999999
+    },
+    {
+     "name": "Lenglern",
+     "note": "",
+     "address": "",
+     "lat": 51.588428,
+     "lng": 9.871195
+    },
+    {
+     "name": "Dinslaken",
+     "note": "",
+     "address": "",
+     "lat": 51.5671894,
+     "lng": 6.7378317
+    },
+    {
+     "name": "Dortmund-Aplerbeck Süd",
+     "note": "",
+     "address": "",
+     "lat": 51.484418,
+     "lng": 7.5500403
+    },
+    {
+     "name": "Darmstadt-Wixhausen",
+     "note": "",
+     "address": "",
+     "lat": 49.9308838,
+     "lng": 8.6477153
+    },
+    {
+     "name": "Dietesheim",
+     "note": "",
+     "address": "",
+     "lat": 50.1204557,
+     "lng": 8.8584905
+    },
+    {
+     "name": "Bahnhof, Heppenheim (Bergstraße)",
+     "note": "",
+     "address": "",
+     "lat": 49.641227,
+     "lng": 8.634013999999999
+    },
+    {
+     "name": "Bruchköbel",
+     "note": "",
+     "address": "",
+     "lat": 50.1861755,
+     "lng": 8.9195789
+    },
+    {
+     "name": "Kassel-Oberzwehren",
+     "note": "Premium",
+     "address": "",
+     "lat": 51.27635,
+     "lng": 9.45403
+    },
+    {
+     "name": "Ludwigsfelde-Struveshof",
+     "note": "",
+     "address": "",
+     "lat": 52.3172618,
+     "lng": 13.2320163
+    },
+    {
+     "name": "Perl",
+     "note": "",
+     "address": "Bahnhofstraße 113, 66706 Perl",
+     "lat": 49.4731646,
+     "lng": 6.3695186999999995
+    },
+    {
+     "name": "Kreuzberg",
+     "note": "",
+     "address": "",
+     "lat": 50.506442,
+     "lng": 6.9785569999999995
+    },
+    {
+     "name": "Hochdahl",
+     "note": "Premium",
+     "address": "",
+     "lat": 51.218789699999995,
+     "lng": 6.9442552
+    },
+    {
+     "name": "Welgesheim-Zotzenheim",
+     "note": "",
+     "address": "",
+     "lat": 49.878575,
+     "lng": 7.956652999999999
+    },
+    {
+     "name": "Lauchringen West",
+     "note": "",
+     "address": "",
+     "lat": 47.6327699,
+     "lng": 8.3081215
+    },
+    {
+     "name": "Wangen (Allgäu)",
+     "note": "",
+     "address": "",
+     "lat": 47.689020799999994,
+     "lng": 9.8307776
+    },
+    {
+     "name": "Sulzberg",
+     "note": "",
+     "address": "",
+     "lat": 47.675154299999996,
+     "lng": 10.3632982
+    },
+    {
+     "name": "St. Mang",
+     "note": "",
+     "address": "",
+     "lat": 47.7087195,
+     "lng": 10.3255109
+    },
+    {
+     "name": "Hoppingen",
+     "note": "",
+     "address": "",
+     "lat": 48.803816999999995,
+     "lng": 10.653198
+    },
+    {
+     "name": "Nördlingen",
+     "note": "",
+     "address": "",
+     "lat": 48.8506442,
+     "lng": 10.497707499999999
+    },
+    {
+     "name": "Trochtelfingen (b Bopfingen)",
+     "note": "Premium",
+     "address": "",
+     "lat": 48.8383873,
+     "lng": 10.401872299999999
+    },
+    {
+     "name": "Merklingen",
+     "note": "",
+     "address": "",
+     "lat": 48.521159999999995,
+     "lng": 9.740877
+    },
+    {
+     "name": "Grünsfeld",
+     "note": "",
+     "address": "",
+     "lat": 49.6049856,
+     "lng": 9.7453709
+    },
+    {
+     "name": "Iphofen",
+     "note": "",
+     "address": "",
+     "lat": 49.6967974,
+     "lng": 10.2551472
+    },
+    {
+     "name": "Heigenbrücken",
+     "note": "",
+     "address": "",
+     "lat": 50.0224836,
+     "lng": 9.3811988
+    },
+    {
+     "name": "Breitungen(Werra)",
+     "note": "",
+     "address": "",
+     "lat": 50.7524564,
+     "lng": 10.322336
+    },
+    {
+     "name": "Bad Salzungen",
+     "note": "",
+     "address": "",
+     "lat": 50.8151765,
+     "lng": 10.230561999999999
+    },
+    {
+     "name": "Coburg-Beiersdorf",
+     "note": "",
+     "address": "",
+     "lat": 50.286469999999994,
+     "lng": 10.93112
+    },
+    {
+     "name": "Geraberg",
+     "note": "",
+     "address": "",
+     "lat": 50.715593,
+     "lng": 10.857194
+    },
+    {
+     "name": "Waltershausen",
+     "note": "",
+     "address": "",
+     "lat": 50.900762,
+     "lng": 10.563699999999999
+    },
+    {
+     "name": "Waltershausen Schnepfenthal",
+     "note": "",
+     "address": "",
+     "lat": 50.883846,
+     "lng": 10.576098
+    },
+    {
+     "name": "Blankenstein (Saale)",
+     "note": "",
+     "address": "",
+     "lat": 50.401264499999996,
+     "lng": 11.697852099999999
+    },
+    {
+     "name": "Untersteinach(b Stadtsteinach)",
+     "note": "",
+     "address": "",
+     "lat": 50.1299657,
+     "lng": 11.528153
+    },
+    {
+     "name": "Oberkotzau",
+     "note": "",
+     "address": "",
+     "lat": 50.2662884,
+     "lng": 11.9321825
+    },
+    {
+     "name": "Nassau (Erzgeb)",
+     "note": "",
+     "address": "",
+     "lat": 50.769603499999995,
+     "lng": 13.4857696
+    },
+    {
+     "name": "Gröditz (Riesa)",
+     "note": "",
+     "address": "",
+     "lat": 51.411468,
+     "lng": 13.439542
+    },
+    {
+     "name": "Ortrand",
+     "note": "",
+     "address": "",
+     "lat": 51.37339,
+     "lng": 13.76471
+    },
+    {
+     "name": "Pulsnitz Süd",
+     "note": "",
+     "address": "",
+     "lat": 51.1797331,
+     "lng": 14.007718599999999
+    },
+    {
+     "name": "Lohsa",
+     "note": "",
+     "address": "",
+     "lat": 51.3741681,
+     "lng": 14.4041494
+    },
+    {
+     "name": "Jänschwalde",
+     "note": "",
+     "address": "",
+     "lat": 51.866395399999995,
+     "lng": 14.500789999999999
+    },
+    {
+     "name": "Frankfurt (Oder), Helenesee Bhf",
+     "note": "",
+     "address": "",
+     "lat": 52.279706,
+     "lng": 14.479360999999999
+    },
+    {
+     "name": "Mixdorf",
+     "note": "",
+     "address": "",
+     "lat": 52.197310599999994,
+     "lng": 14.394261
+    },
+    {
+     "name": "Beeskow",
+     "note": "",
+     "address": "",
+     "lat": 52.1775655,
+     "lng": 14.2510526
+    },
+    {
+     "name": "Lindenberg (Mark)",
+     "note": "",
+     "address": "",
+     "lat": 52.204055499999996,
+     "lng": 14.114092099999999
+    },
+    {
+     "name": "Wendisch Rietz",
+     "note": "",
+     "address": "",
+     "lat": 52.2068684,
+     "lng": 14.0094906
+    },
+    {
+     "name": "Storkow, Hubertushöhe Bhf",
+     "note": "",
+     "address": "",
+     "lat": 52.234089999999995,
+     "lng": 13.96497
+    },
+    {
+     "name": "Storkow (Mark)",
+     "note": "",
+     "address": "",
+     "lat": 52.2517901,
+     "lng": 13.921032199999999
+    },
+    {
+     "name": "Zernsdorf",
+     "note": "",
+     "address": "",
+     "lat": 52.2993141,
+     "lng": 13.6934305
+    },
+    {
+     "name": "Stendal Hochschule",
+     "note": "",
+     "address": "",
+     "lat": 52.616234,
+     "lng": 11.848369
+    },
+    {
+     "name": "Braunschweig-Gliesmarode",
+     "note": "",
+     "address": "",
+     "lat": 52.2757352,
+     "lng": 10.5515711
+    },
+    {
+     "name": "Beyendorf Bahnhof",
+     "note": "",
+     "address": "",
+     "lat": 52.0606478,
+     "lng": 11.6309387
+    },
+    {
+     "name": "Merseburg Bergmannsring",
+     "note": "",
+     "address": "",
+     "lat": 51.337371,
+     "lng": 11.989651
+    },
+    {
+     "name": "Braunsbedra Pfännerhall",
+     "note": "",
+     "address": "",
+     "lat": 51.289966,
+     "lng": 11.902683
+    },
+    {
+     "name": "Krumpa",
+     "note": "",
+     "address": "",
+     "lat": 51.289437,
+     "lng": 11.854636
+    },
+    {
+     "name": "Mücheln (Geiseltal) - Stadt",
+     "note": "",
+     "address": "",
+     "lat": 51.303855,
+     "lng": 11.813771
+    },
+    {
+     "name": "Balgstädt",
+     "note": "",
+     "address": "",
+     "lat": 51.208295,
+     "lng": 11.738453999999999
+    },
+    {
+     "name": "Bayerisch Gmain",
+     "note": "",
+     "address": "",
+     "lat": 47.720263499999994,
+     "lng": 12.8951935
+    },
+    {
+     "name": "Nebra",
+     "note": "",
+     "address": "",
+     "lat": 51.283363699999995,
+     "lng": 11.57031
+    },
+    {
+     "name": "Nemsdorf-Göhrendorf",
+     "note": "",
+     "address": "",
+     "lat": 51.3578219,
+     "lng": 11.660753399999999
+    },
+    {
+     "name": "Querfurt",
+     "note": "",
+     "address": "",
+     "lat": 51.386919,
+     "lng": 11.603696999999999
+    },
+    {
+     "name": "Oeventrop",
+     "note": "",
+     "address": "",
+     "lat": 51.392019999999995,
+     "lng": 8.132081
+    },
+    {
+     "name": "Sondern",
+     "note": "",
+     "address": "",
+     "lat": 51.073049999999995,
+     "lng": 7.84258
+    },
+    {
+     "name": "Marienheide Bf",
+     "note": "",
+     "address": "",
+     "lat": 51.080770799999996,
+     "lng": 7.5318038
+    },
+    {
+     "name": "Essen Hauptbahnhof",
+     "note": "Nur Anzeige",
+     "address": "",
+     "lat": 51.45136,
+     "lng": 7.01479
+    },
+    {
+     "name": "Wesselburen",
+     "note": "",
+     "address": "25764 Wesselburen",
+     "lat": 54.207179,
+     "lng": 8.932718
+    },
+    {
+     "name": "Papenburg (Ems)",
+     "note": "",
+     "address": "26871 Papenburg",
+     "lat": 53.090317899999995,
+     "lng": 7.387518999999999
+    },
+    {
+     "name": "Friedberg",
+     "note": "",
+     "address": "",
+     "lat": 50.3327775,
+     "lng": 8.760375999999999
+    },
+    {
+     "name": "Mühlhausen",
+     "note": "",
+     "address": "",
+     "lat": 51.209108199999996,
+     "lng": 10.4739092
+    },
+    {
+     "name": "Hedemünden",
+     "note": "",
+     "address": "",
+     "lat": 51.3920007,
+     "lng": 9.7619661
+    },
+    {
+     "name": "Baunatal-Guntershausen Bahnhof",
+     "note": "",
+     "address": "",
+     "lat": 51.229959099999995,
+     "lng": 9.467115999999999
+    },
+    {
+     "name": "Edermünde-Grifte",
+     "note": "",
+     "address": "",
+     "lat": 51.2094275,
+     "lng": 9.4494606
+    },
+    {
+     "name": "Felsberg-Wolfershausen",
+     "note": "",
+     "address": "",
+     "lat": 51.1865216,
+     "lng": 9.4499395
+    },
+    {
+     "name": "Felsberg-Altenbrunslar",
+     "note": "",
+     "address": "",
+     "lat": 51.165226999999994,
+     "lng": 9.445462
+    },
+    {
+     "name": "Baunatal-Rengershausen",
+     "note": "",
+     "address": "",
+     "lat": 51.254976,
+     "lng": 9.4685562
+    },
+    {
+     "name": "Felsberg-Gensungen",
+     "note": "",
+     "address": "",
+     "lat": 51.1312818,
+     "lng": 9.4355706
+    },
+    {
+     "name": "Schwalmstadt-Wiera",
+     "note": "",
+     "address": "",
+     "lat": 50.8815774,
+     "lng": 9.1361708
+    },
+    {
+     "name": "Rottendorf",
+     "note": "",
+     "address": "",
+     "lat": 49.792187999999996,
+     "lng": 10.029079999999999
+    },
+    {
+     "name": "Cölbe",
+     "note": "",
+     "address": "",
+     "lat": 50.8483166,
+     "lng": 8.787683999999999
+    },
+    {
+     "name": "Lauchhammer",
+     "note": "",
+     "address": "",
+     "lat": 51.474568999999995,
+     "lng": 13.743241999999999
+    },
+    {
+     "name": "Peitz Ost",
+     "note": "",
+     "address": "",
+     "lat": 51.8440498,
+     "lng": 14.4490681
+    },
+    {
+     "name": "Cottbus - Sandow",
+     "note": "",
+     "address": "",
+     "lat": 51.7554362,
+     "lng": 14.3540649
+    },
+    {
+     "name": "Möckmühl Roigheimer Straße",
+     "note": "Premium",
+     "address": "74219 Möckmühl",
+     "lat": 49.321159599999994,
+     "lng": 9.3582171
+    },
+    {
+     "name": "Röthenbach",
+     "note": "",
+     "address": "",
+     "lat": 47.6204641,
+     "lng": 9.9532898
+    },
+    {
+     "name": "Himmelpforten",
+     "note": "",
+     "address": "",
+     "lat": 53.6232915,
+     "lng": 9.310460299999999
+    },
+    {
+     "name": "Hemmoor",
+     "note": "",
+     "address": "",
+     "lat": 53.684120799999995,
+     "lng": 9.1659252
+    },
+    {
+     "name": "Otterndorf",
+     "note": "",
+     "address": "",
+     "lat": 53.805983999999995,
+     "lng": 8.893989
+    },
+    {
+     "name": "Suchsdorf",
+     "note": "",
+     "address": "",
+     "lat": 54.349423599999994,
+     "lng": 10.0910931
+    },
+    {
+     "name": "Kronshagen",
+     "note": "",
+     "address": "",
+     "lat": 54.3312737,
+     "lng": 10.0831599
+    },
+    {
+     "name": "Kiel-Hassee CITTI-PARK",
+     "note": "",
+     "address": "",
+     "lat": 54.310859,
+     "lng": 10.098435
+    },
+    {
+     "name": "Norden",
+     "note": "",
+     "address": "",
+     "lat": 53.5882709,
+     "lng": 7.218538
+    },
+    {
+     "name": "Neustadt (Dosse)",
+     "note": "",
+     "address": "",
+     "lat": 52.852505199999996,
+     "lng": 12.4507713
+    },
+    {
+     "name": "Boizenburg (Elbe)",
+     "note": "",
+     "address": "",
+     "lat": 53.37788,
+     "lng": 10.754349999999999
+    },
+    {
+     "name": "Porta Westfalica",
+     "note": "Premium",
+     "address": "",
+     "lat": 52.2425449,
+     "lng": 8.9195098
+    },
+    {
+     "name": "Bruchmühlen",
+     "note": "",
+     "address": "",
+     "lat": 52.204591,
+     "lng": 8.4487451
+    },
+    {
+     "name": "Hiddenhausen-Schweicheln Bahnhof",
+     "note": "",
+     "address": "",
+     "lat": 52.1584669,
+     "lng": 8.6683249
+    },
+    {
+     "name": "Vlotho Bahnhof",
+     "note": "",
+     "address": "",
+     "lat": 52.1719947,
+     "lng": 8.8641432
+    },
+    {
+     "name": "Caputh-Schwielowsee",
+     "note": "",
+     "address": "",
+     "lat": 52.3409851,
+     "lng": 12.9805915
+    },
+    {
+     "name": "Caputh-Geltow",
+     "note": "",
+     "address": "",
+     "lat": 52.3502003,
+     "lng": 12.9843151
+    },
+    {
+     "name": "Pirschheide",
+     "note": "",
+     "address": "",
+     "lat": 52.3723282,
+     "lng": 13.0110385
+    },
+    {
+     "name": "Dreieich-Götzenhain",
+     "note": "",
+     "address": "",
+     "lat": 49.994040299999995,
+     "lng": 8.7327195
+    },
+    {
+     "name": "Eutingen im Gäu",
+     "note": "Premium",
+     "address": "",
+     "lat": 48.4797333,
+     "lng": 8.7822491
+    },
+    {
+     "name": "Meckelfeld",
+     "note": "",
+     "address": "",
+     "lat": 53.423816599999995,
+     "lng": 10.030624
+    },
+    {
+     "name": "Linz (Rhein)",
+     "note": "Premium",
+     "address": "",
+     "lat": 50.5692354,
+     "lng": 7.275847
+    },
+    {
+     "name": "Lauda",
+     "note": "Premium",
+     "address": "Bahnhofstraße 23, 97922 Lauda-Königshofen",
+     "lat": 49.565793899999996,
+     "lng": 9.709148599999999
+    },
+    {
+     "name": "Eckartshausen Bahnhof",
+     "note": "Premium",
+     "address": "74532 Ilshofen",
+     "lat": 49.152550399999996,
+     "lng": 9.937125199999999
+    },
+    {
+     "name": "Schwerin Industriepark",
+     "note": "",
+     "address": "",
+     "lat": 53.57532,
+     "lng": 11.43136
+    },
+    {
+     "name": "Pansdorf",
+     "note": "",
+     "address": "",
+     "lat": 53.9809808,
+     "lng": 10.7035179
+    },
+    {
+     "name": "Pönitz(Holst)",
+     "note": "",
+     "address": "",
+     "lat": 54.0458168,
+     "lng": 10.671271899999999
+    },
+    {
+     "name": "Plön",
+     "note": "",
+     "address": "",
+     "lat": 54.15953,
+     "lng": 10.42258
+    },
+    {
+     "name": "Felde",
+     "note": "",
+     "address": "",
+     "lat": 54.3099547,
+     "lng": 9.9471148
+    },
+    {
+     "name": "Süderdeich",
+     "note": "",
+     "address": "",
+     "lat": 54.1983446,
+     "lng": 8.9112729
+    },
+    {
+     "name": "Jarrenwisch",
+     "note": "",
+     "address": "",
+     "lat": 54.2120605,
+     "lng": 8.963092
+    },
+    {
+     "name": "Tiebensee",
+     "note": "",
+     "address": "",
+     "lat": 54.2194728,
+     "lng": 9.0197772
+    },
+    {
+     "name": "Witzwort",
+     "note": "",
+     "address": "",
+     "lat": 54.386097,
+     "lng": 8.998558
+    },
+    {
+     "name": "Harblek",
+     "note": "",
+     "address": "",
+     "lat": 54.3620174,
+     "lng": 8.962691699999999
+    },
+    {
+     "name": "Tating",
+     "note": "",
+     "address": "",
+     "lat": 54.322904799999996,
+     "lng": 8.709489699999999
+    },
+    {
+     "name": "Sandwehle",
+     "note": "",
+     "address": "",
+     "lat": 54.325775799999995,
+     "lng": 8.7584897
+    },
+    {
+     "name": "Kating",
+     "note": "",
+     "address": "",
+     "lat": 54.3262053,
+     "lng": 8.8722117
+    },
+    {
+     "name": "Tönning",
+     "note": "",
+     "address": "",
+     "lat": 54.3139678,
+     "lng": 8.9380201
+    },
+    {
+     "name": "Oldenburg-Wechloy",
+     "note": "",
+     "address": "",
+     "lat": 53.1519184,
+     "lng": 8.1778892
+    },
+    {
+     "name": "Schierbrok",
+     "note": "",
+     "address": "",
+     "lat": 53.085055499999996,
+     "lng": 8.5785044
+    },
+    {
+     "name": "Dodendorf",
+     "note": "",
+     "address": "",
+     "lat": 52.048952,
+     "lng": 11.613086
+    },
+    {
+     "name": "Schluchsee",
+     "note": "",
+     "address": "",
+     "lat": 47.8169538,
+     "lng": 8.1771928
+    },
+    {
+     "name": "Haltestelle: Gottenheim",
+     "note": "",
+     "address": "",
+     "lat": 48.0516249,
+     "lng": 7.7280605
+    },
+    {
+     "name": "Freiburg-Klinikum",
+     "note": "",
+     "address": "",
+     "lat": 48.0054172,
+     "lng": 7.842954199999999
+    },
+    {
+     "name": "Emmendingen",
+     "note": "",
+     "address": "",
+     "lat": 48.119337699999996,
+     "lng": 7.8482093
+    },
+    {
+     "name": "Schiltach Mitte Haltepunkt",
+     "note": "",
+     "address": "",
+     "lat": 48.2912171,
+     "lng": 8.3446473
+    },
+    {
+     "name": "Grüntal-Wittlensweiler",
+     "note": "",
+     "address": "",
+     "lat": 48.475369699999995,
+     "lng": 8.4607444
+    },
+    {
+     "name": "Bahnhof Hirsau",
+     "note": "Premium",
+     "address": "",
+     "lat": 48.734058999999995,
+     "lng": 8.73679
+    },
+    {
+     "name": "Bietigheim (Baden)",
+     "note": "Premium",
+     "address": "",
+     "lat": 48.910442499999995,
+     "lng": 8.257924899999999
+    },
+    {
+     "name": "Stettfeld-Weiher",
+     "note": "",
+     "address": "",
+     "lat": 49.183779099999995,
+     "lng": 8.6371711
+    },
+    {
+     "name": "Bierbach",
+     "note": "",
+     "address": "",
+     "lat": 49.261922899999995,
+     "lng": 7.281566799999999
+    },
+    {
+     "name": "Eppelborn",
+     "note": "",
+     "address": "",
+     "lat": 49.408841699999996,
+     "lng": 6.9676797
+    },
+    {
+     "name": "Dirmingen",
+     "note": "",
+     "address": "",
+     "lat": 49.415386,
+     "lng": 7.012377
+    },
+    {
+     "name": "Türkismühle",
+     "note": "",
+     "address": "",
+     "lat": 49.5803896,
+     "lng": 7.1145054
+    },
+    {
+     "name": "Pfungstadt Bahnhof",
+     "note": "",
+     "address": "",
+     "lat": 49.806136099999996,
+     "lng": 8.607865199999999
+    },
+    {
+     "name": "Emmelshausen Bahnhof",
+     "note": "",
+     "address": "",
+     "lat": 50.157505,
+     "lng": 7.560601999999999
+    },
+    {
+     "name": "Nievern",
+     "note": "",
+     "address": "",
+     "lat": 50.3374713,
+     "lng": 7.681845399999999
+    },
+    {
+     "name": "Erftstadt",
+     "note": "",
+     "address": "",
+     "lat": 50.807092999999995,
+     "lng": 6.832955
+    },
+    {
+     "name": "Overath Bf",
+     "note": "",
+     "address": "",
+     "lat": 50.933308499999995,
+     "lng": 7.2901251
+    },
+    {
+     "name": "Mönchengladbach Genhausen",
+     "note": "",
+     "address": "",
+     "lat": 51.1482113,
+     "lng": 6.329557299999999
+    },
+    {
+     "name": "Bocholt",
+     "note": "",
+     "address": "",
+     "lat": 51.8341399,
+     "lng": 6.6203468999999995
+    },
+    {
+     "name": "Borken, Bahnhof",
+     "note": "",
+     "address": "",
+     "lat": 51.84836,
+     "lng": 6.86588
+    },
+    {
+     "name": "Lette(Kr Coesfeld)",
+     "note": "",
+     "address": "",
+     "lat": 51.892730099999994,
+     "lng": 7.186733899999999
+    },
+    {
+     "name": "Coesfeld Schulzentrum",
+     "note": "",
+     "address": "",
+     "lat": 51.951363,
+     "lng": 7.166283
+    },
+    {
+     "name": "Billerbeck",
+     "note": "",
+     "address": "",
+     "lat": 51.981273099999996,
+     "lng": 7.297307099999999
+    },
+    {
+     "name": "Mecklenbeck",
+     "note": "",
+     "address": "",
+     "lat": 51.9240797,
+     "lng": 7.57872
+    },
+    {
+     "name": "Lengerich (Westf)",
+     "note": "",
+     "address": "",
+     "lat": 52.1757463,
+     "lng": 7.8784249
+    },
+    {
+     "name": "Kirchlengern",
+     "note": "",
+     "address": "",
+     "lat": 52.1965759,
+     "lng": 8.643919499999999
+    },
+    {
+     "name": "Bredelar",
+     "note": "",
+     "address": "",
+     "lat": 51.4192797,
+     "lng": 8.7766883
+    },
+    {
+     "name": "Hoppecke",
+     "note": "",
+     "address": "",
+     "lat": 51.378208799999996,
+     "lng": 8.640813
+    },
+    {
+     "name": "Scherfede",
+     "note": "",
+     "address": "",
+     "lat": 51.524738,
+     "lng": 9.047939999999999
+    },
+    {
+     "name": "Sandebeck",
+     "note": "",
+     "address": "",
+     "lat": 51.81827,
+     "lng": 8.98735
+    },
+    {
+     "name": "Leopoldstal, Bahnhof",
+     "note": "",
+     "address": "",
+     "lat": 51.8446401,
+     "lng": 8.9711064
+    },
+    {
+     "name": "Höxter-Godelheim",
+     "note": "",
+     "address": "",
+     "lat": 51.734973399999994,
+     "lng": 9.356939299999999
+    },
+    {
+     "name": "Halbe",
+     "note": "",
+     "address": "",
+     "lat": 52.1088914,
+     "lng": 13.7016163
+    },
+    {
+     "name": "Lübeck-Moisling",
+     "note": "",
+     "address": "",
+     "lat": 53.8368,
+     "lng": 10.6295
+    },
+    {
+     "name": "Sörup",
+     "note": "",
+     "address": "",
+     "lat": 54.7165848,
+     "lng": 9.6699975
+    },
+    {
+     "name": "Woltwiesche Bahnhof",
+     "note": "",
+     "address": "",
+     "lat": 52.2007681,
+     "lng": 10.2779768
+    },
+    {
+     "name": "Borgholzhausen Bahnhof",
+     "note": "",
+     "address": "",
+     "lat": 52.0852204,
+     "lng": 8.2668728
+    },
+    {
+     "name": "Hesseln",
+     "note": "",
+     "address": "",
+     "lat": 52.0684408,
+     "lng": 8.3120192
+    },
+    {
+     "name": "Gladbeck-Zweckel",
+     "note": "",
+     "address": "",
+     "lat": 51.5907335,
+     "lng": 6.9842382999999995
+    },
+    {
+     "name": "Glaubitz",
+     "note": "Nur Taster",
+     "address": "",
+     "lat": 51.317459799999995,
+     "lng": 13.3659237
+    },
+    {
+     "name": "Schwabmünchen",
+     "note": "",
+     "address": "",
+     "lat": 48.1655905,
+     "lng": 10.755622599999999
+    },
+    {
+     "name": "Kölleda",
+     "note": "",
+     "address": "",
+     "lat": 51.1795877,
+     "lng": 11.24885
+    },
+    {
+     "name": "Althüttendorf",
+     "note": "",
+     "address": "",
+     "lat": 52.9575946,
+     "lng": 13.7835545
+    },
+    {
+     "name": "Blumberg-Rehhahn",
+     "note": "",
+     "address": "",
+     "lat": 52.596799999999995,
+     "lng": 13.59226
+    },
+    {
+     "name": "Leschede, Bahnhof",
+     "note": "",
+     "address": "",
+     "lat": 52.397644,
+     "lng": 7.305961
+    },
+    {
+     "name": "Ahlhorn",
+     "note": "",
+     "address": "",
+     "lat": 52.899386199999995,
+     "lng": 8.209361399999999
+    },
+    {
+     "name": "Schönebeck-Felgeleben",
+     "note": "",
+     "address": "",
+     "lat": 52.0004737,
+     "lng": 11.7575229
+    },
+    {
+     "name": "Neuruppin Rheinsberger Tor",
+     "note": "",
+     "address": "",
+     "lat": 52.9295927,
+     "lng": 12.8107172
+    },
+    {
+     "name": "Neuruppin West",
+     "note": "",
+     "address": "",
+     "lat": 52.926570299999995,
+     "lng": 12.794470599999999
+    },
+    {
+     "name": "Wusterwitz",
+     "note": "",
+     "address": "",
+     "lat": 52.390281699999996,
+     "lng": 12.3748246
+    },
+    {
+     "name": "Kirchmöser",
+     "note": "",
+     "address": "",
+     "lat": 52.37535,
+     "lng": 12.422422
+    },
+    {
+     "name": "Gerstungen",
+     "note": "",
+     "address": "",
+     "lat": 50.964665,
+     "lng": 10.065040999999999
+    },
+    {
+     "name": "Salzgitter-Lebenstedt",
+     "note": "Premium",
+     "address": "",
+     "lat": 52.1513541,
+     "lng": 10.3330272
+    },
+    {
+     "name": "Langwedel",
+     "note": "Premium",
+     "address": "",
+     "lat": 52.977782299999994,
+     "lng": 9.19558
+    },
+    {
+     "name": "Friedrichstal St-Riquier-Platz",
+     "note": "Premium",
+     "address": "",
+     "lat": 49.1010773,
+     "lng": 8.4743095
+    },
+    {
+     "name": "Wiesental",
+     "note": "Premium",
+     "address": "",
+     "lat": 49.2260335,
+     "lng": 8.502602099999999
+    },
+    {
+     "name": "Waghäusel",
+     "note": "Premium",
+     "address": "",
+     "lat": 49.2479528,
+     "lng": 8.5084202
+    },
+    {
+     "name": "Brand Tropical Islands",
+     "note": "",
+     "address": "",
+     "lat": 52.029863899999995,
+     "lng": 13.721279599999999
+    },
+    {
+     "name": "Hilchenbach Bf",
+     "note": "",
+     "address": "",
+     "lat": 50.992259999999995,
+     "lng": 8.10712
+    },
+    {
+     "name": "Dahlbruch Bf",
+     "note": "",
+     "address": "",
+     "lat": 50.970456899999995,
+     "lng": 8.0535801
+    },
+    {
+     "name": "Kreuztal-Eichen",
+     "note": "",
+     "address": "",
+     "lat": 50.9738876,
+     "lng": 7.9772927
+    },
+    {
+     "name": "Kreuztal-Littfeld Bf",
+     "note": "",
+     "address": "",
+     "lat": 51.007510599999996,
+     "lng": 7.986906899999999
+    },
+    {
+     "name": "Welschen Ennest",
+     "note": "",
+     "address": "",
+     "lat": 51.0418787,
+     "lng": 8.003386299999999
+    },
+    {
+     "name": "Bad Staffelstein",
+     "note": "",
+     "address": "",
+     "lat": 50.1085863,
+     "lng": 10.9946653
+    },
+    {
+     "name": "Wüstenbrand",
+     "note": "",
+     "address": "",
+     "lat": 50.805948199999996,
+     "lng": 12.7563674
+    },
+    {
+     "name": "Chemnitz-Schönau",
+     "note": "",
+     "address": "",
+     "lat": 50.8181939,
+     "lng": 12.876453099999999
+    },
+    {
+     "name": "Chemnitz Mitte",
+     "note": "",
+     "address": "",
+     "lat": 50.826534099999996,
+     "lng": 12.914411699999999
+    },
+    {
+     "name": "Chemnitz Küchwald",
+     "note": "",
+     "address": "",
+     "lat": 50.855087399999995,
+     "lng": 12.912247599999999
+    },
+    {
+     "name": "Leipzig-Lützschena",
+     "note": "",
+     "address": "",
+     "lat": 51.3900095,
+     "lng": 12.292992
+    },
+    {
+     "name": "Sömmerda",
+     "note": "",
+     "address": "",
+     "lat": 51.1650989,
+     "lng": 11.1272852
+    },
+    {
+     "name": "Grabow",
+     "note": "",
+     "address": "",
+     "lat": 53.282745999999996,
+     "lng": 11.564073299999999
+    },
+    {
+     "name": "Bad Bodendorf",
+     "note": "",
+     "address": "",
+     "lat": 50.5563994,
+     "lng": 7.2172319
+    },
+    {
+     "name": "Rückersbacher Schlucht",
+     "note": "",
+     "address": "",
+     "lat": 50.0198678,
+     "lng": 9.056830999999999
+    },
+    {
+     "name": "Linsenhofen",
+     "note": "",
+     "address": "72636 Frickenhausen",
+     "lat": 48.579868,
+     "lng": 9.371531
+    },
+    {
+     "name": "Kronweiler, Bahnhof",
+     "note": "",
+     "address": "55767 Reichenbach",
+     "lat": 49.6555557,
+     "lng": 7.2622598
+    },
+    {
+     "name": "Heimbach(Nahe)",
+     "note": "",
+     "address": "55779 Heimbach",
+     "lat": 49.617169999999994,
+     "lng": 7.23065
+    },
+    {
+     "name": "Aschaffenburg Hochschule",
+     "note": "",
+     "address": "63739 Aschaffenburg",
+     "lat": 49.974224299999996,
+     "lng": 9.1602791
+    },
+    {
+     "name": "Aschaffenburg Süd",
+     "note": "",
+     "address": "63743 Aschaffenburg",
+     "lat": 49.9682001,
+     "lng": 9.1518585
+    },
+    {
+     "name": "Heidesheim",
+     "note": "",
+     "address": "55262 Ingelheim am Rhein",
+     "lat": 49.997009999999996,
+     "lng": 8.111302
+    },
+    {
+     "name": "Eppelsheim",
+     "note": "",
+     "address": "55234 Eppelsheim",
+     "lat": 49.7001741,
+     "lng": 8.163103999999999
+    },
+    {
+     "name": "Rimbach Schulzentrum",
+     "note": "",
+     "address": "64668 Rimbach",
+     "lat": 49.622299999999996,
+     "lng": 8.753639999999999
+    },
+    {
+     "name": "Dabendorf",
+     "note": "",
+     "address": "",
+     "lat": 52.237364899999996,
+     "lng": 13.4374483
+    },
+    {
+     "name": "Briesen (Mark)",
+     "note": "",
+     "address": "",
+     "lat": 52.3465328,
+     "lng": 14.2814178
+    },
+    {
+     "name": "Brück",
+     "note": "",
+     "address": "",
+     "lat": 52.1869125,
+     "lng": 12.758379
+    },
+    {
+     "name": "Rügendamm",
+     "note": "",
+     "address": "",
+     "lat": 54.3053209,
+     "lng": 13.1075214
+    },
+    {
+     "name": "Trechtingshausen",
+     "note": "",
+     "address": "",
+     "lat": 50.0095287,
+     "lng": 7.852090899999999
+    },
+    {
+     "name": "Bacharach",
+     "note": "",
+     "address": "",
+     "lat": 50.0560839,
+     "lng": 7.769513099999999
+    },
+    {
+     "name": "Mainz, Marienborn",
+     "note": "",
+     "address": "",
+     "lat": 49.960459099999994,
+     "lng": 8.222775
+    },
+    {
+     "name": "Gensingen-Horrweiler",
+     "note": "",
+     "address": "",
+     "lat": 49.898088699999995,
+     "lng": 7.9380286
+    },
+    {
+     "name": "Staffel",
+     "note": "",
+     "address": "",
+     "lat": 50.399412899999994,
+     "lng": 8.0463609
+    },
+    {
+     "name": "Wörsdorf",
+     "note": "",
+     "address": "",
+     "lat": 50.2451734,
+     "lng": 8.249071299999999
+    },
+    {
+     "name": "Altenstadt (Hess)",
+     "note": "",
+     "address": "",
+     "lat": 50.283370999999995,
+     "lng": 8.943546999999999
+    },
+    {
+     "name": "Fischbach-Weierbach",
+     "note": "",
+     "address": "",
+     "lat": 49.739329299999994,
+     "lng": 7.4051351
+    },
+    {
+     "name": "Treis-Karden",
+     "note": "",
+     "address": "",
+     "lat": 50.180104199999995,
+     "lng": 7.2995448
+    },
+    {
+     "name": "Kobern-Gondorf",
+     "note": "",
+     "address": "",
+     "lat": 50.3007006,
+     "lng": 7.4602233
+    },
+    {
+     "name": "Trier-Zewen",
+     "note": "",
+     "address": "",
+     "lat": 49.719988,
+     "lng": 6.580890999999999
+    },
+    {
+     "name": "Trier-Euren",
+     "note": "",
+     "address": "",
+     "lat": 49.738085299999995,
+     "lng": 6.6122996999999994
+    },
+    {
+     "name": "Trier-Pallien",
+     "note": "",
+     "address": "",
+     "lat": 49.764199999999995,
+     "lng": 6.63014
+    },
+    {
+     "name": "Trier West",
+     "note": "",
+     "address": "",
+     "lat": 49.7517778,
+     "lng": 6.623543499999999
+    },
+    {
+     "name": "Kreuz Konz",
+     "note": "",
+     "address": "",
+     "lat": 49.7038848,
+     "lng": 6.5764688
+    },
+    {
+     "name": "Darmstadt Ostbahnhof",
+     "note": "",
+     "address": "",
+     "lat": 49.874441,
+     "lng": 8.6742574
+    },
+    {
+     "name": "Mannheim-Luzenberg",
+     "note": "",
+     "address": "",
+     "lat": 49.5169139,
+     "lng": 8.4773006
+    },
+    {
+     "name": "Mannheim Handelshafen/Jungbusch",
+     "note": "",
+     "address": "",
+     "lat": 49.492622999999995,
+     "lng": 8.453916999999999
+    },
+    {
+     "name": "Mannheim-Waldhof",
+     "note": "",
+     "address": "",
+     "lat": 49.5256262,
+     "lng": 8.4823871
+    },
+    {
+     "name": "Deuerling",
+     "note": "",
+     "address": "",
+     "lat": 49.0416057,
+     "lng": 11.9147555
+    },
+    {
+     "name": "Undorf",
+     "note": "",
+     "address": "",
+     "lat": 49.0270045,
+     "lng": 11.938938199999999
+    },
+    {
+     "name": "Laaber",
+     "note": "",
+     "address": "",
+     "lat": 49.070139499999996,
+     "lng": 11.8831106
+    },
+    {
+     "name": "Maintal Ost",
+     "note": "",
+     "address": "",
+     "lat": 50.1421649,
+     "lng": 8.8361969
+    },
+    {
+     "name": "Aachen, Eilendorf Bf",
+     "note": "",
+     "address": "",
+     "lat": 50.785521599999996,
+     "lng": 6.154638599999999
+    },
+    {
+     "name": "Mainz Nord",
+     "note": "",
+     "address": "",
+     "lat": 50.020269899999995,
+     "lng": 8.247082299999999
+    },
+    {
+     "name": "Steinheim",
+     "note": "",
+     "address": "",
+     "lat": 50.121474799999994,
+     "lng": 8.9068259
+    },
+    {
+     "name": "Wabern (Bz Kassel)",
+     "note": "",
+     "address": "",
+     "lat": 51.1028349,
+     "lng": 9.3579618
+    },
+    {
+     "name": "Rodalben",
+     "note": "",
+     "address": "",
+     "lat": 49.2389492,
+     "lng": 7.632767599999999
+    },
+    {
+     "name": "Frankfurt Ost",
+     "note": "",
+     "address": "",
+     "lat": 50.1125025,
+     "lng": 8.7070399
+    },
+    {
+     "name": "Karlstadt",
+     "note": "",
+     "address": "",
+     "lat": 49.9628953,
+     "lng": 9.767948299999999
+    },
+    {
+     "name": "Arheilgen",
+     "note": "",
+     "address": "",
+     "lat": 49.913619999999995,
+     "lng": 8.64556
+    },
+    {
+     "name": "Karben-Groß-Karben Bahnhof",
+     "note": "",
+     "address": "",
+     "lat": 50.2318487,
+     "lng": 8.7534858
+    },
+    {
+     "name": "Ober-Ramstadt Bahnhof",
+     "note": "",
+     "address": "",
+     "lat": 49.832042099999995,
+     "lng": 8.743851
+    },
+    {
+     "name": "Graben-Neudorf Nord",
+     "note": "",
+     "address": "",
+     "lat": 49.178003999999994,
+     "lng": 8.494207399999999
+    },
+    {
+     "name": "Magdeburg Südost",
+     "note": "",
+     "address": "",
+     "lat": 52.0704566,
+     "lng": 11.6695864
+    },
+    {
+     "name": "Gau-Algesheim, Bahnhof",
+     "note": "",
+     "address": "",
+     "lat": 49.961299999999994,
+     "lng": 8.01563
+    },
+    {
+     "name": "Lübeck-Dänischburg IKEA",
+     "note": "",
+     "address": "",
+     "lat": 53.9111828,
+     "lng": 10.7348813
+    },
+    {
+     "name": "Pirmasens Nord",
+     "note": "",
+     "address": "",
+     "lat": 49.259213599999995,
+     "lng": 7.6049622999999995
+    },
+    {
+     "name": "Walporzheim",
+     "note": "",
+     "address": "",
+     "lat": 50.5325537,
+     "lng": 7.0785016
+    },
+    {
+     "name": "Magdeburg-Sudenburg",
+     "note": "",
+     "address": "",
+     "lat": 52.120425999999995,
+     "lng": 11.597135999999999
+    },
+    {
+     "name": "Bad Sobernheim, Bahnhof",
+     "note": "",
+     "address": "",
+     "lat": 49.782877,
+     "lng": 7.6495904999999995
+    },
+    {
+     "name": "Trier Hafenstraße",
+     "note": "",
+     "address": "",
+     "lat": 49.7924382,
+     "lng": 6.6839068
+    },
+    {
+     "name": "Bedburg Bf",
+     "note": "",
+     "address": "",
+     "lat": 50.9871069,
+     "lng": 6.5727896999999995
+    },
+    {
+     "name": "Schongau",
+     "note": "",
+     "address": "",
+     "lat": 47.812174899999995,
+     "lng": 10.901988099999999
+    },
+    {
+     "name": "Konstanz Wollmatingen",
+     "note": "",
+     "address": "",
+     "lat": 47.682831199999995,
+     "lng": 9.1464202
+    },
+    {
+     "name": "Sierksdorf",
+     "note": "",
+     "address": "",
+     "lat": 54.068101299999995,
+     "lng": 10.7679735
+    },
+    {
+     "name": "Mühlheim(Main)",
+     "note": "",
+     "address": "",
+     "lat": 50.119189999999996,
+     "lng": 8.83792
+    },
+    {
+     "name": "Lützel",
+     "note": "",
+     "address": "",
+     "lat": 50.367484,
+     "lng": 7.591602999999999
+    },
+    {
+     "name": "Wetter (Ruhr)",
+     "note": "",
+     "address": "",
+     "lat": 51.386410399999995,
+     "lng": 7.3857865
+    },
+    {
+     "name": "Henfenfeld",
+     "note": "",
+     "address": "",
+     "lat": 49.501214399999995,
+     "lng": 11.386730499999999
+    },
+    {
+     "name": "Meckenbeuren",
+     "note": "",
+     "address": "",
+     "lat": 47.6997601,
+     "lng": 9.5583931
+    },
+    {
+     "name": "Lampertheim",
+     "note": "",
+     "address": "",
+     "lat": 49.5989922,
+     "lng": 8.4564709
+    },
+    {
+     "name": "Bad Sassendorf, Bahnhof",
+     "note": "",
+     "address": "",
+     "lat": 51.5866718,
+     "lng": 8.161916999999999
+    },
+    {
+     "name": "Hoheneggelsen",
+     "note": "",
+     "address": "",
+     "lat": 52.200177,
+     "lng": 10.19782
+    },
+    {
+     "name": "Duisburg-Meiderich Ost",
+     "note": "",
+     "address": "",
+     "lat": 51.46853,
+     "lng": 6.801441
+    },
+    {
+     "name": "Bönen-Nordbögge",
+     "note": "",
+     "address": "",
+     "lat": 51.61537,
+     "lng": 7.74163
+    },
+    {
+     "name": "Buldern",
+     "note": "",
+     "address": "",
+     "lat": 51.863054,
+     "lng": 7.370479
+    },
+    {
+     "name": "Bad Endorf",
+     "note": "",
+     "address": "",
+     "lat": 47.905071299999996,
+     "lng": 12.3020128
+    },
+    {
+     "name": "Brannenburg",
+     "note": "",
+     "address": "",
+     "lat": 47.740776,
+     "lng": 12.106748
+    },
+    {
+     "name": "Kolbermoor",
+     "note": "",
+     "address": "",
+     "lat": 47.8518062,
+     "lng": 12.064283
+    },
+    {
+     "name": "Bottrop Feldhausen",
+     "note": "",
+     "address": "",
+     "lat": 51.615474999999996,
+     "lng": 6.972014
+    },
+    {
+     "name": "Aldekerk",
+     "note": "",
+     "address": "",
+     "lat": 51.435828099999995,
+     "lng": 6.412726
+    },
+    {
+     "name": "Kupferdreh",
+     "note": "",
+     "address": "",
+     "lat": 51.390994,
+     "lng": 7.080131199999999
+    },
+    {
+     "name": "Bottrop-Boy",
+     "note": "",
+     "address": "",
+     "lat": 51.537163,
+     "lng": 6.967728999999999
+    },
+    {
+     "name": "Halle (Westf)",
+     "note": "",
+     "address": "",
+     "lat": 52.05717,
+     "lng": 8.35773
+    },
+    {
+     "name": "Quelle-Kupferheide",
+     "note": "",
+     "address": "",
+     "lat": 51.9941356,
+     "lng": 8.4764605
+    },
+    {
+     "name": "Quelle",
+     "note": "",
+     "address": "",
+     "lat": 52.0004723,
+     "lng": 8.460954
+    },
+    {
+     "name": "Kirchderne",
+     "note": "",
+     "address": "",
+     "lat": 51.5470992,
+     "lng": 7.5104856
+    },
+    {
+     "name": "Knappschaftskrankenhaus",
+     "note": "",
+     "address": "",
+     "lat": 51.5188369,
+     "lng": 7.5376246
+    },
+    {
+     "name": "Oldentrup",
+     "note": "",
+     "address": "",
+     "lat": 52.010335,
+     "lng": 8.5908739
+    },
+    {
+     "name": "Kruckel",
+     "note": "",
+     "address": "",
+     "lat": 51.458271499999995,
+     "lng": 7.4156187
+    },
+    {
+     "name": "Medienstadt Babelsberg",
+     "note": "",
+     "address": "",
+     "lat": 52.3827533,
+     "lng": 13.122105
+    },
+    {
+     "name": "Hohenlimburg",
+     "note": "",
+     "address": "",
+     "lat": 51.3488507,
+     "lng": 7.571859099999999
+    },
+    {
+     "name": "Dortmund Möllerbrücke",
+     "note": "",
+     "address": "",
+     "lat": 51.507067799999994,
+     "lng": 7.4512659999999995
+    },
+    {
+     "name": "Signal-Iduna-Park",
+     "note": "",
+     "address": "",
+     "lat": 51.4906261,
+     "lng": 7.456987
+    },
+    {
+     "name": "Neustadt(Kr Marburg)",
+     "note": "",
+     "address": "",
+     "lat": 50.850451199999995,
+     "lng": 9.1204646
+    },
+    {
+     "name": "Vellmar-Obervellmar",
+     "note": "",
+     "address": "",
+     "lat": 51.3594788,
+     "lng": 9.4531467
+    },
+    {
+     "name": "Wittmund",
+     "note": "",
+     "address": "",
+     "lat": 53.579868,
+     "lng": 7.788825999999999
+    },
+    {
+     "name": "Esens",
+     "note": "",
+     "address": "",
+     "lat": 53.636241999999996,
+     "lng": 7.616099999999999
+    },
+    {
+     "name": "Vorhop",
+     "note": "",
+     "address": "",
+     "lat": 52.648039999999995,
+     "lng": 10.656384
+    },
+    {
+     "name": "Broistedt Bahnhof",
+     "note": "",
+     "address": "",
+     "lat": 52.196427,
+     "lng": 10.319548
+    },
+    {
+     "name": "Rheydt-Odenkirchen",
+     "note": "",
+     "address": "",
+     "lat": 51.137847,
+     "lng": 6.446168999999999
+    },
+    {
+     "name": "Brackwede",
+     "note": "",
+     "address": "",
+     "lat": 51.9971599,
+     "lng": 8.4988242
+    },
+    {
+     "name": "Steinhagen",
+     "note": "",
+     "address": "",
+     "lat": 52.0173759,
+     "lng": 8.4209706
+    },
+    {
+     "name": "Hildesheim Ost",
+     "note": "",
+     "address": "",
+     "lat": 52.146496199999994,
+     "lng": 9.9630219
+    },
+    {
+     "name": "Emmerke",
+     "note": "",
+     "address": "",
+     "lat": 52.1622351,
+     "lng": 9.8663767
+    },
+    {
+     "name": "Barnten",
+     "note": "",
+     "address": "",
+     "lat": 52.1951426,
+     "lng": 9.8146521
+    },
+    {
+     "name": "Büsenbachtal",
+     "note": "",
+     "address": "",
+     "lat": 53.26959,
+     "lng": 9.85858
+    },
+    {
+     "name": "Holm-Seppensen",
+     "note": "",
+     "address": "",
+     "lat": 53.284811999999995,
+     "lng": 9.870008
+    },
+    {
+     "name": "Handeloh",
+     "note": "",
+     "address": "",
+     "lat": 53.24165,
+     "lng": 9.844439999999999
+    },
+    {
+     "name": "Wintermoor",
+     "note": "",
+     "address": "",
+     "lat": 53.186138,
+     "lng": 9.828536
+    },
+    {
+     "name": "Schneverdingen",
+     "note": "",
+     "address": "",
+     "lat": 53.110584599999996,
+     "lng": 9.7986843
+    },
+    {
+     "name": "Wolterdingen",
+     "note": "",
+     "address": "",
+     "lat": 53.027307699999994,
+     "lng": 9.845204599999999
+    },
+    {
+     "name": "Bad Fallingbostel",
+     "note": "",
+     "address": "",
+     "lat": 52.86298,
+     "lng": 9.70016
+    },
+    {
+     "name": "Hodenhagen",
+     "note": "",
+     "address": "",
+     "lat": 52.766389999999994,
+     "lng": 9.59529
+    },
+    {
+     "name": "Schwarmstedt",
+     "note": "",
+     "address": "",
+     "lat": 52.6788655,
+     "lng": 9.624653499999999
+    },
+    {
+     "name": "Lindwedel",
+     "note": "",
+     "address": "",
+     "lat": 52.610950499999994,
+     "lng": 9.6888875
+    },
+    {
+     "name": "Algermissen",
+     "note": "",
+     "address": "",
+     "lat": 52.252314399999996,
+     "lng": 9.9666114
+    },
+    {
+     "name": "Bad Gandersheim",
+     "note": "",
+     "address": "",
+     "lat": 51.8674484,
+     "lng": 10.020405
     }
    ]
   },
@@ -5988,5 +10041,5 @@
    ]
   }
  ],
- "updated": "2026-12-08T08:18:03Z"
+ "updated": "2026-12-08T14:25:18Z"
 }
