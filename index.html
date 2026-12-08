@@ -64,6 +64,7 @@ input,select,textarea{min-height:44px;padding:8px 12px;border-radius:8px;border:
 <header class="band top"><div class="wrap">
   <h1>Ansagen-Atlas</h1>
   <p>Bahnhof eintippen: Die Tafel zeigt, ob dort DSA, DSA+, IRIS oder IRIS+ läuft und ob noch Alisa Palmer oder schon Heiko Grauel spricht. Grundlage sind eure Google-Maps-Listen (stündlich abgeglichen) plus Einträge, die ihr hier direkt bearbeitet.</p>
+  <p style="margin:-10px 0 18px"><a href="#pflege" style="color:var(--yel);font-weight:700">Daten pflegen ↓</a></p>
   <div class="sbox">
     <div class="ac">
       <input id="q" type="search" placeholder="z. B. Mönchengladbach Hbf" autocomplete="off" aria-label="Bahnhof suchen" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sug">
@@ -110,16 +111,6 @@ input,select,textarea{min-height:44px;padding:8px 12px;border-radius:8px;border:
   <div class="more" id="more"></div>
 </div></section>
 
-<style>
-.src{display:grid;gap:10px}
-.srow{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline}
-.srow b{font-size:18px}.srow a{color:inherit}
-details.adm{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin-top:16px}
-details.adm summary{cursor:pointer;font-weight:700;min-height:28px}
-details.adm textarea{width:100%;min-height:260px;font:14px/1.45 ui-monospace,Consolas,monospace;margin-top:10px}
-.frow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
-.msg{font-weight:600;min-height:1.5em}
-</style>
 <style>
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:20px}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px}
@@ -179,20 +170,31 @@ details.adm textarea{width:100%;min-height:260px;font:14px/1.45 ui-monospace,Con
       <div class="frow"><button id="pasteIn">Einfügen &amp; zusammenführen</button><button id="wipe" class="warn">Lokale Daten löschen</button></div>
       <div class="msg" id="shMsg"></div>
     </div>
+
+    <details class="adm panel" id="adm" style="grid-column:1/-1;margin:0">
+      <summary id="admS">Manuelle Einträge als JSON bearbeiten</summary>
+      <p class="small mut">Alle Einträge, die über „Bearbeiten“ angelegt wurden. <code>hidden: true</code> blendet einen Bahnhof aus den Maps-Daten aus. Systeme: IRIS+, IRIS(+), IRIS, DSA+, DSA, ?. Sprecher: Alisa Palmer, Heiko Grauel, Alisa Palmer + Heiko Grauel, Alisa Palmer (nur Abfertigung/Zugbetrieb), ?. Netz (optional, Feld <code>net</code>): S-Bahn Berlin, S-Bahn Hamburg, S-Bahn München.</p>
+      <textarea id="js" spellcheck="false" aria-label="Manuelle Einträge als JSON"></textarea>
+      <div class="frow"><input id="jsPw" type="password" style="flex:0 1 200px" placeholder="Passwort" aria-label="Passwort" autocomplete="current-password"><button class="pri" id="jsSave">JSON speichern</button><button id="jsReset">Zurücksetzen</button></div>
+      <div class="msg" id="jsMsg"></div>
+    </details>
   </div>
 </div></section>
 
+<style>
+.src{display:grid;gap:10px}
+.srow{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline}
+.srow b{font-size:18px}.srow a{color:inherit}
+details.adm{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin-top:16px}
+details.adm summary{cursor:pointer;font-weight:700;min-height:28px}
+details.adm textarea{width:100%;min-height:260px;font:14px/1.45 ui-monospace,Consolas,monospace;margin-top:10px}
+.frow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.msg{font-weight:600;min-height:1.5em}
+</style>
 <section class="band" style="padding-top:0"><div class="wrap">
   <h2>Quellen</h2>
   <div class="src" id="src"><p class="mut">Lade Daten …</p></div>
   <p class="small mut">Änderungen in den Google-Maps-Listen erscheinen hier spätestens nach einer Stunde, Änderungen über „Daten pflegen“ und „Bearbeiten“ sofort. Erkannt wird in Listenname, Listenbeschreibung und Notiz: DSA, DSA+, IRIS, IRIS+, „IRIS(+)“ (eins von beiden), Alisa/Palmer, Heiko/Grauel. „Alisa+Heiko“ oder „Sonderansagen von Heiko“ heißt: normale Ansagen Alisa, Sonderansagen Heiko. „Nur Abfertigung“, „Nur Zugbetrieb“, „Nur Zugdurchfahrten“ heißt: Alisa eingeschränkt. „Mit Zugbetrieb“ ändert nichts. „S-Bahn Berlin/Hamburg/München“ markiert das S-Bahn-Netz, das System bleibt das der Liste. Mehrere Angaben mit Komma oder Semikolon trennen, z. B. „DSA+ Heiko; IRIS+ Alisa+Heiko“. Manuelle Einträge gehen vor die Google-Maps-Daten.</p>
-  <details class="adm" id="adm">
-    <summary id="admS">Manuelle Einträge als JSON bearbeiten</summary>
-    <p class="small mut">Alle Einträge, die über „Bearbeiten“ angelegt wurden. <code>hidden: true</code> blendet einen Bahnhof aus den Maps-Daten aus. Systeme: IRIS+, IRIS(+), IRIS, DSA+, DSA, ?. Sprecher: Alisa Palmer, Heiko Grauel, Alisa Palmer + Heiko Grauel, Alisa Palmer (nur Abfertigung/Zugbetrieb), ?. Netz (optional, Feld <code>net</code>): S-Bahn Berlin, S-Bahn Hamburg, S-Bahn München.</p>
-    <textarea id="js" spellcheck="false" aria-label="Manuelle Einträge als JSON"></textarea>
-    <div class="frow"><input id="jsPw" type="password" style="flex:0 1 200px" placeholder="Passwort" aria-label="Passwort" autocomplete="current-password"><button class="pri" id="jsSave">JSON speichern</button><button id="jsReset">Zurücksetzen</button></div>
-    <div class="msg" id="jsMsg"></div>
-  </details>
 </div></section>
 
 <style>
