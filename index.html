@@ -13,7 +13,7 @@
    IDEA: der blaue Zugzielanzeiger – jedes Suchergebnis ist eine Anzeigetafel.
    PICTURE: die große Tafel oben, die beim Tippen den Bahnhof und seine Systeme zeigt.
    COLOUR/TYPE: Anzeiger-Blau, Weiß, Signal-Gelb; Alisa = Koralle, Heiko = Hellblau. Source Sans 3.
-   LAYOUT: Suche + Tafel oben, darunter Liste aller Bahnhöfe, Karte, Quellen. */
+   LAYOUT: Suche + Tafel oben, Karte, Trefferliste (nur bei Suche), Quellen, Bearbeiten-Dialog. */
 :root{color-scheme:light dark;--bg:light-dark(#eef1f6,#0b1020);--ink:light-dark(#101828,#e8ecf5);--mut:light-dark(#5a6478,#9aa5bd);--card:light-dark(#fff,#141b30);--line:light-dark(#d5dbe6,#26304a);--blue:#0a2a7a;--blue2:#123a9c;--yel:#ffd400;--ali:#ff7a59;--hei:#5cc8ff;--unk:#9aa5bd}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -56,64 +56,188 @@ input,select,textarea{min-height:44px;padding:8px 12px;border-radius:8px;border:
 .ticker{background:var(--yel);color:#0a1a4a;font-weight:700;border-radius:6px;padding:8px 14px;margin-top:14px}
 .board a{color:#fff}
 @media(max-width:600px){.row{grid-template-columns:1fr;gap:4px}.sys{justify-self:start}}
+.board .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.board .acts button{background:transparent;color:#fff;border-color:#3a5bc0}
+.board .acts button.y{background:var(--yel);color:#0a1a4a;border:0}
+.edited{display:inline-block;background:#ffd40022;color:var(--yel);border-radius:4px;padding:0 6px;font-size:13px;margin-left:6px}
 </style>
 <header class="band top"><div class="wrap">
   <h1>Ansagen-Atlas</h1>
-  <p>Bahnhof eintippen: Die Tafel zeigt, ob dort DSA, DSA+, IRIS oder IRIS+ läuft und ob noch Alisa Palmer oder schon Heiko Grauel spricht. Grundlage sind eure Google-Maps-Listen, stündlich automatisch abgeglichen.</p>
+  <p>Bahnhof eintippen: Die Tafel zeigt, ob dort DSA, DSA+, IRIS oder IRIS+ läuft und ob noch Alisa Palmer oder schon Heiko Grauel spricht. Grundlage sind eure Google-Maps-Listen (stündlich abgeglichen) plus Einträge, die ihr hier direkt bearbeitet.</p>
   <div class="sbox">
     <div class="ac">
       <input id="q" type="search" placeholder="z. B. Mönchengladbach Hbf" autocomplete="off" aria-label="Bahnhof suchen" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sug">
       <ul class="sug" id="sug" role="listbox" hidden></ul>
     </div>
-    <select id="fs" aria-label="System filtern"><option value="">Alle Systeme</option><option>DSA</option><option>DSA+</option><option>IRIS</option><option>IRIS+</option><option>S-Bahn Berlin</option><option>S-Bahn Hamburg</option><option>S-Bahn München</option><option value="?">System unbekannt</option></select>
-    <select id="fp" aria-label="Sprecher filtern"><option value="">Alle Sprecher</option><option>Alisa Palmer</option><option>Heiko Grauel</option><option>Alisa Palmer + Heiko Grauel</option><option>Alisa Palmer (nur Abfertigung/Zugbetrieb)</option><option value="?">Sprecher unbekannt</option></select>
+    <select id="fs" aria-label="System filtern"></select>
+    <select id="fp" aria-label="Sprecher filtern"></select>
   </div>
   <div class="board" id="board" aria-live="polite"></div>
 </div></header>
 
 <style>
-.stats{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+.map{height:clamp(320px,55vh,560px);border-radius:12px;border:1px solid var(--line);overflow:hidden;background:var(--card)}
+.legend{display:flex;flex-wrap:wrap;gap:16px;margin-top:10px}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 0}
 .stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
-.stat b{font-size:24px;display:block;line-height:1.1}
+.stat b{font-size:22px;display:block;line-height:1.1;white-space:nowrap}
+</style>
+<section class="band"><div class="wrap">
+  <h2>Karte</h2>
+  <div class="map" id="map"></div>
+  <div class="legend small">
+    <span><span class="dot" style="background:var(--ali)"></span>noch Alisa Palmer (mind. ein System)</span>
+    <span><span class="dot" style="background:#ffd08a"></span>Alisa eingeschränkt (nur Abfertigung/Zugbetrieb/Durchfahrten)</span>
+    <span><span class="dot" style="background:var(--hei)"></span>nur noch Heiko Grauel</span>
+    <span><span class="dot" style="background:var(--unk)"></span>unbekannt</span>
+  </div>
+  <div class="stats" id="stats"></div>
+</div></section>
+
+<style>
 .list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
 .it{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;cursor:pointer;text-align:left;display:block;width:100%;min-height:0;font-weight:400}
 .it h3{margin:0 0 6px;font-size:18px;line-height:1.2}
 .tags{display:flex;flex-wrap:wrap;gap:6px}
 .tag{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:14px;white-space:nowrap}
 .empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px}
+.more{margin-top:14px}
 </style>
-<section class="band"><div class="wrap">
-  <h2>Alle erfassten Bahnhöfe</h2>
-  <div class="stats" id="stats"></div>
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2 id="lh">Bahnhöfe</h2>
   <div class="list" id="list"></div>
+  <div class="more" id="more"></div>
 </div></section>
 
 <style>
-.map{height:clamp(320px,55vh,560px);border-radius:12px;border:1px solid var(--line);overflow:hidden;background:var(--card)}
-.legend{display:flex;flex-wrap:wrap;gap:16px;margin-top:10px}
-.legend span{display:inline-flex;align-items:center;gap:8px}
 .src{display:grid;gap:10px}
 .srow{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline}
-.srow b{font-size:18px}
-.srow a{color:inherit}
+.srow b{font-size:18px}.srow a{color:inherit}
+details.adm{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin-top:16px}
+details.adm summary{cursor:pointer;font-weight:700;min-height:28px}
+details.adm textarea{width:100%;min-height:260px;font:14px/1.45 ui-monospace,Consolas,monospace;margin-top:10px}
+.frow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.msg{font-weight:600;min-height:1.5em}
 </style>
-<section class="band" style="padding-top:0"><div class="wrap">
-  <h2>Karte</h2>
-  <div class="map" id="map"></div>
-  <div class="legend small">
-    <span><span class="dot" style="background:var(--ali)"></span>noch Alisa Palmer (mind. ein System)</span>
-    <span><span class="dot" style="background:var(--hei)"></span>nur noch Heiko Grauel</span>
-    <span><span class="dot" style="background:#ffd08a"></span>Alisa nur noch Abfertigung/Zugbetrieb</span>
-    <span><span class="dot" style="background:linear-gradient(90deg,var(--ali) 50%,var(--hei) 50%)"></span>Alisa + Heiko (Liste/Tafel; auf der Karte koralle)</span>
-    <span><span class="dot" style="background:var(--unk)"></span>unbekannt</span>
+<style>
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:20px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px}
+.panel h3{margin:0 0 8px;font-size:20px}
+.panel ol{padding-left:20px;margin:8px 0 14px}
+.frow > input[type=text],.frow > input:not([type]){flex:1 1 200px}
+.panel textarea{width:100%;min-height:110px;resize:vertical}
+.mode{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-bottom:20px}
+.mode b{flex:1 1 260px}
+.pv{max-height:320px;overflow:auto;border:1px solid var(--line);border-radius:8px;padding:6px 10px;margin:8px 0}
+.pv label{display:flex;gap:8px;align-items:baseline;margin:4px 0}
+.pv input{min-height:auto;width:20px;height:20px;flex:none}
+</style>
+<section class="band" style="padding-top:0" id="pflege"><div class="wrap">
+  <h2>Daten pflegen</h2>
+  <div class="mode" id="mode"></div>
+  <div class="grid2">
+    <div class="panel">
+      <h3>Takeout-CSV importieren</h3>
+      <p class="small mut">Takeout liefert oft leere Dateien, besonders bei Listen, die jemand anderes angelegt hat. Dann den Text-Import daneben nehmen.</p>
+      <ol class="small">
+        <li>Auf <a href="https://takeout.google.com/" target="_blank" rel="noopener">takeout.google.com</a> nur „Gespeichert“ auswählen und exportieren.</li>
+        <li>Im ZIP liegt pro Liste eine CSV-Datei (Titel, Notiz, URL).</li>
+        <li>Dateien hier auswählen und pro Liste festlegen, was gilt, wenn in der Notiz nichts steht.</li>
+      </ol>
+      <input type="file" id="files" accept=".csv,text/csv" multiple aria-label="CSV-Dateien">
+      <div id="imp"></div>
+      <div class="msg" id="impMsg"></div>
+    </div>
+    <div class="panel">
+      <h3>Text aus Google Maps einfügen</h3>
+      <ol class="small">
+        <li>Liste am PC in Google Maps öffnen und ganz nach unten scrollen, damit alle Orte geladen sind.</li>
+        <li>Mit der Maus über die ganze Liste ziehen (vom ersten bis zum letzten Ort), kopieren und hier einfügen.</li>
+        <li>„Vorschau“ drücken, Fehltreffer abhaken, übernehmen.</li>
+      </ol>
+      <div class="frow"><select id="pSys" aria-label="Standard-System"></select><select id="pSpk" aria-label="Standard-Sprecher"></select></div>
+      <textarea id="pTxt" placeholder="Kopierten Listentext hier einfügen" aria-label="Listentext"></textarea>
+      <div class="frow"><button id="pPrev">Vorschau</button></div>
+      <div id="pOut"></div>
+      <div class="msg" id="pMsg"></div>
+    </div>
+    <div class="panel">
+      <h3>Bahnhof von Hand eintragen</h3>
+      <div class="frow"><input id="mName" placeholder="Bahnhof" aria-label="Bahnhof" maxlength="120"></div>
+      <div class="frow"><select id="mSys" aria-label="System"></select><select id="mSpk" aria-label="Sprecher"></select></div>
+      <div class="frow"><input id="mUrl" placeholder="Google-Maps-Link (optional)" aria-label="Google-Maps-Link"></div>
+      <div class="frow"><input id="mNote" placeholder="Notiz (optional)" aria-label="Notiz" maxlength="500"><button class="pri" id="mAdd">Eintragen</button></div>
+      <p class="small mut">Mehrere Systeme an einem Bahnhof: Bahnhof oben suchen und auf der Tafel „Bearbeiten“ drücken.</p>
+      <div class="msg" id="mMsg"></div>
+    </div>
+    <div class="panel">
+      <h3>Mit den anderen teilen</h3>
+      <p class="small mut" id="shInfo"></p>
+      <div class="frow"><button id="cp">Daten kopieren</button><button id="push" class="pri" hidden>Für alle speichern</button></div>
+      <textarea id="paste" placeholder="JSON von Freunden hier einfügen" aria-label="JSON einfügen"></textarea>
+      <div class="frow"><button id="pasteIn">Einfügen &amp; zusammenführen</button><button id="wipe" class="warn">Lokale Daten löschen</button></div>
+      <div class="msg" id="shMsg"></div>
+    </div>
   </div>
 </div></section>
 
 <section class="band" style="padding-top:0"><div class="wrap">
   <h2>Quellen</h2>
-  <div class="src" id="src"><p class="mut">Lade data.json …</p></div>
-  <p class="small mut">Änderungen in den Google-Maps-Listen erscheinen hier spätestens nach einer Stunde. In der Notiz bzw. Beschreibung eines Ortes werden DSA, DSA+, IRIS, IRIS+, S-Bahn Berlin/Hamburg/München sowie Alisa/Palmer und Heiko/Grauel erkannt. „Alisa+Heiko“ heißt: normale Ansagen Alisa, Sonderansagen Heiko. „Abfertigung“ oder „Zugbetrieb“ heißt: Alisa spricht nur noch diese Ansagen. Mehrere Angaben mit Komma oder Semikolon trennen, z. B. „DSA+ Heiko; IRIS+ Alisa+Heiko“. Ohne Notiz gilt, was im Listennamen oder in der Listenbeschreibung steht.</p>
+  <div class="src" id="src"><p class="mut">Lade Daten …</p></div>
+  <p class="small mut">Änderungen in den Google-Maps-Listen erscheinen hier spätestens nach einer Stunde, Änderungen über „Daten pflegen“ und „Bearbeiten“ sofort. Erkannt wird in Listenname, Listenbeschreibung und Notiz: DSA, DSA+, IRIS, IRIS+, „IRIS(+)“ (eins von beiden), Alisa/Palmer, Heiko/Grauel. „Alisa+Heiko“ oder „Sonderansagen von Heiko“ heißt: normale Ansagen Alisa, Sonderansagen Heiko. „Nur Abfertigung“, „Nur Zugbetrieb“, „Nur Zugdurchfahrten“ heißt: Alisa eingeschränkt. „Mit Zugbetrieb“ ändert nichts. „S-Bahn Berlin/Hamburg/München“ markiert das S-Bahn-Netz, das System bleibt das der Liste. Mehrere Angaben mit Komma oder Semikolon trennen, z. B. „DSA+ Heiko; IRIS+ Alisa+Heiko“. Manuelle Einträge gehen vor die Google-Maps-Daten.</p>
+  <details class="adm" id="adm">
+    <summary id="admS">Manuelle Einträge als JSON bearbeiten</summary>
+    <p class="small mut">Alle Einträge, die über „Bearbeiten“ angelegt wurden. <code>hidden: true</code> blendet einen Bahnhof aus den Maps-Daten aus. Systeme: IRIS+, IRIS(+), IRIS, DSA+, DSA, ?. Sprecher: Alisa Palmer, Heiko Grauel, Alisa Palmer + Heiko Grauel, Alisa Palmer (nur Abfertigung/Zugbetrieb), ?. Netz (optional, Feld <code>net</code>): S-Bahn Berlin, S-Bahn Hamburg, S-Bahn München.</p>
+    <textarea id="js" spellcheck="false" aria-label="Manuelle Einträge als JSON"></textarea>
+    <div class="frow"><input id="jsPw" type="password" style="flex:0 1 200px" placeholder="Passwort" aria-label="Passwort" autocomplete="current-password"><button class="pri" id="jsSave">JSON speichern</button><button id="jsReset">Zurücksetzen</button></div>
+    <div class="msg" id="jsMsg"></div>
+  </details>
 </div></section>
+
+<style>
+.ov{position:fixed;inset:0;z-index:3000;background:#000a;display:grid;place-items:center;padding:16px}
+.ov[hidden]{display:none}
+.dlg{background:var(--card);color:var(--ink);border-radius:14px;padding:22px;width:min(560px,100%);max-height:92vh;overflow:auto;box-shadow:0 24px 60px #000a}
+.dlg h3{margin:0 0 4px;font-size:24px;line-height:1.1}
+.dlg label{display:block;font-weight:600;margin:12px 0 4px}
+.dlg input,.dlg textarea{width:100%}
+.dlg textarea{min-height:70px;resize:vertical}
+.frow2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) 44px;gap:8px;margin:6px 0}
+.frow2 button{padding:0}
+.dlg .bar{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.dlg .bar .sp{flex:1}
+button.warn{color:#d8452b;border-color:#d8452b55}
+</style>
+<div class="ov" id="ov" hidden>
+  <form class="dlg" id="ed" novalidate>
+    <h3 id="edT">Bahnhof bearbeiten</h3>
+    <p class="small mut" id="edS"></p>
+    <label for="edName">Bahnhof</label>
+    <input id="edName" required maxlength="120">
+    <label>Systeme und Sprecher</label>
+    <div id="edRows"></div>
+    <button type="button" id="edAdd">+ System hinzufügen</button>
+    <label for="edNote">Notiz</label>
+    <textarea id="edNote" maxlength="500"></textarea>
+    <label for="edNet">S-Bahn-Netz</label>
+    <select id="edNet"><option value="">kein S-Bahn-Netz</option><option>S-Bahn Berlin</option><option>S-Bahn Hamburg</option><option>S-Bahn München</option></select>
+    <label for="edUrl">Google-Maps-Link (optional, für die Karte)</label>
+    <input id="edUrl" inputmode="url" placeholder="https://maps.app.goo.gl/…">
+    <div class="frow2" id="edCred" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)">
+      <div><label for="edBy">Dein Name</label><input id="edBy" maxlength="40" autocomplete="nickname"></div>
+      <div><label for="edPw">Passwort</label><input id="edPw" type="password" autocomplete="current-password"></div>
+    </div>
+    <div class="msg" id="edMsg"></div>
+    <div class="bar">
+      <button class="pri" type="submit">Speichern</button>
+      <button type="button" id="edCancel">Abbrechen</button>
+      <span class="sp"></span>
+      <button type="button" class="warn" id="edReset" hidden>Manuelle Änderung zurücksetzen</button>
+      <button type="button" class="warn" id="edHide" hidden>Aus dem Atlas ausblenden</button>
+    </div>
+  </form>
+</div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
@@ -121,13 +245,24 @@ input,select,textarea{min-height:44px;padding:8px 12px;border-radius:8px;border:
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const BOTH = 'Alisa Palmer + Heiko Grauel';
-const ABF = 'Alisa Palmer (nur Abfertigung/Zugbetrieb)';
+const ABF = 'Alisa Palmer (nur Abfertigung/Zugbetrieb)';   // Wert bleibt, Anzeige: „eingeschränkt“
+const SPKS = ['Alisa Palmer', 'Heiko Grauel', BOTH, ABF, '?'];
+const SYS = ['IRIS+','IRIS(+)','IRIS','DSA+','DSA','?'];
+const NETS = ['S-Bahn Berlin','S-Bahn Hamburg','S-Bahn München'];
+const OLD = ['DSA', 'IRIS'];           // dort spricht nie Heiko
 const SPK = {[ABF]:'#ffd08a','Alisa Palmer':'#ff7a59','Heiko Grauel':'#5cc8ff',[BOTH]:'linear-gradient(90deg,#ff7a59 50%,#5cc8ff 50%)','?':'#9aa5bd'};
-const SYS = ['IRIS+','IRIS','DSA+','DSA','S-Bahn Berlin','S-Bahn Hamburg','S-Bahn München','?'];
-const short = v => v === '?' ? 'unbekannt' : v === BOTH ? 'Alisa + Heiko' : v === ABF ? 'Alisa (nur Abf.)' : v.split(' ')[0];
-const hint = v => v === 'Heiko Grauel' ? 'schon umgestellt' : v === 'Alisa Palmer' ? 'noch Alisa' : v === BOTH ? 'normal Alisa, Sonderansagen Heiko' : v === ABF ? 'Alisa nur Abfertigung/Zugbetrieb' : '';
-const lbl = v => v === '?' ? 'unbekannt' : v;
-let data = [], meta = {lists: []}, map = null, layer = null;
+const lbl = v => v === '?' ? 'unbekannt' : v === ABF ? 'Alisa Palmer eingeschränkt' : v === 'IRIS(+)' ? 'IRIS / IRIS+' : v;
+const short = v => v === '?' ? 'unbekannt' : v === BOTH ? 'Alisa + Heiko' : v === ABF ? 'Alisa eingeschr.' : v.split(' ')[0];
+const hint = v => v === 'Heiko Grauel' ? 'schon umgestellt' : v === 'Alisa Palmer' ? 'noch Alisa' : v === BOTH ? 'normal Alisa, Sonderansagen Heiko' : v === ABF ? 'Alisa nur Abfertigung/Zugbetrieb/Durchfahrten' : '';
+const ls = {get(k){ try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } }, set(k, v){ try { localStorage.setItem(k, v); } catch (e) {} }};
+
+let API = '', mapsRecs = [], manual = [], local = [], data = [], meta = {lists: []}, map = null, layer = null, listN = 60;
+try { const l = JSON.parse(ls.get('atlas-local') || '[]'); if (Array.isArray(l)) local = l; } catch (e) {}
+const saveLocal = () => ls.set('atlas-local', JSON.stringify(local));
+
+$('fs').innerHTML = '<option value="">Alle Systeme</option>' + SYS.map(s => `<option value="${esc(s)}">${s === '?' ? 'System unbekannt' : esc(lbl(s))}</option>`).join('')
+  + '<optgroup label="S-Bahn-Netz">' + NETS.map(n => `<option value="net:${esc(n)}">${esc(n)}</option>`).join('') + '</optgroup>';
+$('fp').innerHTML = '<option value="">Alle Sprecher</option>' + SPKS.map(s => `<option value="${esc(s)}">${s === '?' ? 'Sprecher unbekannt' : esc(lbl(s))}</option>`).join('');
 
 function norm(s){
   return String(s||'').toLowerCase()
@@ -135,17 +270,22 @@ function norm(s){
     .replace(/\bhbf\b\.?/g,'hauptbahnhof').replace(/\bbf\b\.?/g,'bahnhof').replace(/\bst\.\s*/g,'sankt ')
     .replace(/[^a-z0-9]+/g,' ').trim();
 }
+// "Walsrode Bahnhof" und "Bahnhof Walsrode" sollen derselbe Bahnhof sein
+const key = s => norm(s).replace(/\b(bahnhof|bf)\b/g, ' ').replace(/\s+/g, ' ').trim() || norm(s);
 function detect(seg){
-  let sys = null, spk = null;
-  if (/s-?\s*bahn\s*berlin/i.test(seg)) sys = 'S-Bahn Berlin';
-  else if (/s-?\s*bahn\s*hamburg/i.test(seg)) sys = 'S-Bahn Hamburg';
-  else if (/s-?\s*bahn\s*m(ü|ue|u)nchen/i.test(seg)) sys = 'S-Bahn München';
+  let sys = null, net = null;
+  if (/s-?\s*bahn\s*berl/i.test(seg)) net = 'S-Bahn Berlin';
+  else if (/s-?\s*bahn\s*hamb/i.test(seg)) net = 'S-Bahn Hamburg';
+  else if (/s-?\s*bahn\s*m(ü|ue|u)n/i.test(seg)) net = 'S-Bahn München';
+  if (/iris\s*\(\s*\+\s*\)/i.test(seg)) sys = 'IRIS(+)';
   else if (/iris\s*(\+|plus)/i.test(seg)) sys = 'IRIS+'; else if (/\biris\b/i.test(seg)) sys = 'IRIS';
   else if (/dsa\s*-?\s*(\+|plus)/i.test(seg)) sys = 'DSA+'; else if (/\bdsa\b/i.test(seg)) sys = 'DSA';
   const h = /heiko|grauel/i.test(seg), a = /alisa|palmer/i.test(seg);
-  const abf = /abfertigung|zugbetrieb/i.test(seg);
-  spk = abf ? ABF : h && a ? BOTH : h ? 'Heiko Grauel' : a ? 'Alisa Palmer' : null;
-  return {sys, spk};
+  // „Nur Abfertigung“, „Nur Zugdurchfahrten“ … – „mit Zugbetrieb“ heißt dagegen: Alisa macht das zusätzlich
+  const abf = /\bnur\b[^,;]*?(abfer?tigung|zugbetrieb|durchfa)/i.test(seg) || /eingeschr(ä|ae)nkt/i.test(seg);
+  const sonder = h && /sonderansage/i.test(seg);
+  const spk = abf ? ABF : (h && a) || sonder ? BOTH : h ? 'Heiko Grauel' : a ? 'Alisa Palmer' : null;
+  return {sys, spk, net};
 }
 function findings(text, defSys, defSpk){
   const out = [];
@@ -158,23 +298,51 @@ function findings(text, defSys, defSpk){
   if (!out.length) out.push({sys:defSys, spk:defSpk});
   return out;
 }
+const netOf = text => { const d = detect(String(text || '')); return d.net; };
 function build(json){
   const recs = new Map();
   for (const l of json.lists || []) {
     const t = detect(l.title || ''), b = detect(l.description || '');
-    const defSys = l.system || t.sys || b.sys || '?', defSpk = (l.speaker && l.speaker !== 'Alisa Palmer' ? l.speaker : null) || t.spk || b.spk || l.speaker || 'Alisa Palmer';
+    const defSys = l.system || t.sys || b.sys || '?';
+    const defSpk = (l.speaker && l.speaker !== 'Alisa Palmer' ? l.speaker : null) || t.spk || b.spk || l.speaker || 'Alisa Palmer';
     for (const p of l.places || []) {
-      const k = norm(p.name); if (!k) continue;
+      const k = key(p.name); if (!k) continue;
       let r = recs.get(k);
-      if (!r) { r = {name:p.name, note:'', lists:[], f:[], lat:p.lat, lng:p.lng, address:p.address||''}; recs.set(k, r); }
+      if (!r) { r = {name:p.name, note:'', lists:[], f:[], lat:p.lat, lng:p.lng, address:p.address||'', net:null}; recs.set(k, r); }
       if (r.lat == null && p.lat != null) { r.lat = p.lat; r.lng = p.lng; }
       if (p.note && !r.note.includes(p.note)) r.note = r.note ? r.note + ' · ' + p.note : p.note;
+      r.net = r.net || netOf(p.note);
       if (!r.lists.includes(l.title)) r.lists.push(l.title);
       for (const f of findings(p.note, defSys, defSpk)) if (!r.f.some(x => x.sys === f.sys && x.spk === f.spk)) r.f.push(f);
     }
   }
   return [...recs.values()];
 }
+function coords(url){
+  const m = /@(-?\d+\.\d+),(-?\d+\.\d+)/.exec(url) || /!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/.exec(url) || /query=(-?\d+\.\d+)(?:,|%2C)(-?\d+\.\d+)/.exec(url);
+  return m ? [+m[1], +m[2]] : null;
+}
+// alte Einträge mit „S-Bahn …“ als System: als Netz übernehmen
+function fixF(f){ return (Array.isArray(f) ? f : []).map(x => NETS.includes(x.sys) ? {sys: 'IRIS(+)', spk: x.spk, net: x.sys} : x); }
+// Maps-Daten + manuelle Einträge (für alle) + lokale Einträge (nur dieser Browser)
+function apply(){
+  const by = new Map(mapsRecs.map(r => [key(r.name), {...r, f: r.f.slice(), lists: r.lists.slice()}]));
+  for (const [src, arr] of [['Manuell', manual], ['Lokal', local]]) for (const m of arr) {
+    const k = key(m.name); if (!k) continue;
+    if (m.hidden) { by.delete(k); continue; }
+    let r = by.get(k);
+    if (!r) { r = {name: m.name, note: '', lists: [], f: [], lat: null, lng: null, address: '', net: null}; by.set(k, r); }
+    const f = fixF(m.f);
+    if (f.length) r.f = f.map(x => ({sys: x.sys, spk: x.spk}));
+    r.net = m.net || f.map(x => x.net).find(Boolean) || r.net || netOf(m.note);
+    if (m.note) r.note = m.note;
+    if (m.lat != null && m.lng != null) { r.lat = m.lat; r.lng = m.lng; }
+    if (!r.lists.includes(src)) r.lists.push(src);
+    r.man = m; r.src = src;
+  }
+  data = [...by.values()];
+}
+
 function colour(d){ return d.f.some(f => f.spk === 'Alisa Palmer' || f.spk === BOTH) ? SPK['Alisa Palmer'] : d.f.some(f => f.spk === ABF) ? SPK[ABF] : d.f.every(f => f.spk === 'Heiko Grauel') ? SPK['Heiko Grauel'] : SPK['?']; }
 function mapsLink(d){
   const q = d.lat != null ? `${d.lat},${d.lng}` : d.name + ' Bahnhof';
@@ -185,9 +353,11 @@ function photoLink(name){
 }
 function matches(d){
   const fs = $('fs').value, fp = $('fp').value;
-  return d.f.some(f => (!fs || f.sys === fs) && (!fp || f.spk === fp));
+  if (fs.startsWith('net:')) return d.net === fs.slice(4) && (!fp || d.f.some(f => f.spk === fp));
+  const sysOk = f => !fs || f.sys === fs || (f.sys === 'IRIS(+)' && (fs === 'IRIS' || fs === 'IRIS+'));
+  return d.f.some(f => sysOk(f) && (!fp || f.spk === fp));
 }
-function sortF(f){ const o = SYS; return [...f].sort((a,b) => o.indexOf(a.sys) - o.indexOf(b.sys)); }
+function sortF(f){ return [...f].sort((a,b) => SYS.indexOf(a.sys) - SYS.indexOf(b.sys)); }
 function irisGuess(why){
   return `<div class="row guess"><span class="sys">IRIS / IRIS+</span>
     <span class="spk"><span class="dot" style="background:var(--hei)"></span>meist schon Heiko Grauel</span>
@@ -197,48 +367,84 @@ function boardRows(d){
   return sortF(d.f).map(f => `<div class="row"><span class="sys">${esc(lbl(f.sys))}</span>
     <span class="spk"><span class="dot" style="background:${SPK[f.spk]||SPK['?']}"></span>${esc(f.spk === '?' ? 'Sprecher unbekannt' : f.spk)}</span>
     <span class="small" style="color:#c9d6ff">${esc(hint(f.spk))}</span></div>`).join('')
-    + (d.f.some(f => f.sys === 'IRIS' || f.sys === 'IRIS+') ? '' : irisGuess('nicht in der IRIS-Liste'));
+    + (d.f.some(f => /^IRIS/.test(f.sys)) ? '' : irisGuess('nicht in der IRIS-Liste'));
 }
+const editBtn = (name, label, cls = '') => `<button class="${cls}" data-edit="${esc(name)}">${label}</button>`;
 function showBoard(d){
-  $('board').innerHTML = `<div class="st">${esc(d.name)}</div>
+  const ed = d.man ? `<span class="edited">${d.src === 'Lokal' ? 'lokal ' : ''}bearbeitet${d.man.by ? ' von ' + esc(d.man.by) : ''}${d.man.updated ? ' am ' + esc(new Date(d.man.updated).toLocaleDateString('de-DE')) : ''}</span>` : '';
+  $('board').innerHTML = `<div class="st">${esc(d.name)}${d.net ? `<span class="edited" style="color:#fff;background:#ffffff22">${esc(d.net)}</span>` : ''}${ed}</div>
     <div class="sub">Aus: ${esc(d.lists.join(', '))} · <a href="${esc(mapsLink(d))}" target="_blank" rel="noopener">in Google Maps öffnen</a> · ${photoLink(d.name)}${d.address ? ' · ' + esc(d.address) : ''}</div>
     <div class="rows">${boardRows(d)}</div>
     ${d.note ? `<div class="ticker">Notiz: ${esc(d.note)}</div>` : ''}
-    <button class="share" data-share="${esc(d.name)}">Link teilen</button>`;
+    <div class="acts"><button data-share="${esc(d.name)}">Link teilen</button>${editBtn(d.name, 'Bearbeiten')}</div>`;
 }
-function setURL(name){
-  try { history.replaceState(null, '', name ? '?bf=' + encodeURIComponent(name) : location.pathname); } catch (e) {}
+
+// Tippfehler-tolerante Suche
+function lev(a, b, max){
+  if (Math.abs(a.length - b.length) > max) return max + 1;
+  let prev = Array.from({length: b.length + 1}, (_, i) => i);
+  for (let i = 1; i <= a.length; i++) {
+    const cur = [i]; let best = i;
+    for (let j = 1; j <= b.length; j++) { cur[j] = Math.min(prev[j] + 1, cur[j-1] + 1, prev[j-1] + (a[i-1] === b[j-1] ? 0 : 1)); best = Math.min(best, cur[j]); }
+    if (best > max) return max + 1;
+    prev = cur;
+  }
+  return prev[b.length];
 }
-function shareURL(name){ return location.origin + location.pathname + '?bf=' + encodeURIComponent(name); }
-function pick(name){
-  const d = data.find(x => x.name === name); if (!d) return;
-  hideSug(); $('q').value = d.name; render(); setURL(d.name);
-  if (map && d.lat != null) map.setView([d.lat, d.lng], Math.max(map.getZoom(), 12));
-  $('board').scrollIntoView({behavior:'smooth', block:'center'});
+function fuzzy(q, n = 5){
+  const max = Math.max(2, Math.floor(q.length / 4));
+  return data.map(d => {
+    const k = norm(d.name);
+    let s = lev(q, k, max);
+    if (s > max) for (const w of k.split(' ')) if (w.length > 3) s = Math.min(s, lev(q, w, max) + 1);  // Teilwort
+    if (s > max && k.length > q.length) s = Math.min(s, lev(q, k.slice(0, q.length), max) + 1); // Anfang
+    return [s, d];
+  }).filter(([s]) => s <= max).sort((a, b) => a[0] - b[0]).slice(0, n).map(x => x[1]);
+}
+function search(qRaw){
+  const q = norm(qRaw); if (!q) return data.filter(matches);
+  const ws = q.split(' ');
+  const hits = data.filter(d => { const k = norm(d.name); return ws.every(w => k.includes(w)); });
+  hits.sort((a,b) => (norm(a.name).startsWith(q) ? 0 : 1) - (norm(b.name).startsWith(q) ? 0 : 1) || a.name.localeCompare(b.name,'de'));
+  return hits;
 }
 
 function render(){
-  const q = norm($('q').value);
-  const hits = data.filter(d => (!q || norm(d.name).includes(q) || q.split(' ').every(w => norm(d.name).includes(w))) && matches(d))
-    .sort((a,b) => (norm(a.name).startsWith(q) ? 0 : 1) - (norm(b.name).startsWith(q) ? 0 : 1) || a.name.localeCompare(b.name,'de'));
+  const raw = $('q').value.trim(), q = norm(raw), filt = $('fs').value || $('fp').value;
+  const found = search(raw), hits = found.filter(matches);
   if (!data.length) {
-    $('board').innerHTML = `<div class="st">Noch keine Daten</div><div class="sub">Der stündliche Abruf hat noch nichts geliefert. Unten unter „Quellen“ steht der Stand.</div>`;
+    $('board').innerHTML = `<div class="st">Noch keine Daten</div><div class="sub">Der Abruf hat noch nichts geliefert. Unten unter „Quellen“ steht der Stand.</div>`;
   } else if (q && hits.length) showBoard(hits[0]);
   else if (q) {
-    $('board').innerHTML = `<div class="st">${esc($('q').value)}</div><div class="sub">Steht in keiner eurer Listen · ${photoLink($('q').value)}</div>
-      <div class="rows">${irisGuess('in euren Listen steht bei IRIS nie Heiko')}<div class="row guess"><span class="sys">DSA / DSA+</span><span class="spk"><span class="dot" style="background:var(--unk)"></span>nicht erfasst</span><span class="small" style="color:#c9d6ff">Ansage anhören und in Maps eintragen</span></div></div>`;
+    const alt = fuzzy(q, 4);
+    $('board').innerHTML = `<div class="st">${esc(raw)}</div><div class="sub">Steht in keiner eurer Listen · ${photoLink(raw)}</div>
+      ${alt.length ? `<div class="ticker">Meintest du: ${alt.map(d => `<a href="#" data-pick="${esc(d.name)}" style="color:#0a1a4a">${esc(d.name)}</a>`).join(', ')}?</div>` : ''}
+      <div class="rows" style="margin-top:14px">${irisGuess('in euren Listen steht bei IRIS nie Heiko')}<div class="row guess"><span class="sys">DSA / DSA+</span><span class="spk"><span class="dot" style="background:var(--unk)"></span>nicht erfasst</span><span class="small" style="color:#c9d6ff">Ansage anhören und eintragen</span></div></div>
+      <div class="acts">${editBtn(raw, 'Als Bahnhof hinzufügen', 'y')}</div>`;
   } else {
-    $('board').innerHTML = `<div class="st">Bahnhof suchen</div><div class="sub">${data.length} Bahnhöfe aus ${meta.lists.length} Listen. Tippe oben einen Namen ein oder wähle einen auf der Karte.</div>
-      <div class="ticker">Regel: Bei IRIS und IRIS+ steht in euren Listen nur Alisa. Fehlt ein Bahnhof dort, spricht meist schon Heiko Grauel.</div>`;
+    $('board').innerHTML = `<div class="st">Bahnhof suchen</div><div class="sub">${data.length} Bahnhöfe aus ${meta.lists.length} Listen${manual.length ? ` und ${manual.length} manuellen Einträgen` : ''}. Tippe oben einen Namen ein oder wähle einen auf der Karte.</div>
+      <div class="ticker">Regel: Bei IRIS und IRIS+ steht in euren Listen nur Alisa. Fehlt ein Bahnhof dort, spricht meist schon Heiko Grauel.</div>
+      <div class="acts">${editBtn('', 'Bahnhof hinzufügen')}</div>`;
   }
+  // Zahlen
   const cnt = (s, p) => data.filter(d => d.f.some(f => f.sys === s && (!p || f.spk === p))).length;
   const st = [['Bahnhöfe', data.length]];
-  for (const s of SYS.slice(0, -1)) if (cnt(s)) st.push([s + ' · Alisa / beide / Heiko', `${cnt(s,'Alisa Palmer')} / ${cnt(s,BOTH)} / ${cnt(s,'Heiko Grauel')}`]);
+  for (const s of SYS.slice(0, -1)) if (cnt(s)) st.push([lbl(s) + ' · Alisa / eingeschr. / Heiko', `${cnt(s,'Alisa Palmer') + cnt(s,BOTH)} / ${cnt(s,ABF)} / ${cnt(s,'Heiko Grauel')}`]);
+  for (const n of NETS) { const c = data.filter(d => d.net === n).length; if (c) st.push([n, c]); }
   $('stats').innerHTML = st.map(([k,v]) => `<div class="stat"><b>${esc(v)}</b><span class="small mut">${esc(k)}</span></div>`).join('');
-  $('list').innerHTML = hits.length ? hits.slice(0, 400).map(d => `<button class="it" data-pick="${esc(d.name)}"><h3>${esc(d.name)}</h3><span class="tags">${
-      sortF(d.f).map(f => `<span class="tag"><span class="dot" style="background:${SPK[f.spk]||SPK['?']}"></span>${esc(lbl(f.sys))} · ${esc(short(f.spk))}</span>`).join('')
-    }</span></button>`).join('') + (hits.length > 400 ? `<p class="mut">… und ${hits.length - 400} weitere. Suche genauer.</p>` : '')
-    : `<div class="empty mut">${data.length ? 'Nichts gefunden für diese Suche und Filter.' : 'Noch keine Bahnhöfe.'}</div>`;
+  // Liste nur bei Suche/Filter oder auf Wunsch
+  const show = q || filt || listN > 60;
+  $('lh').textContent = q || filt ? `${hits.length} Treffer` : 'Bahnhöfe';
+  if (!show) {
+    $('list').innerHTML = '';
+    $('more').innerHTML = data.length ? `<button id="all">Alle ${data.length} Bahnhöfe anzeigen</button>` : '';
+  } else {
+    $('list').innerHTML = hits.length ? hits.slice(0, listN).map(d => `<button class="it" data-pick="${esc(d.name)}"><h3>${esc(d.name)}${d.net ? ` <span class="small mut">· ${esc(d.net)}</span>` : ''}</h3><span class="tags">${
+        sortF(d.f).map(f => `<span class="tag"><span class="dot" style="background:${SPK[f.spk]||SPK['?']}"></span>${esc(lbl(f.sys))} · ${esc(short(f.spk))}</span>`).join('')
+      }</span></button>`).join('') : `<div class="empty mut">Nichts gefunden für diese Suche und Filter.</div>`;
+    $('more').innerHTML = (hits.length > listN ? `<button id="moreB">Weitere ${Math.min(120, hits.length - listN)} anzeigen</button> ` : '')
+      + (listN > 60 && !q && !filt ? '<button id="less">Liste einklappen</button>' : '');
+  }
   drawMap(hits);
 }
 
@@ -254,7 +460,7 @@ function drawMap(hits){
     if (d.lat == null) continue;
     const m = L.circleMarker([d.lat, d.lng], {radius: 7, color: '#06194f', weight: 1.5, fillColor: colour(d), fillOpacity: .95});
     m.bindTooltip(d.name + ' – ' + sortF(d.f).map(f => lbl(f.sys) + ' ' + short(f.spk)).join(', '));
-    m.on('click', () => pick(d.name));
+    m.on('click', () => pick(d.name, false));
     layer.addLayer(m);
   }
 }
@@ -262,27 +468,41 @@ function drawMap(hits){
 function renderSources(){
   const when = meta.updated ? new Date(meta.updated).toLocaleString('de-DE', {dateStyle: 'medium', timeStyle: 'short'}) : 'noch nie';
   $('src').innerHTML = (meta.lists.length ? meta.lists.map(l => `<div class="srow"><b>${esc(l.title || 'Liste')}</b>
-      <span class="mut">${(l.places || []).length} Orte</span>${l.description ? `<span class="mut" style="flex-basis:100%">${esc(l.description)}</span>` : ''}
-      <a href="${/^https:\/\//.test(l.url) ? esc(l.url) : '#'}" target="_blank" rel="noopener">in Google Maps öffnen</a></div>`).join('') : '<p class="mut">Noch keine Liste abgerufen.</p>')
-    + `<p class="small mut">Letzte Änderung der Listen: ${esc(when)}</p>`;
+      <span class="mut">${(l.places || []).length} Orte</span>
+      <a href="${/^https:\/\//.test(l.url) ? esc(l.url) : '#'}" target="_blank" rel="noopener">in Google Maps öffnen</a>${l.description ? `<span class="mut" style="flex-basis:100%">${esc(l.description)}</span>` : ''}</div>`).join('') : '<p class="mut">Noch keine Liste abgerufen.</p>')
+    + `<div class="srow"><b>Manuell (für alle)</b><span class="mut">${manual.length} Einträge</span>${API ? '' : '<span class="mut" style="flex-basis:100%">Schnittstelle noch nicht eingerichtet (config.json → api).</span>'}</div>`
+    + (local.length ? `<div class="srow"><b>Lokal (nur dieser Browser)</b><span class="mut">${local.length} Einträge</span></div>` : '')
+    + `<p class="small mut">Letzte Änderung der Maps-Listen: ${esc(when)}</p>`;
+  $('js').value = JSON.stringify(API ? manual : local, null, 1);
+  $('jsPw').hidden = !API;
+}
+
+function setURL(name){
+  try { history.replaceState(null, '', name ? '?bf=' + encodeURIComponent(name) : location.pathname); } catch (e) {}
+}
+function shareURL(name){ return location.origin + location.pathname + '?bf=' + encodeURIComponent(name); }
+function pick(name, scroll = true){
+  const d = data.find(x => x.name === name); if (!d) return;
+  hideSug(); $('q').value = d.name; render(); setURL(d.name);
+  if (map && d.lat != null) map.setView([d.lat, d.lng], Math.max(map.getZoom(), 12));
+  if (scroll) $('board').scrollIntoView({behavior:'smooth', block:'center'});
 }
 
 // Vorschläge unter der Suche
 let sugIdx = -1, sugItems = [];
 function hideSug(){ $('sug').hidden = true; $('q').setAttribute('aria-expanded', 'false'); sugIdx = -1; }
 function showSug(){
-  const q = norm($('q').value);
+  const raw = $('q').value.trim(), q = norm(raw);
   if (!q) { hideSug(); return; }
-  const ws = q.split(' ');
-  sugItems = data.filter(d => matches(d) && ws.every(w => norm(d.name).includes(w)))
-    .sort((a,b) => (norm(a.name).startsWith(q) ? 0 : 1) - (norm(b.name).startsWith(q) ? 0 : 1) || a.name.localeCompare(b.name,'de'))
-    .slice(0, 10);
-  if (!sugItems.length) { hideSug(); return; }
-  const raw = $('q').value.trim();
-  $('sug').innerHTML = sugItems.map((d, i) => {
+  sugItems = search(raw).filter(matches).slice(0, 10);
+  const fz = sugItems.length ? [] : fuzzy(q, 6).filter(matches);
+  const items = sugItems.length ? sugItems : fz;
+  sugItems = items;
+  if (!items.length) { hideSug(); return; }
+  $('sug').innerHTML = (fz.length ? '<li class="small" style="cursor:default;min-height:0;color:#5a6478">Meintest du …</li>' : '') + items.map((d, i) => {
     const n = d.name, k = n.toLowerCase().indexOf(raw.toLowerCase());
     const nm = raw && k >= 0 ? esc(n.slice(0, k)) + '<mark>' + esc(n.slice(k, k + raw.length)) + '</mark>' + esc(n.slice(k + raw.length)) : esc(n);
-    return `<li role="option" id="sug${i}" data-pick="${esc(n)}"${i === sugIdx ? ' class="on" aria-selected="true"' : ''}><span class="nm">${nm}</span><span class="tg">${
+    return `<li role="option" id="sug${i}" data-i="${i}" data-pick="${esc(n)}"><span class="nm">${nm}</span><span class="tg">${
       sortF(d.f).map(f => `<span>${esc(lbl(f.sys))} · ${esc(short(f.spk))}</span>`).join('')}</span></li>`;
   }).join('');
   $('sug').hidden = false; $('q').setAttribute('aria-expanded', 'true');
@@ -290,10 +510,10 @@ function showSug(){
 function moveSug(step){
   if ($('sug').hidden || !sugItems.length) return;
   sugIdx = (sugIdx + step + sugItems.length) % sugItems.length;
-  $('sug').querySelectorAll('li').forEach((li, i) => { li.classList.toggle('on', i === sugIdx); li.setAttribute('aria-selected', i === sugIdx); });
-  const li = $('sug').children[sugIdx]; if (li) { li.scrollIntoView({block: 'nearest'}); $('q').setAttribute('aria-activedescendant', li.id); }
+  $('sug').querySelectorAll('li[data-i]').forEach(li => { const on = +li.dataset.i === sugIdx; li.classList.toggle('on', on); li.setAttribute('aria-selected', on); });
+  const li = $('sug' + sugIdx); if (li) { li.scrollIntoView({block: 'nearest'}); $('q').setAttribute('aria-activedescendant', li.id); }
 }
-$('q').addEventListener('input', () => { sugIdx = -1; render(); showSug(); if (!$('q').value.trim()) setURL(null); });
+$('q').addEventListener('input', () => { sugIdx = -1; listN = 60; render(); showSug(); if (!$('q').value.trim()) setURL(null); });
 $('q').addEventListener('focus', showSug);
 $('q').addEventListener('keydown', e => {
   if (e.key === 'ArrowDown') { e.preventDefault(); if ($('sug').hidden) showSug(); moveSug(1); }
@@ -311,26 +531,324 @@ async function share(name, btn){
     await navigator.clipboard.writeText(url); btn.textContent = 'Link kopiert ✓';
   } catch (e) {
     if (e && e.name === 'AbortError') return;
-    const inp = document.createElement('input'); inp.value = url; inp.readOnly = true; inp.style.cssText = 'width:100%;margin-top:10px;color:#101828;background:#fff';
-    btn.replaceWith(inp); inp.select();
+    const inp = document.createElement('input'); inp.value = url; inp.readOnly = true; inp.style.cssText = 'flex:1 1 100%;color:#101828;background:#fff';
+    btn.after(inp); inp.select();
   }
   setTimeout(() => { if (btn.isConnected) btn.textContent = 'Link teilen'; }, 2500);
 }
 
+// ---------- Speichern: mit Schnittstelle für alle, sonst nur in diesem Browser ----------
+async function post(body){
+  const r = await fetch(API, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)});
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(j.error || 'Fehler ' + r.status);
+  return j;
+}
+const cred = () => ({pw: ls.get('atlas-pw'), by: ls.get('atlas-by')});
+async function store(op, payload){
+  const {pw, by} = cred();
+  if (API && payload.forceLocal !== true) {
+    if (!pw) throw new Error('Bitte oben bei „Daten pflegen“ das Passwort eintragen.');
+    const j = await post({action: op, ...payload, password: pw, by});
+    manual = j.entries || manual;
+  } else {
+    const now = new Date().toISOString();
+    if (op === 'merge') for (const e of payload.entries) { local = local.filter(x => key(x.name) !== key(e.name)); local.push({...e, by: by || e.by || undefined, updated: now}); }
+    else if (op === 'delete') local = local.filter(x => key(x.name) !== key(payload.name));
+    else if (op === 'replace') local = payload.entries.filter(e => e && e.name);
+    saveLocal();
+  }
+  apply(); render(); renderSources(); renderMode();
+}
+const optSys = sel => SYS.map(s => `<option value="${esc(s)}"${s === sel ? ' selected' : ''}>${esc(lbl(s))}</option>`).join('');
+const optSpk = sel => SPKS.map(s => `<option value="${esc(s)}"${s === sel ? ' selected' : ''}>${esc(lbl(s))}</option>`).join('');
+// Bei DSA und IRIS (ohne +) spricht nie Heiko
+function lockPair(s, p){
+  if (!s || !p) return;
+  const old = OLD.includes(s.value);
+  for (const o of p.options) if (o.value === 'Heiko Grauel' || o.value === BOTH) { o.disabled = old; o.textContent = old ? lbl(o.value) + ' (nicht bei ' + s.value + ')' : lbl(o.value); }
+  if (old && (p.value === 'Heiko Grauel' || p.value === BOTH)) p.value = 'Alisa Palmer';
+}
+function rowHTML(f){
+  return `<div class="frow2"><select aria-label="System">${optSys(f.sys)}</select><select aria-label="Sprecher">${optSpk(f.spk)}</select><button type="button" data-rm aria-label="Zeile entfernen">✕</button></div>`;
+}
+function lockRows(){ for (const r of $('edRows').children) { const [s, p] = r.querySelectorAll('select'); lockPair(s, p); } }
+
+let edCur = null;
+function openEd(name){
+  const d = name ? data.find(x => x.name === name) : null;
+  edCur = d;
+  $('edT').textContent = d ? d.name + ' bearbeiten' : 'Bahnhof hinzufügen';
+  $('edS').textContent = (d ? (d.man ? 'Manuell geändert. Speichern überschreibt die Angaben aus den Maps-Listen.' : 'Kommt aus den Maps-Listen. Speichern legt eine manuelle Änderung an, die vorgeht.') : 'Neuer Bahnhof, der in keiner Maps-Liste steht.')
+    + (API ? '' : ' Wird nur in diesem Browser gespeichert.');
+  $('edName').value = d ? d.name : name || '';
+  $('edName').readOnly = !!d;
+  $('edRows').innerHTML = (d ? sortF(d.f) : [{sys: 'DSA+', spk: 'Alisa Palmer'}]).map(rowHTML).join('');
+  $('edNote').value = d ? (d.man ? d.man.note || '' : d.note || '') : '';
+  $('edNet').value = d && d.net || '';
+  $('edUrl').value = d && d.man && d.man.url || '';
+  $('edBy').value = ls.get('atlas-by');
+  $('edPw').value = ls.get('atlas-pw');
+  $('edCred').hidden = !API;
+  $('edReset').hidden = !(d && d.man);
+  $('edHide').hidden = !d;
+  $('edHide').textContent = 'Aus dem Atlas ausblenden'; delete $('edHide').dataset.sure;
+  $('edMsg').textContent = '';
+  lockRows();
+  $('ov').hidden = false;
+  (d ? $('edRows').querySelector('select') : $('edName')).focus();
+}
+function closeEd(){ $('ov').hidden = true; }
+async function send(op, payload, okMsg){
+  if (API) { ls.set('atlas-pw', $('edPw').value); ls.set('atlas-by', $('edBy').value.trim()); syncCred(); }
+  $('edMsg').textContent = 'Speichere …';
+  try { await store(op, payload); $('edMsg').textContent = okMsg; return true; }
+  catch (e) { $('edMsg').textContent = 'Nicht gespeichert: ' + e.message; return false; }
+}
+$('ed').addEventListener('submit', async e => {
+  e.preventDefault();
+  const name = $('edName').value.trim();
+  if (!name) { $('edMsg').textContent = 'Bitte einen Bahnhof angeben.'; return; }
+  const f = [...$('edRows').children].map(r => { const [s, p] = r.querySelectorAll('select'); return {sys: s.value, spk: p.value}; })
+    .filter((x, i, a) => a.findIndex(y => y.sys === x.sys && y.spk === x.spk) === i);
+  if (!f.length) { $('edMsg').textContent = 'Mindestens ein System angeben.'; return; }
+  const entry = {name, f, note: $('edNote').value.trim(), url: $('edUrl').value.trim()};
+  if ($('edNet').value) entry.net = $('edNet').value;
+  const c = coords(entry.url); if (c) { entry.lat = c[0]; entry.lng = c[1]; }
+  else if (edCur && edCur.lat != null) { entry.lat = edCur.lat; entry.lng = edCur.lng; }
+  if (await send('merge', {entries: [entry], forceLocal: !!(edCur && edCur.src === 'Lokal')}, 'Gespeichert.')) { closeEd(); pick(name); }
+});
+$('edHide').addEventListener('click', async e => {
+  if (!e.target.dataset.sure) { e.target.dataset.sure = '1'; e.target.textContent = 'Wirklich ausblenden?'; return; }
+  if (await send('merge', {entries: [{name: edCur.name, hidden: true}]}, 'Ausgeblendet.')) { closeEd(); $('q').value = ''; setURL(null); render(); }
+});
+$('edReset').addEventListener('click', async () => {
+  const n = edCur.name;
+  if (await send('delete', {name: edCur.man.name, forceLocal: edCur.src === 'Lokal'}, 'Zurückgesetzt.')) { closeEd(); if (data.some(d => d.name === n)) pick(n); else render(); }
+});
+$('edAdd').addEventListener('click', () => { $('edRows').insertAdjacentHTML('beforeend', rowHTML({sys: 'IRIS+', spk: 'Alisa Palmer'})); lockRows(); });
+$('edRows').addEventListener('change', lockRows);
+$('edRows').addEventListener('click', e => { if (e.target.closest('[data-rm]') && $('edRows').children.length > 1) e.target.closest('.frow2').remove(); });
+$('edCancel').addEventListener('click', closeEd);
+$('ov').addEventListener('click', e => { if (e.target === $('ov')) closeEd(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('ov').hidden) closeEd(); });
+
+// ---------- Daten pflegen ----------
+function syncCred(){ for (const [id, k] of [['gBy', 'atlas-by'], ['gPw', 'atlas-pw'], ['jsPw', 'atlas-pw']]) if ($(id) && document.activeElement !== $(id)) $(id).value = ls.get(k); }
+function renderMode(){
+  $('mode').innerHTML = (API
+    ? `<b>Änderungen werden für alle gespeichert.</b>${local.length ? `<span class="small mut">${local.length} Einträge liegen noch nur in diesem Browser. <a href="#" id="pushL">Jetzt für alle speichern</a></span>` : ''}`
+    : `<b>Änderungen werden nur in diesem Browser gespeichert.</b><span class="small mut">Zum Teilen „Daten kopieren“ nutzen. Für alle speichern geht, sobald die Schnittstelle eingerichtet ist (README).</span>`)
+    + `<input id="gBy" placeholder="Dein Name" aria-label="Dein Name" maxlength="40" style="flex:0 1 180px">`
+    + (API ? `<input id="gPw" type="password" placeholder="Passwort" aria-label="Passwort" autocomplete="current-password" style="flex:0 1 180px">` : '');
+  syncCred();
+  $('push').hidden = !(API && local.length);
+  $('shInfo').textContent = API
+    ? 'Alles, was ihr hier eintragt, sehen die anderen sofort. „Daten kopieren“ gibt alle manuellen Einträge als JSON aus, z. B. als Sicherung.'
+    : 'Eure Einträge liegen in diesem Browser. Zum Weitergeben „Daten kopieren“ und per Discord schicken. Die anderen fügen sie unten ein.';
+  $('adm').hidden = false;
+  $('admS').textContent = API ? 'Manuelle Einträge (für alle) als JSON bearbeiten' : 'Lokale Einträge (dieser Browser) als JSON bearbeiten';
+}
+$('mode').addEventListener('input', e => { if (e.target.id === 'gBy') ls.set('atlas-by', e.target.value.trim()); if (e.target.id === 'gPw') ls.set('atlas-pw', e.target.value); });
+const msg = (id, t) => { $(id).textContent = t; };
+async function pushLocal(id){
+  if (!local.length) return;
+  msg(id, 'Speichere …');
+  try { const n = local.length; await store('merge', {entries: local}); local = []; saveLocal(); apply(); render(); renderSources(); renderMode(); msg(id, `${n} Einträge für alle gespeichert.`); }
+  catch (e) { msg(id, 'Nicht gespeichert: ' + e.message); }
+}
+// nur übernehmen, was sich von den Maps-Daten unterscheidet
+function onlyNew(entries){
+  const sig = f => f.map(x => x.sys + '|' + x.spk).sort().join(',');
+  const m = new Map(mapsRecs.map(r => [key(r.name), sig(r.f)]));
+  return entries.filter(e => e.hidden || m.get(key(e.name)) !== sig(e.f || []));
+}
+async function importEntries(entries, id){
+  const neu = onlyNew(entries);
+  if (!neu.length) { msg(id, `Alle ${entries.length} stehen schon so in den Maps-Listen – nichts zu tun.`); return; }
+  msg(id, 'Speichere …');
+  try { await store('merge', {entries: neu}); msg(id, `${neu.length} Bahnhöfe übernommen${entries.length > neu.length ? `, ${entries.length - neu.length} standen schon so in den Maps-Listen` : ''}.`); }
+  catch (e) { msg(id, 'Nicht gespeichert: ' + e.message); }
+}
+
+// Takeout-CSV
+function parseCSV(t){
+  const rows = []; let row = [], cur = '', q = false;
+  t = t.replace(/^﻿/, '');
+  for (let i = 0; i < t.length; i++) {
+    const c = t[i];
+    if (q) { if (c === '"') { if (t[i+1] === '"') { cur += '"'; i++; } else q = false; } else cur += c; }
+    else if (c === '"') q = true;
+    else if (c === ',') { row.push(cur); cur = ''; }
+    else if (c === '\n' || c === '\r') { if (c === '\r' && t[i+1] === '\n') i++; row.push(cur); rows.push(row); row = []; cur = ''; }
+    else cur += c;
+  }
+  if (cur || row.length) { row.push(cur); rows.push(row); }
+  return rows.filter(r => r.some(x => x.trim()));
+}
+let pending = [];
+$('files').addEventListener('change', async e => {
+  pending = [];
+  for (const file of e.target.files) pending.push({name: file.name.replace(/\.csv$/i, ''), rows: parseCSV(await file.text())});
+  $('imp').innerHTML = pending.map((p, i) => {
+    const g = detect(p.name);
+    return `<div class="frow" style="border-top:1px solid var(--line);padding-top:8px"><b style="flex:1 1 100%">${esc(p.name)} <span class="mut small">(${Math.max(0, p.rows.length - 1)} Orte)</span></b>
+      <select data-i="${i}" data-k="sys" aria-label="Standard-System">${optSys(g.sys || '?')}</select>
+      <select data-i="${i}" data-k="spk" aria-label="Standard-Sprecher">${optSpk(g.spk || 'Alisa Palmer')}</select></div>`;
+  }).join('') + (pending.length ? '<div class="frow"><button class="pri" id="doImp">Importieren</button></div>' : '');
+  pending.forEach((p, i) => lockPair($('imp').querySelector(`[data-i="${i}"][data-k="sys"]`), $('imp').querySelector(`[data-i="${i}"][data-k="spk"]`)));
+});
+$('imp').addEventListener('change', e => {
+  const i = e.target.dataset.i; if (i == null) return;
+  lockPair($('imp').querySelector(`[data-i="${i}"][data-k="sys"]`), $('imp').querySelector(`[data-i="${i}"][data-k="spk"]`));
+});
+$('imp').addEventListener('click', async e => {
+  if (e.target.id !== 'doImp') return;
+  const entries = [];
+  pending.forEach((p, i) => {
+    const defSys = $('imp').querySelector(`[data-i="${i}"][data-k="sys"]`).value;
+    const defSpk = $('imp').querySelector(`[data-i="${i}"][data-k="spk"]`).value;
+    const head = p.rows[0].map(h => h.trim().toLowerCase());
+    const col = (...n) => head.findIndex(h => n.includes(h));
+    const hasHead = col('title','titel','name') >= 0;
+    const iT = hasHead ? col('title','titel','name') : 0, iN = col('note','notiz'), iU = col('url'), iTag = col('tags'), iC = col('comment','kommentar');
+    for (const r of (hasHead ? p.rows.slice(1) : p.rows)) {
+      const name = (r[iT] || '').trim(); if (!name) continue;
+      const note = [iN, iTag, iC].filter(x => x >= 0).map(x => (r[x] || '').trim()).filter(Boolean).join('; ');
+      const url = iU >= 0 ? (r[iU] || '').trim() : '';
+      const en = {name, f: findings(note, defSys, defSpk), note, url};
+      const n = netOf(note); if (n) en.net = n;
+      const c = coords(url); if (c) { en.lat = c[0]; en.lng = c[1]; }
+      entries.push(en);
+    }
+  });
+  await importEntries(entries, 'impMsg');
+  $('imp').innerHTML = ''; $('files').value = ''; pending = [];
+});
+
+// Text aus Google Maps
+const JUNK = /^(notiz( hinzufügen| bearbeiten)?|teilen|speichern|gespeichert|route|routenplaner|folgen|orte|liste|listen|mehr|weniger|anzeigen|bearbeiten|entfernen|website|anrufen|öffnet|geöffnet.*|geschlossen.*|rund um die uhr geöffnet|\d+ orte?|privat|geteilt|öffentlich|gemeinsam.*|sortieren.*|suche.*|nach oben|zurück|schließen|fotos?|rezensionen?|übersicht)$/i;
+const CAT = /^(bahnhof|hauptbahnhof|zughaltestelle|zugbahnhof|bushaltestelle|haltestelle|verkehrsknotenpunkt|transitstation|s-bahn-station|u-bahn-station|stadtbahnhaltestelle|straßenbahnhaltestelle|bahnsteig|regionalbahnhof|fernbahnhof)\b/i;
+const NOTEISH = /^(premium|nur |mit |noch |ende |\+|\(|sonderansage|aktuell|ansagen)/i;
+function parsePaste(t){
+  const out = []; let last = null;
+  for (let line of t.split(/\r?\n/)) {
+    line = line.replace(/[​-‏-]/g, '').trim();
+    if (line.length < 2 || JUNK.test(line)) continue;
+    if (/^[\d.,\s()★☆·⋅-]+$/.test(line)) continue;
+    if (/^\d[.,]\d\s*\(/.test(line)) continue;
+    if (/^\d+\s+orte?\b/i.test(line)) continue;
+    if (CAT.test(line) && (/[·⋅]/.test(line) || line.split(' ').length <= 2) && last) continue;
+    if (/^[^·⋅]*\d{5}\b/.test(line) || /straße|str\.|platz \d|weg \d/i.test(line) && /\d/.test(line)) continue;
+    const d = detect(line);
+    if (d.sys || d.spk || d.net || NOTEISH.test(line)) { if (last) last.note = last.note ? last.note + '; ' + line : line; continue; }
+    last = {name: line.replace(/\s*[·⋅].*$/, ''), note: ''}; out.push(last);
+  }
+  return out;
+}
+let pRows = [];
+$('pPrev').addEventListener('click', () => {
+  pRows = parsePaste($('pTxt').value);
+  if (!pRows.length) { $('pOut').innerHTML = ''; msg('pMsg', 'Keine Orte erkannt.'); return; }
+  const ds = $('pSys').value, dp = $('pSpk').value;
+  $('pOut').innerHTML = `<p class="small mut">${pRows.length} Zeilen erkannt. Abhaken, was kein Bahnhof ist:</p><div class="pv">` + pRows.map((r, i) => {
+    const f = findings(r.note, ds, dp).map(x => lbl(x.sys) + ' · ' + short(x.spk)).join(', ');
+    return `<label class="small"><input type="checkbox" data-p="${i}" checked> <span><b>${esc(r.name)}</b> <span class="mut">${esc(f)}${r.note ? ' – „' + esc(r.note) + '“' : ''}</span></span></label>`;
+  }).join('') + '</div><div class="frow"><button class="pri" id="pDo">Übernehmen</button></div>';
+  msg('pMsg', '');
+});
+$('pOut').addEventListener('click', async e => {
+  if (e.target.id !== 'pDo') return;
+  const ds = $('pSys').value, dp = $('pSpk').value, entries = [];
+  $('pOut').querySelectorAll('[data-p]').forEach(cb => {
+    if (!cb.checked) return; const r = pRows[+cb.dataset.p];
+    const en = {name: r.name, f: findings(r.note, ds, dp), note: r.note}; const n = netOf(r.note); if (n) en.net = n;
+    entries.push(en);
+  });
+  await importEntries(entries, 'pMsg');
+  $('pOut').innerHTML = ''; $('pTxt').value = ''; pRows = [];
+});
+
+// Von Hand
+$('mAdd').addEventListener('click', async () => {
+  const name = $('mName').value.trim();
+  if (!name) { msg('mMsg', 'Bitte einen Bahnhof angeben.'); return; }
+  const ex = data.find(d => key(d.name) === key(name));
+  const f = {sys: $('mSys').value, spk: $('mSpk').value};
+  const en = {name: ex ? ex.name : name, f: ex ? ex.f.filter(x => x.sys !== f.sys).concat(f) : [f], note: $('mNote').value.trim() || (ex && ex.note) || '', url: $('mUrl').value.trim()};
+  if (ex && ex.net) en.net = ex.net;
+  const c = coords(en.url); if (c) { en.lat = c[0]; en.lng = c[1]; } else if (ex && ex.lat != null) { en.lat = ex.lat; en.lng = ex.lng; }
+  msg('mMsg', 'Speichere …');
+  try { await store('merge', {entries: [en]}); msg('mMsg', `${en.name} ${ex ? 'ergänzt' : 'eingetragen'}.`); ['mName','mUrl','mNote'].forEach(id => $(id).value = ''); }
+  catch (e) { msg('mMsg', 'Nicht gespeichert: ' + e.message); }
+});
+
+// Teilen
+$('cp').addEventListener('click', async () => {
+  const all = [...manual.filter(m => !local.some(l => key(l.name) === key(m.name))), ...local];
+  const txt = JSON.stringify(all);
+  try { await navigator.clipboard.writeText(txt); msg('shMsg', `${all.length} Einträge kopiert.`); }
+  catch (e) { $('paste').value = txt; $('paste').select(); msg('shMsg', 'Kopieren blockiert. Text ist im Feld markiert, bitte selbst kopieren.'); }
+});
+$('pasteIn').addEventListener('click', async () => {
+  let arr;
+  try { arr = JSON.parse($('paste').value); if (!Array.isArray(arr)) throw 0; } catch (e) { msg('shMsg', 'Das ist kein gültiges JSON aus dieser Seite.'); return; }
+  const entries = arr.filter(r => r && r.name).map(r => {
+    const en = {name: String(r.name), f: fixF(r.f).map(x => ({sys: String(x.sys), spk: String(x.spk)})), note: String(r.note || ''), url: String(r.url || '')};
+    if (r.hidden) en.hidden = true;
+    const n = r.net || fixF(r.f).map(x => x.net).find(Boolean) || netOf(r.note); if (n) en.net = n;
+    if (r.lat != null && r.lng != null) { en.lat = +r.lat; en.lng = +r.lng; }
+    return en;
+  }).filter(e => e.hidden || e.f.length);
+  await importEntries(entries, 'shMsg'); $('paste').value = '';
+});
+$('push').addEventListener('click', () => pushLocal('shMsg'));
+$('mode').addEventListener('click', e => { if (e.target.id === 'pushL') { e.preventDefault(); pushLocal('shMsg'); } });
+$('wipe').addEventListener('click', e => {
+  if (!e.target.dataset.sure) { e.target.dataset.sure = '1'; e.target.textContent = 'Sicher? Nochmal klicken'; return; }
+  local = []; saveLocal(); apply(); render(); renderSources(); renderMode();
+  e.target.textContent = 'Lokale Daten löschen'; delete e.target.dataset.sure; msg('shMsg', 'Lokale Daten gelöscht.');
+});
+// Auswahlfelder füllen + Heiko-Sperre
+$('pSys').innerHTML = optSys('IRIS+'); $('pSpk').innerHTML = optSpk('Alisa Palmer');
+$('mSys').innerHTML = optSys('DSA+'); $('mSpk').innerHTML = optSpk('Alisa Palmer');
+[['pSys','pSpk'],['mSys','mSpk']].forEach(([a, b]) => { $(a).addEventListener('change', () => lockPair($(a), $(b))); lockPair($(a), $(b)); });
+
+// JSON-Editor
+const jsData = () => API ? manual : local;
+$('jsReset').addEventListener('click', () => { $('js').value = JSON.stringify(jsData(), null, 1); msg('jsMsg', ''); });
+$('jsSave').addEventListener('click', async () => {
+  let entries;
+  try { entries = JSON.parse($('js').value); if (!Array.isArray(entries)) throw new Error('Es muss eine Liste [ … ] sein.'); }
+  catch (e) { msg('jsMsg', 'Kein gültiges JSON: ' + e.message); return; }
+  if (API) ls.set('atlas-pw', $('jsPw').value);
+  msg('jsMsg', 'Speichere …');
+  try { await store('replace', {entries}); msg('jsMsg', `Gespeichert: ${jsData().length} Einträge.`); }
+  catch (e) { msg('jsMsg', 'Nicht gespeichert: ' + e.message); }
+});
+
 document.addEventListener('click', e => {
   const s = e.target.closest('[data-share]'); if (s) { share(s.dataset.share, s); return; }
-  const t = e.target.closest('[data-pick]'); if (t) pick(t.dataset.pick);
+  const ed = e.target.closest('[data-edit]'); if (ed) { openEd(ed.dataset.edit); return; }
+  if (e.target.id === 'all') { listN = 120; render(); return; }
+  if (e.target.id === 'moreB') { listN += 120; render(); return; }
+  if (e.target.id === 'less') { listN = 60; render(); $('lh').scrollIntoView({block: 'start'}); return; }
+  const t = e.target.closest('[data-pick]'); if (t) { e.preventDefault(); pick(t.dataset.pick); }
 });
-['fs','fp'].forEach(id => $(id).addEventListener('input', () => { render(); showSug(); }));
+['fs','fp'].forEach(id => $(id).addEventListener('input', () => { listN = 60; render(); showSug(); }));
 
-fetch('data.json?' + Date.now(), {cache: 'no-store'})
-  .then(r => r.ok ? r.json() : Promise.reject(r.status))
-  .then(j => {
-    meta = {updated: j.updated, lists: j.lists || []}; data = build(j); render(); renderSources();
-    const bf = new URLSearchParams(location.search).get('bf');
-    if (bf) { const d = data.find(x => norm(x.name) === norm(bf)); if (d) pick(d.name); else { $('q').value = bf; render(); } }
-  })
-  .catch(err => { render(); $('src').innerHTML = `<p class="mut">data.json konnte nicht geladen werden (${esc(err)}).</p>`; });
+// Laden
+const getJSON = (u, opt) => fetch(u, opt).then(r => r.ok ? r.json() : Promise.reject(new Error(u + ': ' + r.status)));
+(async () => {
+  try { API = ((await getJSON('config.json?' + Date.now(), {cache: 'no-store'})).api || '').trim(); } catch (e) {}
+  try { const j = await getJSON('data.json?' + Date.now(), {cache: 'no-store'}); meta = {updated: j.updated, lists: j.lists || []}; mapsRecs = build(j); }
+  catch (e) { $('src').innerHTML = `<p class="mut">data.json konnte nicht geladen werden (${esc(e.message)}).</p>`; }
+  try { const m = API ? (await getJSON(API, {cache: 'no-store'})).entries : await getJSON('manual.json?' + Date.now(), {cache: 'no-store'}); manual = Array.isArray(m) ? m : []; }
+  catch (e) { try { const m = await getJSON('manual.json?' + Date.now()); manual = Array.isArray(m) ? m : []; } catch (e2) {} }
+  apply(); render(); renderSources(); renderMode();
+  const bf = new URLSearchParams(location.search).get('bf');
+  if (bf) { const d = data.find(x => key(x.name) === key(bf)); if (d) pick(d.name, false); else { $('q').value = bf; render(); } }
+})();
 }
 </script>
 </body>
