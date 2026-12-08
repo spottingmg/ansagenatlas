@@ -5682,7 +5682,311 @@
      "lng": 9.48424
     }
    ]
+  },
+  {
+   "id": "yNRJjFu6RbKJL_LdwJIKouu6unFTJw",
+   "title": "Eingeschränkt mit Alisa Palmer (IRIS+)",
+   "url": "https://maps.app.goo.gl/EsyNtEpk6HC8CH6t8",
+   "description": "Auf Heiko Grauel TTS umgestellte Bahnhöfe (oder nur Manuell), bei denen einzelne Ansagen weiterhin von Alisa Palmer übernommen werden",
+   "system": "",
+   "speaker": "Alisa Palmer (nur Abfertigung/Zugbetrieb)",
+   "places": [
+    {
+     "name": "Bergedorf",
+     "note": "Nur Zugdurchfahten (2. Teil Petra TTS)",
+     "address": "21029 Bergedorf",
+     "lat": 53.4899494,
+     "lng": 10.2059854
+    },
+    {
+     "name": "Hennef",
+     "note": "Aktuell Stummgeschaltet",
+     "address": "53773 Hennef (Sieg)",
+     "lat": 50.7734795,
+     "lng": 7.284167699999999
+    },
+    {
+     "name": "Wittenberge",
+     "note": "Aktuell Stummgeschaltet",
+     "address": "",
+     "lat": 53.002275399999995,
+     "lng": 11.7624929
+    },
+    {
+     "name": "Halle (Saale) Hauptbahnhof",
+     "note": "Nur Abfertigung (Blechelse IRIS+)",
+     "address": "Hans-Dietrich-Genscher-Platz 1, 06112 Halle (Saale)",
+     "lat": 51.4775643,
+     "lng": 11.9872677
+    },
+    {
+     "name": "Gernsheim",
+     "note": "Nur Zugbetriebansagen & Zugdurchfahrten",
+     "address": "Friedrich-Ebert-Straße 1, 64579 Gernsheim",
+     "lat": 49.7539132,
+     "lng": 8.4897288
+    },
+    {
+     "name": "Riedstadt-Goddelau",
+     "note": "Zugbetriebansagen & Zugdurchfahrten",
+     "address": "Goddelau, 64560 Riedstadt",
+     "lat": 49.83444,
+     "lng": 8.49072
+    },
+    {
+     "name": "Bitterfeld",
+     "note": "Nur Zugdurchfahrten",
+     "address": "",
+     "lat": 51.622775,
+     "lng": 12.3170177
+    },
+    {
+     "name": "Winsen",
+     "note": "Nur Zugdurchfahrten",
+     "address": "21423 Winsen (Luhe)",
+     "lat": 53.354214299999995,
+     "lng": 10.2071581
+    },
+    {
+     "name": "Zeppelinheim",
+     "note": "Nur Zugdurchfahrten",
+     "address": "63263 Neu-Isenburg",
+     "lat": 50.0364605,
+     "lng": 8.605827399999999
+    },
+    {
+     "name": "Dollbergen",
+     "note": "Nur Zugdurchfahrten",
+     "address": "Dollbergen, 31311 Uetze",
+     "lat": 52.417153,
+     "lng": 10.181657
+    },
+    {
+     "name": "München Hauptbahnhof",
+     "note": "Nur Abferigung",
+     "address": "",
+     "lat": 48.1404108,
+     "lng": 11.558268199999999
+    },
+    {
+     "name": "Isernhagen",
+     "note": "Nur Zugdurchfahrten",
+     "address": "",
+     "lat": 52.4854403,
+     "lng": 9.8021431
+    },
+    {
+     "name": "Bad Bevensen",
+     "note": "Nur Zugdurchfahrten",
+     "address": "",
+     "lat": 53.078335499999994,
+     "lng": 10.5743388
+    },
+    {
+     "name": "Rheda-Wiedenbrück Rheda-Wiedenbrück Bf",
+     "note": "Nur Zugdurchfahrten",
+     "address": "",
+     "lat": 51.856814,
+     "lng": 8.28731
+    },
+    {
+     "name": "Bad Sassendorf, Bahnhof",
+     "note": "Nur Zugdurchfahrten",
+     "address": "",
+     "lat": 51.5866718,
+     "lng": 8.161916999999999
+    },
+    {
+     "name": "Dortmund-Kurl",
+     "note": "Nur Zugbetrieb (v2)",
+     "address": "",
+     "lat": 51.557030399999995,
+     "lng": 7.5852621
+    },
+    {
+     "name": "Kamen-Methler",
+     "note": "Nur Zugdurchfahrten",
+     "address": "",
+     "lat": 51.5673075,
+     "lng": 7.6125245999999995
+    },
+    {
+     "name": "Münster (Westf) Hauptbahnhof",
+     "note": "Nur Abfertigung",
+     "address": "48143 Münster",
+     "lat": 51.956935699999995,
+     "lng": 7.6349260999999995
+    },
+    {
+     "name": "Köln Hauptbahnhof",
+     "note": "Nur Abfertigung",
+     "address": "Trankgasse 11, 50667 Köln",
+     "lat": 50.9432141,
+     "lng": 6.9586017
+    },
+    {
+     "name": "Opladen",
+     "note": "Nur Zugdurchfahrten und Zugbetrieb (v1)",
+     "address": "51379 Leverkusen",
+     "lat": 51.066403,
+     "lng": 7.0088488
+    },
+    {
+     "name": "Wilhelmshöhe",
+     "note": "Nur Abfertigung",
+     "address": "Willy-Brandt-Platz 1, 34131 Kassel",
+     "lat": 51.3127584,
+     "lng": 9.4469399
+    },
+    {
+     "name": "Flughafen",
+     "note": "Nur Abfertigung+Zugbetrieb (v2)",
+     "address": "Hugo-Eckener-Ring, 60549 Frankfurt-Süd",
+     "lat": 50.052766999999996,
+     "lng": 8.5684702
+    },
+    {
+     "name": "Frankfurt",
+     "note": "Nur Abfertigung",
+     "address": "60329 Frankfurt am Main",
+     "lat": 50.1071758,
+     "lng": 8.663750199999999
+    },
+    {
+     "name": "Walldorf (Hess)",
+     "note": "Nur Zugbetrieb (v1) und Zugdurchfahrten",
+     "address": "64546 Mörfelden-Walldorf",
+     "lat": 50.0014994,
+     "lng": 8.580822
+    },
+    {
+     "name": "Mörfelden",
+     "note": "Nur Zugbetrieb (v1) und Zugdurchfahrten",
+     "address": "64546 Mörfelden-Walldorf",
+     "lat": 49.9789228,
+     "lng": 8.5656505
+    },
+    {
+     "name": "Groß Gerau",
+     "note": "Nur Zugbetrieb (v1) und Zugdurchfahrten",
+     "address": "64521 Groß-Gerau",
+     "lat": 49.924879999999995,
+     "lng": 8.485949999999999
+    },
+    {
+     "name": "Dornberg",
+     "note": "Nur Zugbetrieb (v1) und Zugdurchfahrten",
+     "address": "64521 Groß-Gerau",
+     "lat": 49.9120303,
+     "lng": 8.494433899999999
+    },
+    {
+     "name": "Mannheim Hauptbahnhof",
+     "note": "Nur Abfertigung und Zugbetrieb (v3)",
+     "address": "Willy-Brandt-Platz 17, 68161 Mannheim",
+     "lat": 49.4796864,
+     "lng": 8.4698347
+    },
+    {
+     "name": "Bensheim",
+     "note": "Nur Zugbetrieb",
+     "address": "64625 Bensheim",
+     "lat": 49.6813407,
+     "lng": 8.6170916
+    },
+    {
+     "name": "Karlsruhe Hauptbahnhof",
+     "note": "Nur Abfertigung",
+     "address": "Bahnhofpl. 1A, 76137 Karlsruhe",
+     "lat": 48.9932344,
+     "lng": 8.4013176
+    },
+    {
+     "name": "Stuttgart Hauptbahnhof",
+     "note": "Nur Abfertigung",
+     "address": "Arnulf-Klett-Platz 2, 70173 Stuttgart",
+     "lat": 48.783839699999994,
+     "lng": 9.1817098
+    },
+    {
+     "name": "Neu-Ulm",
+     "note": "Zugbetrieb Ansagen auf Gleis 1/2",
+     "address": "89231 Neu-Ulm",
+     "lat": 48.3926965,
+     "lng": 10.004393499999999
+    },
+    {
+     "name": "Nürnberg Hbf",
+     "note": "Nur Abfertigung (Blechelse IRIS+)",
+     "address": "Bahnhofspl., 90443 Nürnberg",
+     "lat": 49.44639,
+     "lng": 11.08194
+    },
+    {
+     "name": "Jüterbog",
+     "note": "Zugdurchfahrten und Zugbetrieb (v3) mit Gong 513_5",
+     "address": "Bahnhof 4, 14913 Jüterbog",
+     "lat": 51.99756,
+     "lng": 13.05487
+    },
+    {
+     "name": "Schwerin Hauptbahnhof",
+     "note": "Nur Zugdurchfahrten",
+     "address": "19053 Schwerin",
+     "lat": 53.6352531,
+     "lng": 11.407385999999999
+    },
+    {
+     "name": "Braunschweig Hauptbahnhof",
+     "note": "Nur Zugdurchfahten",
+     "address": "38102 Braunschweig",
+     "lat": 52.2523517,
+     "lng": 10.5403545
+    },
+    {
+     "name": "Helmstedt",
+     "note": "Nur Zugbetrieb (v3)",
+     "address": "38350 Helmstedt",
+     "lat": 52.2222381,
+     "lng": 11.010470399999999
+    },
+    {
+     "name": "Wolfsburg Hauptbahnhof",
+     "note": "Nur Zugdurchfahten",
+     "address": "38440 Wolfsburg",
+     "lat": 52.4291555,
+     "lng": 10.7878793
+    },
+    {
+     "name": "Uelzen",
+     "note": "Nur Zugdurchfahten",
+     "address": "Friedensreich-Hundertwasser-Platz 1, 29525 Uelzen",
+     "lat": 52.969740699999996,
+     "lng": 10.5531174
+    },
+    {
+     "name": "Kirchweyhe(Weyhe)",
+     "note": "Nur Zugdurchfahten",
+     "address": "28844 Weyhe",
+     "lat": 52.9839352,
+     "lng": 8.8473243
+    },
+    {
+     "name": "Verden",
+     "note": "Nur Zugdurchfahten",
+     "address": "Bahnhofstraße 14, 27283 Verden (Aller)",
+     "lat": 52.920866999999994,
+     "lng": 9.237845199999999
+    },
+    {
+     "name": "Hannover Hauptbahnhof",
+     "note": "Nur Abfertigung, Zugbetrieb (v2), Zugdurchfahrten und Trickdiebe/Bettelgruppen",
+     "address": "30159 Hannover",
+     "lat": 52.3765493,
+     "lng": 9.7410473
+    }
+   ]
   }
  ],
- "updated": "2026-12-08T07:40:03Z"
+ "updated": "2026-12-08T08:18:03Z"
 }
