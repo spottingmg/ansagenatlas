@@ -173,7 +173,7 @@ input,select,textarea{min-height:44px;padding:8px 12px;border-radius:8px;border:
 
     <details class="adm panel" id="adm" style="grid-column:1/-1;margin:0">
       <summary id="admS">Manuelle Einträge als JSON bearbeiten</summary>
-      <p class="small mut">Alle Einträge, die über „Bearbeiten“ angelegt wurden. <code>hidden: true</code> blendet einen Bahnhof aus den Maps-Daten aus. Systeme: IRIS+, IRIS(+), IRIS, DSA+, DSA, ?. Sprecher: Alisa Palmer, Heiko Grauel, Alisa Palmer + Heiko Grauel, Alisa Palmer (nur Abfertigung/Zugbetrieb), ?. Netz (optional, Feld <code>net</code>): S-Bahn Berlin, S-Bahn Hamburg, S-Bahn München.</p>
+      <p class="small mut">Alle Einträge, die über „Bearbeiten“ angelegt wurden. <code>hidden: true</code> blendet einen Bahnhof aus den Maps-Daten aus. Systeme: IRIS+, IRIS(+), IRIS, DSA+, DSA, S-Bahn Berlin, S-Bahn Hamburg, S-Bahn München, ?. Sprecher: Alisa Palmer, Heiko Grauel, Alisa Palmer + Heiko Grauel, Alisa Palmer (nur Abfertigung/Zugbetrieb), ?. </p>
       <textarea id="js" spellcheck="false" aria-label="Manuelle Einträge als JSON"></textarea>
       <div class="frow"><input id="jsPw" type="password" style="flex:0 1 200px" placeholder="Passwort" aria-label="Passwort" autocomplete="current-password"><button class="pri" id="jsSave">JSON speichern</button><button id="jsReset">Zurücksetzen</button></div>
       <div class="msg" id="jsMsg"></div>
@@ -194,7 +194,7 @@ details.adm textarea{width:100%;min-height:260px;font:14px/1.45 ui-monospace,Con
 <section class="band" style="padding-top:0"><div class="wrap">
   <h2>Quellen</h2>
   <div class="src" id="src"><p class="mut">Lade Daten …</p></div>
-  <p class="small mut">Änderungen in den Google-Maps-Listen erscheinen hier spätestens nach einer Stunde, Änderungen über „Daten pflegen“ und „Bearbeiten“ sofort. Erkannt wird in Listenname, Listenbeschreibung und Notiz: DSA, DSA+, IRIS, IRIS+, „IRIS(+)“ (eins von beiden), Alisa/Palmer, Heiko/Grauel. „Alisa+Heiko“ oder „Sonderansagen von Heiko“ heißt: normale Ansagen Alisa, Sonderansagen Heiko. „Nur Abfertigung“, „Nur Zugbetrieb“, „Nur Zugdurchfahrten“ heißt: Alisa eingeschränkt. „Mit Zugbetrieb“ ändert nichts. „S-Bahn Berlin/Hamburg/München“ markiert das S-Bahn-Netz, das System bleibt das der Liste. Mehrere Angaben mit Komma oder Semikolon trennen, z. B. „DSA+ Heiko; IRIS+ Alisa+Heiko“. Manuelle Einträge gehen vor die Google-Maps-Daten.</p>
+  <p class="small mut">Änderungen in den Google-Maps-Listen erscheinen hier spätestens nach einer Stunde, Änderungen über „Daten pflegen“ und „Bearbeiten“ sofort. Erkannt wird in Listenname, Listenbeschreibung und Notiz: DSA, DSA+, IRIS, IRIS+, „IRIS(+)“ (eins von beiden), Alisa/Palmer, Heiko/Grauel. „Alisa+Heiko“ oder „Sonderansagen von Heiko“ heißt: normale Ansagen Alisa, Sonderansagen Heiko. „Nur Abfertigung“, „Nur Zugbetrieb“, „Nur Zugdurchfahrten“ heißt: Alisa eingeschränkt. „Mit Zugbetrieb“ ändert nichts. „S-Bahn Berlin/Hamburg/München“ in der Notiz ist das System an diesem Bahnhof (statt dem der Liste). Mehrere Angaben mit Komma oder Semikolon trennen, z. B. „DSA+ Heiko; IRIS+ Alisa+Heiko“. Manuelle Einträge gehen vor die Google-Maps-Daten.</p>
 </div></section>
 
 <style>
@@ -222,8 +222,6 @@ button.warn{color:#d8452b;border-color:#d8452b55}
     <button type="button" id="edAdd">+ System hinzufügen</button>
     <label for="edNote">Notiz</label>
     <textarea id="edNote" maxlength="500"></textarea>
-    <label for="edNet">S-Bahn-Netz</label>
-    <select id="edNet"><option value="">kein S-Bahn-Netz</option><option>S-Bahn Berlin</option><option>S-Bahn Hamburg</option><option>S-Bahn München</option></select>
     <label for="edUrl">Google-Maps-Link (optional, für die Karte)</label>
     <input id="edUrl" inputmode="url" placeholder="https://maps.app.goo.gl/…">
     <div class="frow2" id="edCred" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)">
@@ -249,7 +247,7 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt
 const BOTH = 'Alisa Palmer + Heiko Grauel';
 const ABF = 'Alisa Palmer (nur Abfertigung/Zugbetrieb)';   // Wert bleibt, Anzeige: „eingeschränkt“
 const SPKS = ['Alisa Palmer', 'Heiko Grauel', BOTH, ABF, '?'];
-const SYS = ['IRIS+','IRIS(+)','IRIS','DSA+','DSA','?'];
+const SYS = ['IRIS+','IRIS(+)','IRIS','DSA+','DSA','S-Bahn Berlin','S-Bahn Hamburg','S-Bahn München','?'];
 const NETS = ['S-Bahn Berlin','S-Bahn Hamburg','S-Bahn München'];
 const OLD = ['DSA', 'IRIS'];           // dort spricht nie Heiko
 const SPK = {[ABF]:'#ffd08a','Alisa Palmer':'#ff7a59','Heiko Grauel':'#5cc8ff',[BOTH]:'linear-gradient(90deg,#ff7a59 50%,#5cc8ff 50%)','?':'#9aa5bd'};
@@ -258,18 +256,18 @@ const short = v => v === '?' ? 'unbekannt' : v === BOTH ? 'Alisa + Heiko' : v ==
 const hint = v => v === 'Heiko Grauel' ? 'schon umgestellt' : v === 'Alisa Palmer' ? 'noch Alisa' : v === BOTH ? 'normal Alisa, Sonderansagen Heiko' : v === ABF ? 'Alisa nur Abfertigung/Zugbetrieb/Durchfahrten' : '';
 const ls = {get(k){ try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } }, set(k, v){ try { localStorage.setItem(k, v); } catch (e) {} }};
 
-let API = '', mapsRecs = [], manual = [], local = [], data = [], meta = {lists: []}, map = null, layer = null, listN = 60;
+let API = '', mapsRecs = [], manual = [], local = [], data = [], allSt = [], extra = [], meta = {lists: []}, map = null, layer = null, listN = 60;
 try { const l = JSON.parse(ls.get('atlas-local') || '[]'); if (Array.isArray(l)) local = l; } catch (e) {}
 const saveLocal = () => ls.set('atlas-local', JSON.stringify(local));
 
 $('fs').innerHTML = '<option value="">Alle Systeme</option>' + SYS.map(s => `<option value="${esc(s)}">${s === '?' ? 'System unbekannt' : esc(lbl(s))}</option>`).join('')
-  + '<optgroup label="S-Bahn-Netz">' + NETS.map(n => `<option value="net:${esc(n)}">${esc(n)}</option>`).join('') + '</optgroup>';
+;
 $('fp').innerHTML = '<option value="">Alle Sprecher</option>' + SPKS.map(s => `<option value="${esc(s)}">${s === '?' ? 'Sprecher unbekannt' : esc(lbl(s))}</option>`).join('');
 
 function norm(s){
   return String(s||'').toLowerCase()
     .replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss')
-    .replace(/\bhbf\b\.?/g,'hauptbahnhof').replace(/\bbf\b\.?/g,'bahnhof').replace(/\bst\.\s*/g,'sankt ')
+    .replace(/\b(hbf|hbhf|hptbf|hauptbf)\b\.?/g,'hauptbahnhof').replace(/\bbf\b\.?/g,'bahnhof').replace(/\bst\.\s*/g,'sankt ')
     .replace(/[^a-z0-9]+/g,' ').trim();
 }
 // "Walsrode Bahnhof" und "Bahnhof Walsrode" sollen derselbe Bahnhof sein
@@ -279,7 +277,8 @@ function detect(seg){
   if (/s-?\s*bahn\s*berl/i.test(seg)) net = 'S-Bahn Berlin';
   else if (/s-?\s*bahn\s*hamb/i.test(seg)) net = 'S-Bahn Hamburg';
   else if (/s-?\s*bahn\s*m(ü|ue|u)n/i.test(seg)) net = 'S-Bahn München';
-  if (/iris\s*\(\s*\+\s*\)/i.test(seg)) sys = 'IRIS(+)';
+  if (net) sys = net;                     // „S-Bahn Berlin“ in der Notiz ist das System an diesem Bahnhof
+  else if (/iris\s*\(\s*\+\s*\)/i.test(seg)) sys = 'IRIS(+)';
   else if (/iris\s*(\+|plus)/i.test(seg)) sys = 'IRIS+'; else if (/\biris\b/i.test(seg)) sys = 'IRIS';
   else if (/dsa\s*-?\s*(\+|plus)/i.test(seg)) sys = 'DSA+'; else if (/\bdsa\b/i.test(seg)) sys = 'DSA';
   const h = /heiko|grauel/i.test(seg), a = /alisa|palmer/i.test(seg);
@@ -325,7 +324,7 @@ function coords(url){
   return m ? [+m[1], +m[2]] : null;
 }
 // alte Einträge mit „S-Bahn …“ als System: als Netz übernehmen
-function fixF(f){ return (Array.isArray(f) ? f : []).map(x => NETS.includes(x.sys) ? {sys: 'IRIS(+)', spk: x.spk, net: x.sys} : x); }
+function fixF(f, net){ return (Array.isArray(f) ? f : []).map(x => net && x.sys === 'IRIS(+)' ? {sys: net, spk: x.spk} : x); }
 // Maps-Daten + manuelle Einträge (für alle) + lokale Einträge (nur dieser Browser)
 function apply(){
   const by = new Map(mapsRecs.map(r => [key(r.name), {...r, f: r.f.slice(), lists: r.lists.slice()}]));
@@ -334,7 +333,7 @@ function apply(){
     if (m.hidden) { by.delete(k); continue; }
     let r = by.get(k);
     if (!r) { r = {name: m.name, note: '', lists: [], f: [], lat: null, lng: null, address: '', net: null}; by.set(k, r); }
-    const f = fixF(m.f);
+    const f = fixF(m.f, m.net);
     if (f.length) r.f = f.map(x => ({sys: x.sys, spk: x.spk}));
     r.net = m.net || f.map(x => x.net).find(Boolean) || r.net || netOf(m.note);
     if (m.note) r.note = m.note;
@@ -343,9 +342,25 @@ function apply(){
     r.man = m; r.src = src;
   }
   data = [...by.values()];
+  rebuildExtra();
+}
+const nn = d => d._n || (d._n = norm(d.name));
+// alle DB-Bahnhöfe, die in euren Daten noch nicht vorkommen (gleicher Name oder gleicher Ort)
+function rebuildExtra(){
+  if (!allSt.length) { extra = []; return; }
+  const keys = new Set(data.map(d => key(d.name)));
+  const grid = new Map(), cell = (a, b) => a + ':' + b;
+  for (const d of data) if (d.lat != null) { const c = cell(Math.round(d.lat * 50), Math.round(d.lng * 50)); if (!grid.has(c)) grid.set(c, []); grid.get(c).push(d); }
+  const near = st => {
+    const a = Math.round(st.lat * 50), b = Math.round(st.lng * 50), w = st.k.split(' ')[0];
+    for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) for (const d of grid.get(cell(a + i, b + j)) || [])
+      if (Math.abs(d.lat - st.lat) < 0.006 && Math.abs(d.lng - st.lng) < 0.009 && key(d.name).includes(w)) return true;
+    return false;
+  };
+  extra = allSt.filter(st => !keys.has(st.k) && !near(st)).map(st => ({name: st.name, lat: st.lat, lng: st.lng, f: [], lists: [], note: '', address: '', unknown: true}));
 }
 
-function colour(d){ return d.f.some(f => f.spk === 'Alisa Palmer' || f.spk === BOTH) ? SPK['Alisa Palmer'] : d.f.some(f => f.spk === ABF) ? SPK[ABF] : d.f.every(f => f.spk === 'Heiko Grauel') ? SPK['Heiko Grauel'] : SPK['?']; }
+function colour(d){ if (d.unknown || !d.f.length) return SPK['?']; return d.f.some(f => f.spk === 'Alisa Palmer' || f.spk === BOTH) ? SPK['Alisa Palmer'] : d.f.some(f => f.spk === ABF) ? SPK[ABF] : d.f.every(f => f.spk === 'Heiko Grauel') ? SPK['Heiko Grauel'] : SPK['?']; }
 function mapsLink(d){
   const q = d.lat != null ? `${d.lat},${d.lng}` : d.name + ' Bahnhof';
   return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
@@ -355,7 +370,7 @@ function photoLink(name){
 }
 function matches(d){
   const fs = $('fs').value, fp = $('fp').value;
-  if (fs.startsWith('net:')) return d.net === fs.slice(4) && (!fp || d.f.some(f => f.spk === fp));
+  if (d.unknown) return !fs && !fp;
   const sysOk = f => !fs || f.sys === fs || (f.sys === 'IRIS(+)' && (fs === 'IRIS' || fs === 'IRIS+'));
   return d.f.some(f => sysOk(f) && (!fp || f.spk === fp));
 }
@@ -367,14 +382,14 @@ function irisGuess(why){
 }
 function boardRows(d){
   return sortF(d.f).map(f => `<div class="row"><span class="sys">${esc(lbl(f.sys))}</span>
-    <span class="spk"><span class="dot" style="background:${SPK[f.spk]||SPK['?']}"></span>${esc(f.spk === '?' ? 'Sprecher unbekannt' : f.spk)}</span>
+    <span class="spk"><span class="dot" style="background:${SPK[f.spk]||SPK['?']}"></span>${esc(f.spk === '?' ? 'Sprecher unbekannt' : lbl(f.spk))}</span>
     <span class="small" style="color:#c9d6ff">${esc(hint(f.spk))}</span></div>`).join('')
-    + (d.f.some(f => /^IRIS/.test(f.sys)) ? '' : irisGuess('nicht in der IRIS-Liste'));
+    ;
 }
 const editBtn = (name, label, cls = '') => `<button class="${cls}" data-edit="${esc(name)}">${label}</button>`;
 function showBoard(d){
   const ed = d.man ? `<span class="edited">${d.src === 'Lokal' ? 'lokal ' : ''}bearbeitet${d.man.by ? ' von ' + esc(d.man.by) : ''}${d.man.updated ? ' am ' + esc(new Date(d.man.updated).toLocaleDateString('de-DE')) : ''}</span>` : '';
-  $('board').innerHTML = `<div class="st">${esc(d.name)}${d.net ? `<span class="edited" style="color:#fff;background:#ffffff22">${esc(d.net)}</span>` : ''}${ed}</div>
+  $('board').innerHTML = `<div class="st">${esc(d.name)}${ed}</div>
     <div class="sub">Aus: ${esc(d.lists.join(', '))} · <a href="${esc(mapsLink(d))}" target="_blank" rel="noopener">in Google Maps öffnen</a> · ${photoLink(d.name)}${d.address ? ' · ' + esc(d.address) : ''}</div>
     <div class="rows">${boardRows(d)}</div>
     ${d.note ? `<div class="ticker">Notiz: ${esc(d.note)}</div>` : ''}
@@ -395,20 +410,28 @@ function lev(a, b, max){
 }
 function fuzzy(q, n = 5){
   const max = Math.max(2, Math.floor(q.length / 4));
-  return data.map(d => {
-    const k = norm(d.name);
+  return data.concat(extra).map(d => {
+    const k = nn(d);
     let s = lev(q, k, max);
     if (s > max) for (const w of k.split(' ')) if (w.length > 3) s = Math.min(s, lev(q, w, max) + 1);  // Teilwort
     if (s > max && k.length > q.length) s = Math.min(s, lev(q, k.slice(0, q.length), max) + 1); // Anfang
     return [s, d];
   }).filter(([s]) => s <= max).sort((a, b) => a[0] - b[0]).slice(0, n).map(x => x[1]);
 }
+// „Hb“ / „Hbf“ beim Tippen findet auch „Hauptbahnhof“
+const wordHit = (k, w) => k.includes(w) || (w.length < 4 && 'hbf'.startsWith(w) && w.startsWith('h') && k.includes('hauptbahnhof'));
 function search(qRaw){
   const q = norm(qRaw); if (!q) return data.filter(matches);
   const ws = q.split(' ');
-  const hits = data.filter(d => { const k = norm(d.name); return ws.every(w => k.includes(w)); });
-  hits.sort((a,b) => (norm(a.name).startsWith(q) ? 0 : 1) - (norm(b.name).startsWith(q) ? 0 : 1) || a.name.localeCompare(b.name,'de'));
+  const hits = data.concat(extra).filter(d => { const k = nn(d); return ws.every(w => wordHit(k, w)); });
+  hits.sort((a,b) => (nn(a).startsWith(q) ? 0 : 1) - (nn(b).startsWith(q) ? 0 : 1) || (a.unknown ? 1 : 0) - (b.unknown ? 1 : 0) || a.name.localeCompare(b.name,'de'));
   return hits;
+}
+function showUnknown(name, st, alt = []){
+  $('board').innerHTML = `<div class="st">${esc(name)}</div><div class="sub">${st ? 'DB-Bahnhof, steht in keiner eurer Listen' : 'Steht in keiner eurer Listen'} · ${st ? `<a href="${esc(mapsLink(st))}" target="_blank" rel="noopener">in Google Maps öffnen</a> · ` : ''}${photoLink(name)}</div>
+    ${alt.length ? `<div class="ticker">Meintest du: ${alt.map(d => `<a href="#" data-pick="${esc(d.name)}" style="color:#0a1a4a">${esc(d.name)}</a>`).join(', ')}?</div>` : ''}
+    <div class="rows" style="margin-top:14px">${irisGuess('in euren Listen steht bei IRIS nie Heiko')}<div class="row guess"><span class="sys">DSA / DSA+</span><span class="spk"><span class="dot" style="background:var(--unk)"></span>nicht erfasst</span><span class="small" style="color:#c9d6ff">Ansage anhören und eintragen</span></div></div>
+    <div class="acts">${st ? `<button data-share="${esc(name)}">Link teilen</button>` : ''}${editBtn(name, 'Als Bahnhof hinzufügen', 'y')}</div>`;
 }
 
 function render(){
@@ -416,23 +439,18 @@ function render(){
   const found = search(raw), hits = found.filter(matches);
   if (!data.length) {
     $('board').innerHTML = `<div class="st">Noch keine Daten</div><div class="sub">Der Abruf hat noch nichts geliefert. Unten unter „Quellen“ steht der Stand.</div>`;
-  } else if (q && hits.length) showBoard(hits[0]);
-  else if (q) {
-    const alt = fuzzy(q, 4);
-    $('board').innerHTML = `<div class="st">${esc(raw)}</div><div class="sub">Steht in keiner eurer Listen · ${photoLink(raw)}</div>
-      ${alt.length ? `<div class="ticker">Meintest du: ${alt.map(d => `<a href="#" data-pick="${esc(d.name)}" style="color:#0a1a4a">${esc(d.name)}</a>`).join(', ')}?</div>` : ''}
-      <div class="rows" style="margin-top:14px">${irisGuess('in euren Listen steht bei IRIS nie Heiko')}<div class="row guess"><span class="sys">DSA / DSA+</span><span class="spk"><span class="dot" style="background:var(--unk)"></span>nicht erfasst</span><span class="small" style="color:#c9d6ff">Ansage anhören und eintragen</span></div></div>
-      <div class="acts">${editBtn(raw, 'Als Bahnhof hinzufügen', 'y')}</div>`;
-  } else {
+  } else if (q && hits.length) { if (hits[0].unknown) showUnknown(hits[0].name, hits[0]); else showBoard(hits[0]); }
+  else if (q) { showUnknown(raw, null, fuzzy(q, 4)); }
+  else {
+    // Startansicht
     $('board').innerHTML = `<div class="st">Bahnhof suchen</div><div class="sub">${data.length} Bahnhöfe aus ${meta.lists.length} Listen${manual.length ? ` und ${manual.length} manuellen Einträgen` : ''}. Tippe oben einen Namen ein oder wähle einen auf der Karte.</div>
-      <div class="ticker">Regel: Bei IRIS und IRIS+ steht in euren Listen nur Alisa. Fehlt ein Bahnhof dort, spricht meist schon Heiko Grauel.</div>
+      <div class="ticker">Regel: Steht ein Bahnhof in keiner eurer Listen, spricht bei IRIS/IRIS+ meist schon Heiko Grauel.</div>
       <div class="acts">${editBtn('', 'Bahnhof hinzufügen')}</div>`;
   }
   // Zahlen
   const cnt = (s, p) => data.filter(d => d.f.some(f => f.sys === s && (!p || f.spk === p))).length;
   const st = [['Bahnhöfe', data.length]];
   for (const s of SYS.slice(0, -1)) if (cnt(s)) st.push([lbl(s) + ' · Alisa / eingeschr. / Heiko', `${cnt(s,'Alisa Palmer') + cnt(s,BOTH)} / ${cnt(s,ABF)} / ${cnt(s,'Heiko Grauel')}`]);
-  for (const n of NETS) { const c = data.filter(d => d.net === n).length; if (c) st.push([n, c]); }
   $('stats').innerHTML = st.map(([k,v]) => `<div class="stat"><b>${esc(v)}</b><span class="small mut">${esc(k)}</span></div>`).join('');
   // Liste nur bei Suche/Filter oder auf Wunsch
   const show = q || filt || listN > 60;
@@ -441,8 +459,8 @@ function render(){
     $('list').innerHTML = '';
     $('more').innerHTML = data.length ? `<button id="all">Alle ${data.length} Bahnhöfe anzeigen</button>` : '';
   } else {
-    $('list').innerHTML = hits.length ? hits.slice(0, listN).map(d => `<button class="it" data-pick="${esc(d.name)}"><h3>${esc(d.name)}${d.net ? ` <span class="small mut">· ${esc(d.net)}</span>` : ''}</h3><span class="tags">${
-        sortF(d.f).map(f => `<span class="tag"><span class="dot" style="background:${SPK[f.spk]||SPK['?']}"></span>${esc(lbl(f.sys))} · ${esc(short(f.spk))}</span>`).join('')
+    $('list').innerHTML = hits.length ? hits.slice(0, listN).map(d => `<button class="it" data-pick="${esc(d.name)}"><h3>${esc(d.name)}</h3><span class="tags">${
+        (d.unknown ? '<span class="tag"><span class="dot" style="background:var(--unk)"></span>nicht erfasst</span>' : sortF(d.f).map(f => `<span class="tag"><span class="dot" style="background:${SPK[f.spk]||SPK['?']}"></span>${esc(lbl(f.sys))} · ${esc(short(f.spk))}</span>`).join(''))
       }</span></button>`).join('') : `<div class="empty mut">Nichts gefunden für diese Suche und Filter.</div>`;
     $('more').innerHTML = (hits.length > listN ? `<button id="moreB">Weitere ${Math.min(120, hits.length - listN)} anzeigen</button> ` : '')
       + (listN > 60 && !q && !filt ? '<button id="less">Liste einklappen</button>' : '');
@@ -460,8 +478,8 @@ function drawMap(hits){
   layer.clearLayers();
   for (const d of hits) {
     if (d.lat == null) continue;
-    const m = L.circleMarker([d.lat, d.lng], {radius: 7, color: '#06194f', weight: 1.5, fillColor: colour(d), fillOpacity: .95});
-    m.bindTooltip(d.name + ' – ' + sortF(d.f).map(f => lbl(f.sys) + ' ' + short(f.spk)).join(', '));
+    const m = L.circleMarker([d.lat, d.lng], {radius: d.unknown ? 4 : 7, color: '#06194f', weight: 1.5, fillColor: colour(d), fillOpacity: .95});
+    m.bindTooltip(d.name + ' – ' + (d.unknown ? 'nicht erfasst' : sortF(d.f).map(f => lbl(f.sys) + ' ' + short(f.spk)).join(', ')));
     m.on('click', () => pick(d.name, false));
     layer.addLayer(m);
   }
@@ -474,7 +492,7 @@ function renderSources(){
       <a href="${/^https:\/\//.test(l.url) ? esc(l.url) : '#'}" target="_blank" rel="noopener">in Google Maps öffnen</a>${l.description ? `<span class="mut" style="flex-basis:100%">${esc(l.description)}</span>` : ''}</div>`).join('') : '<p class="mut">Noch keine Liste abgerufen.</p>')
     + `<div class="srow"><b>Manuell (für alle)</b><span class="mut">${manual.length} Einträge</span>${API ? '' : '<span class="mut" style="flex-basis:100%">Schnittstelle noch nicht eingerichtet (config.json → api).</span>'}</div>`
     + (local.length ? `<div class="srow"><b>Lokal (nur dieser Browser)</b><span class="mut">${local.length} Einträge</span></div>` : '')
-    + `<p class="small mut">Letzte Änderung der Maps-Listen: ${esc(when)}</p>`;
+    + `<p class="small mut">Letzte Änderung der Maps-Listen: ${esc(when)}. Suche über alle ${allSt.length} DB-Bahnhöfe: Stationsdaten der Deutschen Bahn (Open Data, über das Paket db-stations).</p>`;
   $('js').value = JSON.stringify(API ? manual : local, null, 1);
   $('jsPw').hidden = !API;
 }
@@ -484,7 +502,7 @@ function setURL(name){
 }
 function shareURL(name){ return location.origin + location.pathname + '?bf=' + encodeURIComponent(name); }
 function pick(name, scroll = true){
-  const d = data.find(x => x.name === name); if (!d) return;
+  const d = data.find(x => x.name === name) || extra.find(x => x.name === name); if (!d) return;
   hideSug(); $('q').value = d.name; render(); setURL(d.name);
   if (map && d.lat != null) map.setView([d.lat, d.lng], Math.max(map.getZoom(), 12));
   if (scroll) $('board').scrollIntoView({behavior:'smooth', block:'center'});
@@ -505,7 +523,7 @@ function showSug(){
     const n = d.name, k = n.toLowerCase().indexOf(raw.toLowerCase());
     const nm = raw && k >= 0 ? esc(n.slice(0, k)) + '<mark>' + esc(n.slice(k, k + raw.length)) + '</mark>' + esc(n.slice(k + raw.length)) : esc(n);
     return `<li role="option" id="sug${i}" data-i="${i}" data-pick="${esc(n)}"><span class="nm">${nm}</span><span class="tg">${
-      sortF(d.f).map(f => `<span>${esc(lbl(f.sys))} · ${esc(short(f.spk))}</span>`).join('')}</span></li>`;
+      (d.unknown ? '<span>nicht erfasst</span>' : sortF(d.f).map(f => `<span>${esc(lbl(f.sys))} · ${esc(short(f.spk))}</span>`).join(''))}</span></li>`;
   }).join('');
   $('sug').hidden = false; $('q').setAttribute('aria-expanded', 'true');
 }
@@ -577,9 +595,12 @@ function rowHTML(f){
 function lockRows(){ for (const r of $('edRows').children) { const [s, p] = r.querySelectorAll('select'); lockPair(s, p); } }
 
 let edCur = null;
+let edGeo = null;
 function openEd(name){
   const d = name ? data.find(x => x.name === name) : null;
   edCur = d;
+  const u = !d && name ? extra.find(x => x.name === name) : null;
+  edGeo = u ? {lat: u.lat, lng: u.lng} : null;
   $('edT').textContent = d ? d.name + ' bearbeiten' : 'Bahnhof hinzufügen';
   $('edS').textContent = (d ? (d.man ? 'Manuell geändert. Speichern überschreibt die Angaben aus den Maps-Listen.' : 'Kommt aus den Maps-Listen. Speichern legt eine manuelle Änderung an, die vorgeht.') : 'Neuer Bahnhof, der in keiner Maps-Liste steht.')
     + (API ? '' : ' Wird nur in diesem Browser gespeichert.');
@@ -587,7 +608,6 @@ function openEd(name){
   $('edName').readOnly = !!d;
   $('edRows').innerHTML = (d ? sortF(d.f) : [{sys: 'DSA+', spk: 'Alisa Palmer'}]).map(rowHTML).join('');
   $('edNote').value = d ? (d.man ? d.man.note || '' : d.note || '') : '';
-  $('edNet').value = d && d.net || '';
   $('edUrl').value = d && d.man && d.man.url || '';
   $('edBy').value = ls.get('atlas-by');
   $('edPw').value = ls.get('atlas-pw');
@@ -615,9 +635,9 @@ $('ed').addEventListener('submit', async e => {
     .filter((x, i, a) => a.findIndex(y => y.sys === x.sys && y.spk === x.spk) === i);
   if (!f.length) { $('edMsg').textContent = 'Mindestens ein System angeben.'; return; }
   const entry = {name, f, note: $('edNote').value.trim(), url: $('edUrl').value.trim()};
-  if ($('edNet').value) entry.net = $('edNet').value;
   const c = coords(entry.url); if (c) { entry.lat = c[0]; entry.lng = c[1]; }
   else if (edCur && edCur.lat != null) { entry.lat = edCur.lat; entry.lng = edCur.lng; }
+  else if (edGeo) { entry.lat = edGeo.lat; entry.lng = edGeo.lng; }
   if (await send('merge', {entries: [entry], forceLocal: !!(edCur && edCur.src === 'Lokal')}, 'Gespeichert.')) { closeEd(); pick(name); }
 });
 $('edHide').addEventListener('click', async e => {
@@ -847,6 +867,7 @@ const getJSON = (u, opt) => fetch(u, opt).then(r => r.ok ? r.json() : Promise.re
   catch (e) { $('src').innerHTML = `<p class="mut">data.json konnte nicht geladen werden (${esc(e.message)}).</p>`; }
   try { const m = API ? (await getJSON(API, {cache: 'no-store'})).entries : await getJSON('manual.json?' + Date.now(), {cache: 'no-store'}); manual = Array.isArray(m) ? m : []; }
   catch (e) { try { const m = await getJSON('manual.json?' + Date.now()); manual = Array.isArray(m) ? m : []; } catch (e2) {} }
+  try { allSt = (await getJSON('stations.json')).map(x => ({name: x[0], lat: x[1], lng: x[2], k: key(x[0])})); } catch (e) {}
   apply(); render(); renderSources(); renderMode();
   const bf = new URLSearchParams(location.search).get('bf');
   if (bf) { const d = data.find(x => key(x.name) === key(bf)); if (d) pick(d.name, false); else { $('q').value = bf; render(); } }
