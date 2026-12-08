@@ -55,7 +55,7 @@ input,select,textarea{min-height:44px;padding:8px 12px;border-radius:8px;border:
   <div class="sbox">
     <input id="q" type="search" placeholder="z. B. Mönchengladbach Hbf" autocomplete="off" aria-label="Bahnhof suchen">
     <select id="fs" aria-label="System filtern"><option value="">Alle Systeme</option><option>DSA</option><option>DSA+</option><option>IRIS</option><option>IRIS+</option><option>S-Bahn Berlin</option><option>S-Bahn Hamburg</option><option>S-Bahn München</option><option value="?">System unbekannt</option></select>
-    <select id="fp" aria-label="Sprecher filtern"><option value="">Alle Sprecher</option><option>Alisa Palmer</option><option>Heiko Grauel</option><option>Alisa Palmer + Heiko Grauel</option><option value="?">Sprecher unbekannt</option></select>
+    <select id="fp" aria-label="Sprecher filtern"><option value="">Alle Sprecher</option><option>Alisa Palmer</option><option>Heiko Grauel</option><option>Alisa Palmer + Heiko Grauel</option><option>Alisa Palmer (nur Abfertigung/Zugbetrieb)</option><option value="?">Sprecher unbekannt</option></select>
   </div>
   <div class="board" id="board" aria-live="polite"></div>
 </div></header>
@@ -92,6 +92,7 @@ input,select,textarea{min-height:44px;padding:8px 12px;border-radius:8px;border:
   <div class="legend small">
     <span><span class="dot" style="background:var(--ali)"></span>noch Alisa Palmer (mind. ein System)</span>
     <span><span class="dot" style="background:var(--hei)"></span>nur noch Heiko Grauel</span>
+    <span><span class="dot" style="background:#ffd08a"></span>Alisa nur noch Abfertigung/Zugbetrieb</span>
     <span><span class="dot" style="background:linear-gradient(90deg,var(--ali) 50%,var(--hei) 50%)"></span>Alisa + Heiko (Liste/Tafel; auf der Karte koralle)</span>
     <span><span class="dot" style="background:var(--unk)"></span>unbekannt</span>
   </div>
@@ -100,7 +101,7 @@ input,select,textarea{min-height:44px;padding:8px 12px;border-radius:8px;border:
 <section class="band" style="padding-top:0"><div class="wrap">
   <h2>Quellen</h2>
   <div class="src" id="src"><p class="mut">Lade data.json …</p></div>
-  <p class="small mut">Änderungen in den Google-Maps-Listen erscheinen hier spätestens nach einer Stunde. In der Notiz bzw. Beschreibung eines Ortes werden DSA, DSA+, IRIS, IRIS+, S-Bahn Berlin/Hamburg/München sowie Alisa/Palmer und Heiko/Grauel erkannt. „Alisa+Heiko“ heißt: normale Ansagen Alisa, Sonderansagen Heiko. Mehrere Angaben mit Komma oder Semikolon trennen, z. B. „DSA+ Heiko; IRIS+ Alisa+Heiko“. Ohne Notiz gilt, was im Listennamen oder in der Listenbeschreibung steht.</p>
+  <p class="small mut">Änderungen in den Google-Maps-Listen erscheinen hier spätestens nach einer Stunde. In der Notiz bzw. Beschreibung eines Ortes werden DSA, DSA+, IRIS, IRIS+, S-Bahn Berlin/Hamburg/München sowie Alisa/Palmer und Heiko/Grauel erkannt. „Alisa+Heiko“ heißt: normale Ansagen Alisa, Sonderansagen Heiko. „Abfertigung“ oder „Zugbetrieb“ heißt: Alisa spricht nur noch diese Ansagen. Mehrere Angaben mit Komma oder Semikolon trennen, z. B. „DSA+ Heiko; IRIS+ Alisa+Heiko“. Ohne Notiz gilt, was im Listennamen oder in der Listenbeschreibung steht.</p>
 </div></section>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -109,10 +110,11 @@ input,select,textarea{min-height:44px;padding:8px 12px;border-radius:8px;border:
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const BOTH = 'Alisa Palmer + Heiko Grauel';
-const SPK = {'Alisa Palmer':'#ff7a59','Heiko Grauel':'#5cc8ff',[BOTH]:'linear-gradient(90deg,#ff7a59 50%,#5cc8ff 50%)','?':'#9aa5bd'};
+const ABF = 'Alisa Palmer (nur Abfertigung/Zugbetrieb)';
+const SPK = {[ABF]:'#ffd08a','Alisa Palmer':'#ff7a59','Heiko Grauel':'#5cc8ff',[BOTH]:'linear-gradient(90deg,#ff7a59 50%,#5cc8ff 50%)','?':'#9aa5bd'};
 const SYS = ['IRIS+','IRIS','DSA+','DSA','S-Bahn Berlin','S-Bahn Hamburg','S-Bahn München','?'];
-const short = v => v === '?' ? 'unbekannt' : v === BOTH ? 'Alisa + Heiko' : v.split(' ')[0];
-const hint = v => v === 'Heiko Grauel' ? 'schon umgestellt' : v === 'Alisa Palmer' ? 'noch Alisa' : v === BOTH ? 'normal Alisa, Sonderansagen Heiko' : '';
+const short = v => v === '?' ? 'unbekannt' : v === BOTH ? 'Alisa + Heiko' : v === ABF ? 'Alisa (nur Abf.)' : v.split(' ')[0];
+const hint = v => v === 'Heiko Grauel' ? 'schon umgestellt' : v === 'Alisa Palmer' ? 'noch Alisa' : v === BOTH ? 'normal Alisa, Sonderansagen Heiko' : v === ABF ? 'Alisa nur Abfertigung/Zugbetrieb' : '';
 const lbl = v => v === '?' ? 'unbekannt' : v;
 let data = [], meta = {lists: []}, map = null, layer = null;
 
@@ -130,7 +132,8 @@ function detect(seg){
   else if (/iris\s*(\+|plus)/i.test(seg)) sys = 'IRIS+'; else if (/\biris\b/i.test(seg)) sys = 'IRIS';
   else if (/dsa\s*-?\s*(\+|plus)/i.test(seg)) sys = 'DSA+'; else if (/\bdsa\b/i.test(seg)) sys = 'DSA';
   const h = /heiko|grauel/i.test(seg), a = /alisa|palmer/i.test(seg);
-  spk = h && a ? BOTH : h ? 'Heiko Grauel' : a ? 'Alisa Palmer' : null;
+  const abf = /abfertigung|zugbetrieb/i.test(seg);
+  spk = abf ? ABF : h && a ? BOTH : h ? 'Heiko Grauel' : a ? 'Alisa Palmer' : null;
   return {sys, spk};
 }
 function findings(text, defSys, defSpk){
@@ -148,7 +151,7 @@ function build(json){
   const recs = new Map();
   for (const l of json.lists || []) {
     const t = detect(l.title || ''), b = detect(l.description || '');
-    const defSys = l.system || t.sys || b.sys || '?', defSpk = t.spk || b.spk || l.speaker || 'Alisa Palmer';
+    const defSys = l.system || t.sys || b.sys || '?', defSpk = (l.speaker && l.speaker !== 'Alisa Palmer' ? l.speaker : null) || t.spk || b.spk || l.speaker || 'Alisa Palmer';
     for (const p of l.places || []) {
       const k = norm(p.name); if (!k) continue;
       let r = recs.get(k);
@@ -161,7 +164,7 @@ function build(json){
   }
   return [...recs.values()];
 }
-function colour(d){ return d.f.some(f => f.spk === 'Alisa Palmer' || f.spk === BOTH) ? SPK['Alisa Palmer'] : d.f.every(f => f.spk === 'Heiko Grauel') ? SPK['Heiko Grauel'] : SPK['?']; }
+function colour(d){ return d.f.some(f => f.spk === 'Alisa Palmer' || f.spk === BOTH) ? SPK['Alisa Palmer'] : d.f.some(f => f.spk === ABF) ? SPK[ABF] : d.f.every(f => f.spk === 'Heiko Grauel') ? SPK['Heiko Grauel'] : SPK['?']; }
 function mapsLink(d){
   const q = d.lat != null ? `${d.lat},${d.lng}` : d.name + ' Bahnhof';
   return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
