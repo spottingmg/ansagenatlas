@@ -2,7 +2,8 @@
 //
 // GET  /  → {"entries": [...]}               (manual.json aus dem Repo, immer aktuell)
 // POST /  → {"password", "by", "action", ...}
-//           action "upsert"  + entry {name, f:[{sys,spk}], note, url, lat, lng, hidden}
+//           action "upsert"  + entry {name, f:[{sys,spk}], note, net, url, lat, lng, hidden}
+//           action "merge"   + entries [...]   (Import, mehrere auf einmal)
 //           action "delete"  + name
 //           action "replace" + entries [...]   (JSON-Editor)
 //
@@ -13,7 +14,8 @@
 //   REPO           spottingmg/ansagenatlas
 //   ORIGIN         https://spottingmg.github.io
 
-const SYS = ['IRIS+', 'IRIS', 'DSA+', 'DSA', 'S-Bahn Berlin', 'S-Bahn Hamburg', 'S-Bahn München', '?'];
+const SYS = ['IRIS+', 'IRIS(+)', 'IRIS', 'DSA+', 'DSA', '?'];
+const NETS = ['S-Bahn Berlin', 'S-Bahn Hamburg', 'S-Bahn München'];
 const SPK = ['Alisa Palmer', 'Heiko Grauel', 'Alisa Palmer + Heiko Grauel', 'Alisa Palmer (nur Abfertigung/Zugbetrieb)', '?'];
 const OLD = ['DSA', 'IRIS'];
 const MAX = 5000;
@@ -28,11 +30,14 @@ function clean(e, by) {
   const out = { name };
   if (e.hidden) out.hidden = true;
   else {
+    let net = NETS.includes(e.net) ? e.net : null;
     const f = (Array.isArray(e.f) ? e.f : []).slice(0, 10).map(x => ({ sys: str(x && x.sys, 30), spk: str(x && x.spk, 60) }))
+      .map(x => NETS.includes(x.sys) ? ((net = net || x.sys), { sys: 'IRIS(+)', spk: x.spk }) : x)
       .filter(x => SYS.includes(x.sys) && SPK.includes(x.spk))
       .map(x => OLD.includes(x.sys) && x.spk.includes('Heiko') ? { sys: x.sys, spk: 'Alisa Palmer' } : x);
     if (!f.length) throw new Error(`Kein gültiges System bei „${name}“`);
     out.f = f;
+    if (net) out.net = net;
     const note = str(e.note, 500); if (note) out.note = note;
     const url = str(e.url, 500); if (/^https:\/\//.test(url)) out.url = url;
     const lat = Number(e.lat), lng = Number(e.lng);
@@ -87,6 +92,12 @@ export default {
           const e = clean({ ...body.entry, by: by || (body.entry && body.entry.by), updated: null }, by);
           next = entries.filter(x => key(x.name) !== key(e.name)).concat(e);
           msg = `${e.hidden ? 'Ausgeblendet' : 'Bearbeitet'}: ${e.name}${by ? ' (' + by + ')' : ''}`;
+        } else if (body.action === 'merge') {
+          if (!Array.isArray(body.entries) || !body.entries.length) return json({ error: 'entries fehlt' }, 400);
+          const add = new Map();
+          for (const x of body.entries.slice(0, MAX)) { const e = clean({ ...x, by: by || x.by, updated: null }, by); add.set(key(e.name), e); }
+          next = entries.filter(x => !add.has(key(x.name))).concat([...add.values()]);
+          msg = add.size === 1 ? `${[...add.values()][0].hidden ? 'Ausgeblendet' : 'Bearbeitet'}: ${[...add.values()][0].name}${by ? ' (' + by + ')' : ''}` : `Import: ${add.size} Bahnhöfe${by ? ' (' + by + ')' : ''}`;
         } else if (body.action === 'delete') {
           next = entries.filter(x => key(x.name) !== key(body.name));
           msg = `Zurückgesetzt: ${str(body.name, 120)}${by ? ' (' + by + ')' : ''}`;
