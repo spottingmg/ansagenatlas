@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parent.parent
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36"
 HEADERS = {"User-Agent": UA, "Accept-Language": "de-DE,de;q=0.9", "Cookie": "CONSENT=YES+cb; SOCS=CAESEwgDEgk0ODE3Nzk3MjQaAmRlIAEaBgiA_LyaBg"}
 GETLIST = ("https://www.google.com/maps/preview/entitylist/getlist?authuser=0&hl=de&gl=de"
-           "&pb=!1m4!1s{id}!2e1!3m1!1e1!2e2!3e2!4i500!16b1")
+           "&pb=!1m4!1s{id}!2e1!3m1!1e1!2e2!3e2!4i{limit}!16b1")
 
 
 def get(url):
@@ -98,14 +98,24 @@ def main():
     for i, entry in enumerate(cfg):
         try:
             lid, final = list_id(entry["url"])
-            _, raw = get(GETLIST.format(id=lid))
+            raw, limit = "", 0
+            for limit in (5000, 2000, 1000, 500):  # größte Menge, die Google akzeptiert
+                try:
+                    _, raw = get(GETLIST.format(id=lid, limit=limit))
+                    break
+                except Exception as e:
+                    print(f"  limit {limit}: {e}", file=sys.stderr)
+            if not raw:
+                raise RuntimeError("Google hat die Liste nicht geliefert")
             (raw_dir / f"{lid}.txt").write_text(raw, "utf-8")
             title, description, places = parse(raw)
             if not places:
                 raise RuntimeError("Liste leer oder Format geändert")
             lists.append({"id": lid, "title": title or entry.get("title", f"Liste {i + 1}"), "url": entry["url"],
                           "description": description.strip(), "system": entry.get("system", ""), "speaker": entry.get("speaker", ""), "places": places})
-            print(f"OK  {title!r}: {len(places)} Orte")
+            print(f"OK  {title!r}: {len(places)} Orte (limit {limit})")
+            if len(places) in (20, 100, 200, 500, 1000, 2000, 5000):
+                print(f"::warning::Liste {title!r} hat genau {len(places)} Orte – evtl. abgeschnitten.")
         except Exception as e:  # letzten Stand dieser Liste behalten
             errors += 1
             print(f"FEHLER bei {entry['url']}: {e}", file=sys.stderr)
