@@ -15,11 +15,30 @@ https://spottingmg.github.io/ansagenatlas/
 ## Pflege
 
 - Einfach die Listen in Google Maps bearbeiten. Spätestens nach einer Stunde ist die Seite aktuell. Sofort geht es über *Actions → Run workflow*.
-- **Notiz/Beschreibung** eines Ortes wird erkannt: `DSA`, `DSA+`, `IRIS`, `IRIS+`, `S-Bahn Berlin`, `S-Bahn Hamburg`, `S-Bahn München`, `Alisa`/`Palmer`, `Heiko`/`Grauel`. `Alisa+Heiko` heißt: normale Ansagen Alisa, Sonderansagen Heiko. Mehrere Angaben mit Komma oder Semikolon trennen, z. B. `DSA+ Heiko; IRIS+ Alisa+Heiko`.
+- **Erkennung** in Listenname, Listenbeschreibung und Notiz: `DSA`, `DSA+`, `IRIS`, `IRIS+`, `IRIS(+)`, `Alisa`/`Palmer`, `Heiko`/`Grauel`. `Alisa+Heiko` oder `Sonderansagen von Heiko` = normal Alisa, Sonderansagen Heiko. `Nur Abfertigung` / `Nur Zugbetrieb` / `Nur Zugdurchfahrten` = Alisa eingeschränkt; `mit Zugbetrieb` ändert nichts. `S-Bahn Berlin/Hamburg/München` markiert nur das Netz, das System bleibt das der Liste.
 - Ohne Notiz gilt, was im **Listennamen** oder in der **Listenbeschreibung** steht (z. B. „IRIS+ Alisa“). Steht dort kein System, kann man es in `lists.json` bei `"system"` fest eintragen.
 - Weitere Liste: in `lists.json` einen Eintrag mit dem Teilen-Link ergänzen. Die Liste muss „Jeder mit dem Link“ freigegeben sein.
 - Regel auf der Seite: Bei IRIS/IRIS+ steht in den Listen nur Alisa. Fehlt ein Bahnhof dort, zeigt die Seite „meist schon Heiko Grauel“.
 
+## Daten pflegen ohne GitHub
+
+Unten auf der Seite: Takeout-CSV importieren, Text aus Google Maps einfügen, Bahnhof von Hand eintragen, mit anderen teilen (JSON), JSON-Editor. Ohne Schnittstelle wird nur im eigenen Browser gespeichert (Teilen per „Daten kopieren“). Mit Schnittstelle (unten) wird für alle gespeichert.
+
+### Schnittstelle einrichten (einmalig)
+
+Auf der Seite gibt es „Bearbeiten“ und „Bahnhof hinzufügen“ sowie unten einen JSON-Editor. Gespeichert wird in `manual.json` im Repo. Dafür braucht es eine kleine Schreib-Schnittstelle bei Cloudflare (kostenlos), weil die Seite selbst kein GitHub-Passwort enthalten darf. Ihr drei braucht danach nur ein gemeinsames Passwort.
+
+1. **GitHub-Token:** GitHub → Settings → Developer settings → Personal access tokens → *Fine-grained tokens* → Generate. Repository access: nur `ansagenatlas`. Permissions: *Contents: Read and write*. Token kopieren.
+2. **Worker anlegen:** dash.cloudflare.com → Workers & Pages → *Create* → *Create Worker* → Name `ansagenatlas` → Deploy → *Edit code*. Den Inhalt von `worker/worker.js` hineinkopieren → Deploy.
+3. **Einstellungen des Workers** → *Variables and Secrets*:
+   - `REPO` (Text): `spottingmg/ansagenatlas`
+   - `ORIGIN` (Text): `https://spottingmg.github.io`
+   - `GITHUB_TOKEN` (Secret): der Token aus Schritt 1
+   - `EDIT_PASSWORD` (Secret): euer gemeinsames Passwort
+4. Die Adresse des Workers (z. B. `https://ansagenatlas.DEINNAME.workers.dev`) in `config.json` bei `"api"` eintragen und committen.
+
+Danach: Bearbeiten speichert sofort (andere sehen es nach Neuladen), die GitHub-Seite selbst zieht 1–2 Minuten später nach. Manuelle Einträge gehen vor die Maps-Daten; „Aus dem Atlas ausblenden“ versteckt falsche Maps-Einträge; „Manuelle Änderung zurücksetzen“ macht es rückgängig. Bei DSA und IRIS (ohne +) lässt sich Heiko nicht auswählen.
+
 ## Wenn der Abruf scheitert
 
-Google hat für Listen keine offizielle API. Das Skript nutzt den Endpunkt, den Google Maps selbst beim Öffnen einer geteilten Liste aufruft. Ändert Google das, wird der Workflow rot, und die Seite zeigt weiter den letzten Stand. Die Rohantwort von Google liegt dann im Workflow-Lauf unter *Artifacts → raw*. Damit lässt sich `scripts/fetch_lists.py` anpassen.
+Google hat für Listen keine offizielle API. Pro Liste werden bis zu 5000 Orte abgefragt; meldet der Lauf eine Warnung „evtl. abgeschnitten“, liefert Google weniger. Das Skript nutzt den Endpunkt, den Google Maps selbst beim Öffnen einer geteilten Liste aufruft. Ändert Google das, wird der Workflow rot, und die Seite zeigt weiter den letzten Stand. Die Rohantwort von Google liegt dann im Workflow-Lauf unter *Artifacts → raw*. Damit lässt sich `scripts/fetch_lists.py` anpassen.
