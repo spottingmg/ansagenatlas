@@ -3085,13 +3085,6 @@
      "lng": 7.166739
     },
     {
-     "name": "Grimma ob Bf",
-     "note": "",
-     "address": "",
-     "lat": 51.230094799999996,
-     "lng": 12.7145538
-    },
-    {
      "name": "Furth im Wald",
      "note": "Premium",
      "address": "",
@@ -4726,8 +4719,8 @@
      "name": "Rethen(Leine)",
      "note": "Nur Taster-Ansage",
      "address": "30880 Laatzen",
-     "lat": 52.285776399999996,
-     "lng": 9.8197757
+     "lat": 52.285216399999996,
+     "lng": 9.8203845
     },
     {
      "name": "Isernhagen",
@@ -10041,5 +10034,5 @@
    ]
   }
  ],
- "updated": "2026-12-08T14:25:18Z"
+ "updated": "2026-12-09T05:40:43Z"
 }
