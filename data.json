@@ -9,18 +9,18 @@
    "speaker": "Alisa Palmer",
    "places": [
     {
+     "name": "München Hauptbahnhof",
+     "note": "S-Bahn München, sonst nur manuell.",
+     "address": "Bayerstraße 10A, 80335 München",
+     "lat": 48.1404108,
+     "lng": 11.558268199999999
+    },
+    {
      "name": "Bahnhof Zoologischer Garten",
      "note": "S-Bahn Berlin & Feueralarm (Deutsch/Englisch)",
      "address": "",
      "lat": 52.5070589,
      "lng": 13.332136499999999
-    },
-    {
-     "name": "München Hauptbahnhof",
-     "note": "S-Bahn München",
-     "address": "Bayerstraße 10A, 80335 München",
-     "lat": 48.1404108,
-     "lng": 11.558268199999999
     },
     {
      "name": "Mammendorf",
@@ -6042,8 +6042,8 @@
      "name": "Mücka",
      "note": "",
      "address": "",
-     "lat": 51.319463,
-     "lng": 14.708158599999999
+     "lat": 51.319842799999996,
+     "lng": 14.704722299999998
     },
     {
      "name": "Klitten",
@@ -7820,8 +7820,8 @@
      "name": "Nassau (Erzgeb)",
      "note": "",
      "address": "",
-     "lat": 50.769603499999995,
-     "lng": 13.4857696
+     "lat": 50.7696547,
+     "lng": 13.4857965
     },
     {
      "name": "Gröditz (Riesa)",
@@ -10034,5 +10034,5 @@
    ]
   }
  ],
- "updated": "2026-12-09T05:40:43Z"
+ "updated": "2026-12-09T20:46:32Z"
 }
