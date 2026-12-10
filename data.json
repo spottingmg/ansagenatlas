@@ -2182,6 +2182,13 @@
    "speaker": "Alisa Palmer",
    "places": [
     {
+     "name": "Annaberg-Buchholz Süd",
+     "note": "DSA, mit Taster-Ansage",
+     "address": "",
+     "lat": 50.5559235,
+     "lng": 12.9974416
+    },
+    {
      "name": "Riegel-Malterdingen",
      "note": "Premium",
      "address": "",
@@ -10034,5 +10041,5 @@
    ]
   }
  ],
- "updated": "2026-12-09T20:46:32Z"
+ "updated": "2026-12-10T09:32:14Z"
 }
