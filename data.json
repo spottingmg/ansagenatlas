@@ -2182,6 +2182,34 @@
    "speaker": "Alisa Palmer",
    "places": [
     {
+     "name": "Probsteierhagen",
+     "note": "",
+     "address": "24253 Probsteierhagen",
+     "lat": 54.365139,
+     "lng": 10.292990999999999
+    },
+    {
+     "name": "Kirchlinteln",
+     "note": "",
+     "address": "27308 Kirchlinteln",
+     "lat": 52.94378,
+     "lng": 9.32118
+    },
+    {
+     "name": "Ganderkesee",
+     "note": "",
+     "address": "",
+     "lat": 53.035180999999994,
+     "lng": 8.542786999999999
+    },
+    {
+     "name": "Isenbüttel",
+     "note": "Premium",
+     "address": "38550 Isenbüttel",
+     "lat": 52.44137,
+     "lng": 10.56518
+    },
+    {
      "name": "Annaberg-Buchholz Süd",
      "note": "DSA, mit Taster-Ansage",
      "address": "",
@@ -5059,13 +5087,6 @@
      "lng": 8.32563
     },
     {
-     "name": "Döbeln Hauptbahnhof",
-     "note": "",
-     "address": "04720 Döbeln",
-     "lat": 51.1265564,
-     "lng": 13.0949671
-    },
-    {
      "name": "Nohen",
      "note": "",
      "address": "55767 Nohen",
@@ -5237,8 +5258,8 @@
      "name": "Schopfloch",
      "note": "Premium",
      "address": "",
-     "lat": 48.453913,
-     "lng": 8.5480964
+     "lat": 48.453863999999996,
+     "lng": 8.5479104
     },
     {
      "name": "Bondorf(b Herrenberg)",
@@ -9909,8 +9930,8 @@
      "name": "Walldorf (Hess)",
      "note": "Nur Zugbetrieb (v1) und Zugdurchfahrten",
      "address": "64546 Mörfelden-Walldorf",
-     "lat": 50.0014994,
-     "lng": 8.580822
+     "lat": 50.001349999999995,
+     "lng": 8.580928799999999
     },
     {
      "name": "Mörfelden",
@@ -10041,5 +10062,5 @@
    ]
   }
  ],
- "updated": "2026-12-10T09:32:14Z"
+ "updated": "2026-12-11T03:23:32Z"
 }
