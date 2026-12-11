@@ -705,8 +705,8 @@
      "name": "Dachau",
      "note": "",
      "address": "",
-     "lat": 48.2546368,
-     "lng": 11.4439139
+     "lat": 48.2545776,
+     "lng": 11.4439072
     },
     {
      "name": "Dachau Stadt",
@@ -2126,8 +2126,8 @@
      "name": "Magdeburg Hauptbahnhof",
      "note": "",
      "address": "",
-     "lat": 52.1303261,
-     "lng": 11.6260921
+     "lat": 52.1303789,
+     "lng": 11.627942899999999
     },
     {
      "name": "Rostock Hauptbahnhof",
@@ -2140,8 +2140,8 @@
      "name": "Altötting",
      "note": "",
      "address": "84503 Altötting",
-     "lat": 48.225122899999995,
-     "lng": 12.6860444
+     "lat": 48.2214977,
+     "lng": 12.6746989
     },
     {
      "name": "Miltenberg",
@@ -2257,13 +2257,6 @@
      "address": "32676 Lügde",
      "lat": 51.959247999999995,
      "lng": 9.2505753
-    },
-    {
-     "name": "Groß Köris",
-     "note": "09/26 Umgestellt auf Heiko Grauel TTS\n11/26 Zurückgestellt auf Alisa Palmer",
-     "address": "15746 Groß Köris",
-     "lat": 52.15944,
-     "lng": 13.650920999999999
     },
     {
      "name": "Emmerthal",
@@ -5517,8 +5510,8 @@
      "name": "Ringsheim/Europa-Park",
      "note": "",
      "address": "",
-     "lat": 48.2488044,
-     "lng": 7.7730179999999995
+     "lat": 48.248371299999995,
+     "lng": 7.7732475999999995
     },
     {
      "name": "Neuenburg (Baden)",
@@ -8884,8 +8877,8 @@
      "name": "Dahlbruch Bf",
      "note": "",
      "address": "",
-     "lat": 50.970456899999995,
-     "lng": 8.0535801
+     "lat": 50.9704495,
+     "lng": 8.0535707
     },
     {
      "name": "Kreuztal-Eichen",
@@ -8919,8 +8912,8 @@
      "name": "Wüstenbrand",
      "note": "",
      "address": "",
-     "lat": 50.805948199999996,
-     "lng": 12.7563674
+     "lat": 50.8058042,
+     "lng": 12.756293399999999
     },
     {
      "name": "Chemnitz-Schönau",
@@ -9724,8 +9717,8 @@
      "name": "Hodenhagen",
      "note": "",
      "address": "",
-     "lat": 52.766389999999994,
-     "lng": 9.59529
+     "lat": 52.7671469,
+     "lng": 9.581978399999999
     },
     {
      "name": "Schwarmstedt",
@@ -10062,5 +10055,5 @@
    ]
   }
  ],
- "updated": "2026-12-11T03:23:32Z"
+ "updated": "2026-12-11T20:48:34Z"
 }
