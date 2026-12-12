@@ -1097,8 +1097,8 @@
      "name": "Wollankstraße",
      "note": "S-Bahn Berlin",
      "address": "",
-     "lat": 52.565746399999995,
-     "lng": 13.391053099999999
+     "lat": 52.5657588,
+     "lng": 13.3910676
     },
     {
      "name": "Wilhelmsruh",
@@ -2181,6 +2181,20 @@
    "system": "",
    "speaker": "Alisa Palmer",
    "places": [
+    {
+     "name": "Altenhundem",
+     "note": "Premium",
+     "address": "Altenhundem, 57368 Lennestadt",
+     "lat": 51.1041064,
+     "lng": 8.0715287
+    },
+    {
+     "name": "Frankfurt-Mainkur",
+     "note": "",
+     "address": "Frankfurt-Ost, 60386 Frankfurt am Main",
+     "lat": 50.134229399999995,
+     "lng": 8.767159699999999
+    },
     {
      "name": "Probsteierhagen",
      "note": "",
@@ -6049,8 +6063,8 @@
      "name": "Niesky",
      "note": "",
      "address": "",
-     "lat": 51.298688899999995,
-     "lng": 14.831873
+     "lat": 51.2986842,
+     "lng": 14.831830799999999
     },
     {
      "name": "Petershain",
@@ -7204,8 +7218,8 @@
      "name": "Hasbergen",
      "note": "",
      "address": "",
-     "lat": 52.2418006,
-     "lng": 7.9534213
+     "lat": 52.241789999999995,
+     "lng": 7.953423399999999
     },
     {
      "name": "Ibbenbüren",
@@ -8065,8 +8079,8 @@
      "name": "Friedberg",
      "note": "",
      "address": "",
-     "lat": 50.3327775,
-     "lng": 8.760375999999999
+     "lat": 50.3328201,
+     "lng": 8.7604166
     },
     {
      "name": "Mühlhausen",
@@ -8163,8 +8177,8 @@
      "name": "Cottbus - Sandow",
      "note": "",
      "address": "",
-     "lat": 51.7554362,
-     "lng": 14.3540649
+     "lat": 51.755181,
+     "lng": 14.3533861
     },
     {
      "name": "Möckmühl Roigheimer Straße",
@@ -8919,8 +8933,8 @@
      "name": "Chemnitz-Schönau",
      "note": "",
      "address": "",
-     "lat": 50.8181939,
-     "lng": 12.876453099999999
+     "lat": 50.818189999999994,
+     "lng": 12.876437899999999
     },
     {
      "name": "Chemnitz Mitte",
@@ -9250,13 +9264,6 @@
      "address": "",
      "lat": 49.2389492,
      "lng": 7.632767599999999
-    },
-    {
-     "name": "Frankfurt Ost",
-     "note": "",
-     "address": "",
-     "lat": 50.1125025,
-     "lng": 8.7070399
     },
     {
      "name": "Karlstadt",
@@ -10055,5 +10062,5 @@
    ]
   }
  ],
- "updated": "2026-12-11T20:48:34Z"
+ "updated": "2026-12-12T11:02:30Z"
 }
