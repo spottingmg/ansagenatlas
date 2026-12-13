@@ -2158,13 +2158,6 @@
      "lng": 13.3004976
     },
     {
-     "name": "Schönebeck(Elbe)",
-     "note": "",
-     "address": "",
-     "lat": 52.018794,
-     "lng": 11.733157
-    },
-    {
      "name": "Rathenow",
      "note": "",
      "address": "",
@@ -5258,8 +5251,8 @@
      "name": "Welschingen-Neuhausen",
      "note": "",
      "address": "78234 Engen",
-     "lat": 47.826937099999995,
-     "lng": 8.7711624
+     "lat": 47.8335114,
+     "lng": 8.769270299999999
     },
     {
      "name": "Schopfloch",
@@ -5552,8 +5545,8 @@
      "name": "Hagenow Land",
      "note": "",
      "address": "Bahnhofsvorplatz 2 19230, Hagenow",
-     "lat": 53.413483799999995,
-     "lng": 11.215551
+     "lat": 53.413582,
+     "lng": 11.215695
     },
     {
      "name": "Nörten-Hardenberg",
@@ -6042,8 +6035,8 @@
      "name": "Chemnitz Süd",
      "note": "",
      "address": "",
-     "lat": 50.823724899999995,
-     "lng": 12.9261591
+     "lat": 50.823759599999995,
+     "lng": 12.9264239
     },
     {
      "name": "Flöha",
@@ -10062,5 +10055,5 @@
    ]
   }
  ],
- "updated": "2026-12-12T11:02:30Z"
+ "updated": "2026-12-13T02:50:12Z"
 }
