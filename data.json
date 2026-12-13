@@ -2175,6 +2175,55 @@
    "speaker": "Alisa Palmer",
    "places": [
     {
+     "name": "Wiesbaden-Biebrich",
+     "note": "Premium(im Bau)",
+     "address": "Biebrich, 65203 Wiesbaden",
+     "lat": 50.0487319,
+     "lng": 8.2363456
+    },
+    {
+     "name": "Niederwalluf",
+     "note": "Premium (im Bau)",
+     "address": "65396 Walluf",
+     "lat": 50.0369952,
+     "lng": 8.1593355
+    },
+    {
+     "name": "Assmannshausen",
+     "note": "Premium (im Bau)",
+     "address": "Bahnhofstraße 1, 65385 Rüdesheim am Rhein-Assmannshausen",
+     "lat": 49.9854582,
+     "lng": 7.867115
+    },
+    {
+     "name": "Rüdesheim (Rhein)",
+     "note": "Premium",
+     "address": "65385 Rüdesheim am Rhein",
+     "lat": 49.977024799999995,
+     "lng": 7.9154458
+    },
+    {
+     "name": "Geisenheim Bahnhof",
+     "note": "Premium(im Bau)",
+     "address": "65366 Geisenheim",
+     "lat": 49.9858865,
+     "lng": 7.968483699999999
+    },
+    {
+     "name": "Bahnhof Oestrich-Winkel",
+     "note": "Premium (im Bau)",
+     "address": "Rheingaustraße 105, 65375 Oestrich-Winkel",
+     "lat": 50.0025292,
+     "lng": 8.018894999999999
+    },
+    {
+     "name": "Bahnhof Eltville",
+     "note": "Premium (im Bau)",
+     "address": "65343 Eltville",
+     "lat": 50.0275032,
+     "lng": 8.121577
+    },
+    {
      "name": "Altenhundem",
      "note": "Premium",
      "address": "Altenhundem, 57368 Lennestadt",
@@ -3585,8 +3634,8 @@
      "name": "Bruchmühlbach-Miesau",
      "note": "Premium",
      "address": "",
-     "lat": 49.385335,
-     "lng": 7.4443611999999995
+     "lat": 49.3851107,
+     "lng": 7.4438471999999996
     },
     {
      "name": "Hauptstuhl",
@@ -5650,8 +5699,8 @@
      "name": "Kahl (Main)",
      "note": "",
      "address": "63796 Kahl am Main",
-     "lat": 50.076633099999995,
-     "lng": 9.0055515
+     "lat": 50.0768707,
+     "lng": 9.0051437
     },
     {
      "name": "Schieder",
@@ -7358,8 +7407,8 @@
      "name": "Grebenstein",
      "note": "",
      "address": "",
-     "lat": 51.4474848,
-     "lng": 9.419941099999999
+     "lat": 51.447483899999995,
+     "lng": 9.419840599999999
     },
     {
      "name": "Immenhausen (Hess)",
@@ -9818,8 +9867,8 @@
      "name": "Zeppelinheim",
      "note": "Nur Zugdurchfahrten",
      "address": "63263 Neu-Isenburg",
-     "lat": 50.0364605,
-     "lng": 8.605827399999999
+     "lat": 50.036461499999994,
+     "lng": 8.6058206
     },
     {
      "name": "Dollbergen",
@@ -9916,8 +9965,8 @@
      "name": "Frankfurt",
      "note": "Nur Abfertigung",
      "address": "60329 Frankfurt am Main",
-     "lat": 50.1071758,
-     "lng": 8.663750199999999
+     "lat": 50.1069436,
+     "lng": 8.6631745
     },
     {
      "name": "Walldorf (Hess)",
@@ -10055,5 +10104,5 @@
    ]
   }
  ],
- "updated": "2026-12-13T02:50:12Z"
+ "updated": "2026-12-13T17:30:29Z"
 }
