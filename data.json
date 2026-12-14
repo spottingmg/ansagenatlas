@@ -1251,8 +1251,8 @@
      "name": "Raoul-Wallenberg-Straße",
      "note": "S-Bahn Berlin",
      "address": "",
-     "lat": 52.550736799999996,
-     "lng": 13.547533699999999
+     "lat": 52.55074,
+     "lng": 13.54759
     },
     {
      "name": "Schönhauser Allee",
@@ -2174,6 +2174,13 @@
    "system": "",
    "speaker": "Alisa Palmer",
    "places": [
+    {
+     "name": "Bocholt-Mussum",
+     "note": "",
+     "address": "",
+     "lat": 51.807649999999995,
+     "lng": 6.6070199999999994
+    },
     {
      "name": "Wiesbaden-Biebrich",
      "note": "Premium(im Bau)",
@@ -4488,8 +4495,8 @@
      "name": "Glöwen",
      "note": "",
      "address": "19339 Plattenburg",
-     "lat": 52.916162199999995,
-     "lng": 12.0858192
+     "lat": 52.9036143,
+     "lng": 12.084221099999999
     },
     {
      "name": "Breddin",
@@ -6091,8 +6098,8 @@
      "name": "Flöha",
      "note": "Premium",
      "address": "",
-     "lat": 50.854336599999996,
-     "lng": 13.075423299999999
+     "lat": 50.854435599999995,
+     "lng": 13.0752892
     },
     {
      "name": "Frankenstein(Sachs)",
@@ -7232,8 +7239,8 @@
      "name": "Blankenburg (Harz)",
      "note": "",
      "address": "",
-     "lat": 51.7961561,
-     "lng": 10.960566199999999
+     "lat": 51.795823999999996,
+     "lng": 10.961184
     },
     {
      "name": "Bahnhof TU-Lichtwiese",
@@ -7316,8 +7323,8 @@
      "name": "Oschersleben (Bode)",
      "note": "",
      "address": "",
-     "lat": 52.030852599999996,
-     "lng": 11.2262527
+     "lat": 52.0305663,
+     "lng": 11.226804999999999
     },
     {
      "name": "Münchehof(Harz)",
@@ -8128,8 +8135,8 @@
      "name": "Mühlhausen",
      "note": "",
      "address": "",
-     "lat": 51.209108199999996,
-     "lng": 10.4739092
+     "lat": 51.2090932,
+     "lng": 10.473918699999999
     },
     {
      "name": "Hedemünden",
@@ -9010,8 +9017,8 @@
      "name": "Grabow",
      "note": "",
      "address": "",
-     "lat": 53.282745999999996,
-     "lng": 11.564073299999999
+     "lat": 53.2829652,
+     "lng": 11.563855499999999
     },
     {
      "name": "Bad Bodendorf",
@@ -9766,8 +9773,8 @@
      "name": "Hodenhagen",
      "note": "",
      "address": "",
-     "lat": 52.7671469,
-     "lng": 9.581978399999999
+     "lat": 52.766389999999994,
+     "lng": 9.59529
     },
     {
      "name": "Schwarmstedt",
@@ -10104,5 +10111,5 @@
    ]
   }
  ],
- "updated": "2026-12-13T17:30:29Z"
+ "updated": "2026-12-14T07:48:25Z"
 }
