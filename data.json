@@ -2175,6 +2175,97 @@
    "speaker": "Alisa Palmer",
    "places": [
     {
+     "name": "Kaub",
+     "note": "Mit und ohne Premium",
+     "address": "Bahnstraße 1, 56349 Kaub",
+     "lat": 50.083600999999994,
+     "lng": 7.7684633
+    },
+    {
+     "name": "Oberlahnstein",
+     "note": "",
+     "address": "56112 Lahnstein",
+     "lat": 50.2998889,
+     "lng": 7.6038849
+    },
+    {
+     "name": "Niederlahnstein",
+     "note": "",
+     "address": "56112 Lahnstein",
+     "lat": 50.316593,
+     "lng": 7.599929899999999
+    },
+    {
+     "name": "Braubach",
+     "note": "",
+     "address": "56338 Braubach",
+     "lat": 50.274139999999996,
+     "lng": 7.643186999999999
+    },
+    {
+     "name": "Lorch-Lorchhausen Bahnhof",
+     "note": "",
+     "address": "65391 Lorch",
+     "lat": 50.0548469,
+     "lng": 7.7799948
+    },
+    {
+     "name": "Lorch(Rhein)",
+     "note": "",
+     "address": "65391 Lorch",
+     "lat": 50.0403751,
+     "lng": 7.8129488
+    },
+    {
+     "name": "Kestert Bf",
+     "note": "",
+     "address": "Bahnhofstraße 6, 56348 Kestert",
+     "lat": 50.187059999999995,
+     "lng": 7.64898
+    },
+    {
+     "name": "Filsen Bf",
+     "note": "",
+     "address": "56341 Filsen",
+     "lat": 50.2387593,
+     "lng": 7.583575799999999
+    },
+    {
+     "name": "Bahnhof Oestrich-Winkel",
+     "note": "Premium",
+     "address": "Rheingaustraße 105, 65375 Oestrich-Winkel",
+     "lat": 50.0025292,
+     "lng": 8.018894999999999
+    },
+    {
+     "name": "Schierstein",
+     "note": "Premium",
+     "address": "Schierstein, 65201 Wiesbaden",
+     "lat": 50.0475328,
+     "lng": 8.1953371
+    },
+    {
+     "name": "Geisenheim Bahnhof",
+     "note": "Premium",
+     "address": "65366 Geisenheim",
+     "lat": 49.9858865,
+     "lng": 7.968483699999999
+    },
+    {
+     "name": "Bahnhof Eltville",
+     "note": "Premium",
+     "address": "65343 Eltville",
+     "lat": 50.0275032,
+     "lng": 8.121577
+    },
+    {
+     "name": "Assmannshausen",
+     "note": "Premium",
+     "address": "Bahnhofstraße 1, 65385 Rüdesheim am Rhein-Assmannshausen",
+     "lat": 49.9854582,
+     "lng": 7.867115
+    },
+    {
      "name": "Niederwalluf",
      "note": "Premium",
      "address": "65396 Walluf",
@@ -2217,39 +2308,11 @@
      "lng": 6.6070199999999994
     },
     {
-     "name": "Assmannshausen",
-     "note": "Premium (im Bau)",
-     "address": "Bahnhofstraße 1, 65385 Rüdesheim am Rhein-Assmannshausen",
-     "lat": 49.9854582,
-     "lng": 7.867115
-    },
-    {
      "name": "Rüdesheim (Rhein)",
      "note": "Premium",
      "address": "65385 Rüdesheim am Rhein",
      "lat": 49.977024799999995,
      "lng": 7.9154458
-    },
-    {
-     "name": "Geisenheim Bahnhof",
-     "note": "Premium(im Bau)",
-     "address": "65366 Geisenheim",
-     "lat": 49.9858865,
-     "lng": 7.968483699999999
-    },
-    {
-     "name": "Bahnhof Oestrich-Winkel",
-     "note": "Premium (im Bau)",
-     "address": "Rheingaustraße 105, 65375 Oestrich-Winkel",
-     "lat": 50.0025292,
-     "lng": 8.018894999999999
-    },
-    {
-     "name": "Bahnhof Eltville",
-     "note": "Premium (im Bau)",
-     "address": "65343 Eltville",
-     "lat": 50.0275032,
-     "lng": 8.121577
     },
     {
      "name": "Altenhundem",
@@ -10125,5 +10188,5 @@
    ]
   }
  ],
- "updated": "2026-12-16T12:20:43Z"
+ "updated": "2026-12-16T21:42:20Z"
 }
