@@ -2163,13 +2163,6 @@
      "address": "",
      "lat": 52.530705,
      "lng": 13.3004976
-    },
-    {
-     "name": "Rathenow",
-     "note": "",
-     "address": "",
-     "lat": 52.59964,
-     "lng": 12.35484
     }
    ]
   },
@@ -2181,6 +2174,20 @@
    "system": "",
    "speaker": "Alisa Palmer",
    "places": [
+    {
+     "name": "Osterspai",
+     "note": "",
+     "address": "56340 Osterspai",
+     "lat": 50.245070999999996,
+     "lng": 7.615074
+    },
+    {
+     "name": "Neuwied Bf",
+     "note": "(Im Bau)",
+     "address": "56564 Neuwied",
+     "lat": 50.4312068,
+     "lng": 7.4730731
+    },
     {
      "name": "Bonn Vilich Bf",
      "note": "",
@@ -5008,13 +5015,6 @@
      "address": "",
      "lat": 49.205903799999994,
      "lng": 7.597970699999999
-    },
-    {
-     "name": "Geithain",
-     "note": "Premium",
-     "address": "04643 Geithain",
-     "lat": 51.058302499999996,
-     "lng": 12.6966219
     },
     {
      "name": "Harburg",
@@ -10125,5 +10125,5 @@
    ]
   }
  ],
- "updated": "2026-12-15T05:01:07Z"
+ "updated": "2026-12-16T01:06:37Z"
 }
