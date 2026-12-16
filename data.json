@@ -2175,18 +2175,32 @@
    "speaker": "Alisa Palmer",
    "places": [
     {
+     "name": "Niederwalluf",
+     "note": "Premium",
+     "address": "65396 Walluf",
+     "lat": 50.0369952,
+     "lng": 8.1593355
+    },
+    {
+     "name": "Neuwied Bf",
+     "note": "",
+     "address": "56564 Neuwied",
+     "lat": 50.4312068,
+     "lng": 7.4730731
+    },
+    {
+     "name": "Wiesbaden-Biebrich",
+     "note": "Premium",
+     "address": "Biebrich, 65203 Wiesbaden",
+     "lat": 50.0487319,
+     "lng": 8.2363456
+    },
+    {
      "name": "Osterspai",
      "note": "",
      "address": "56340 Osterspai",
      "lat": 50.245070999999996,
      "lng": 7.615074
-    },
-    {
-     "name": "Neuwied Bf",
-     "note": "(Im Bau)",
-     "address": "56564 Neuwied",
-     "lat": 50.4312068,
-     "lng": 7.4730731
     },
     {
      "name": "Bonn Vilich Bf",
@@ -2201,20 +2215,6 @@
      "address": "",
      "lat": 51.807649999999995,
      "lng": 6.6070199999999994
-    },
-    {
-     "name": "Wiesbaden-Biebrich",
-     "note": "Premium(im Bau)",
-     "address": "Biebrich, 65203 Wiesbaden",
-     "lat": 50.0487319,
-     "lng": 8.2363456
-    },
-    {
-     "name": "Niederwalluf",
-     "note": "Premium (im Bau)",
-     "address": "65396 Walluf",
-     "lat": 50.0369952,
-     "lng": 8.1593355
     },
     {
      "name": "Assmannshausen",
@@ -10125,5 +10125,5 @@
    ]
   }
  ],
- "updated": "2026-12-16T01:06:37Z"
+ "updated": "2026-12-16T12:20:43Z"
 }
