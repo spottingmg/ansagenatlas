@@ -1104,8 +1104,8 @@
      "name": "Wollankstraße",
      "note": "S-Bahn Berlin",
      "address": "",
-     "lat": 52.5657588,
-     "lng": 13.3910676
+     "lat": 52.565753699999995,
+     "lng": 13.391093999999999
     },
     {
      "name": "Wilhelmsruh",
@@ -2277,7 +2277,7 @@
      "note": "",
      "address": "56564 Neuwied",
      "lat": 50.4312068,
-     "lng": 7.4730731
+     "lng": 7.473072999999999
     },
     {
      "name": "Wiesbaden-Biebrich",
@@ -3039,8 +3039,8 @@
      "name": "Bunde(Ostfriesl)",
      "note": "",
      "address": "",
-     "lat": 53.188829999999996,
-     "lng": 7.22807
+     "lat": 53.1825179,
+     "lng": 7.2649222
     },
     {
      "name": "Freinsheim",
@@ -7855,8 +7855,8 @@
      "name": "Sulzberg",
      "note": "",
      "address": "",
-     "lat": 47.675154299999996,
-     "lng": 10.3632982
+     "lat": 47.6751556,
+     "lng": 10.363274299999999
     },
     {
      "name": "St. Mang",
@@ -10188,5 +10188,5 @@
    ]
   }
  ],
- "updated": "2026-12-16T21:42:20Z"
+ "updated": "2026-12-17T02:20:44Z"
 }
