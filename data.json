@@ -9,13 +9,6 @@
    "speaker": "Alisa Palmer",
    "places": [
     {
-     "name": "Magdeburg Hauptbahnhof",
-     "note": "",
-     "address": "Altstadt, 39104 Magdeburg",
-     "lat": 52.1303789,
-     "lng": 11.627942899999999
-    },
-    {
      "name": "München Hauptbahnhof",
      "note": "S-Bahn München, sonst nur manuell.",
      "address": "Bayerstraße 10A, 80335 München",
@@ -10188,5 +10181,5 @@
    ]
   }
  ],
- "updated": "2026-12-17T09:42:10Z"
+ "updated": "2026-12-17T16:30:34Z"
 }
