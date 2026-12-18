@@ -9017,8 +9017,8 @@
      "name": "Kreuztal-Eichen",
      "note": "",
      "address": "",
-     "lat": 50.9738876,
-     "lng": 7.9772927
+     "lat": 50.973786999999994,
+     "lng": 7.977936
     },
     {
      "name": "Kreuztal-Littfeld Bf",
@@ -10181,5 +10181,5 @@
    ]
   }
  ],
- "updated": "2026-12-17T16:30:34Z"
+ "updated": "2026-12-18T06:31:23Z"
 }
