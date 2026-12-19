@@ -2168,6 +2168,13 @@
    "speaker": "Alisa Palmer",
    "places": [
     {
+     "name": "Bubenreuth",
+     "note": "",
+     "address": "91088 Bubenreuth",
+     "lat": 49.629456399999995,
+     "lng": 11.0119651
+    },
+    {
      "name": "Lorch-Lorchhausen Bahnhof",
      "note": "Premium",
      "address": "65391 Lorch",
@@ -10181,5 +10188,5 @@
    ]
   }
  ],
- "updated": "2026-12-18T06:31:23Z"
+ "updated": "2026-12-19T18:22:29Z"
 }
