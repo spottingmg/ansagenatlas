@@ -2168,6 +2168,13 @@
    "speaker": "Alisa Palmer",
    "places": [
     {
+     "name": "Gräfenberg",
+     "note": "",
+     "address": "91322 Gräfenberg",
+     "lat": 49.6416281,
+     "lng": 11.250370199999999
+    },
+    {
      "name": "Ehrenbreitstein",
      "note": "",
      "address": "Hofstraße, 56077 Koblenz-Ehrenbreitstein",
@@ -2430,8 +2437,8 @@
      "name": "Ganderkesee",
      "note": "",
      "address": "",
-     "lat": 53.035180999999994,
-     "lng": 8.542786999999999
+     "lat": 53.03525,
+     "lng": 8.54278
     },
     {
      "name": "Isenbüttel",
@@ -9822,8 +9829,8 @@
      "name": "Esens",
      "note": "",
      "address": "",
-     "lat": 53.636241999999996,
-     "lng": 7.616099999999999
+     "lat": 53.63621,
+     "lng": 7.61621
     },
     {
      "name": "Vorhop",
@@ -10272,5 +10279,5 @@
    ]
   }
  ],
- "updated": "2026-12-21T16:52:46Z"
+ "updated": "2026-12-21T23:33:36Z"
 }
