@@ -2168,6 +2168,90 @@
    "speaker": "Alisa Palmer",
    "places": [
     {
+     "name": "Ehrenbreitstein",
+     "note": "",
+     "address": "Hofstraße, 56077 Koblenz-Ehrenbreitstein",
+     "lat": 50.362049999999996,
+     "lng": 7.61003
+    },
+    {
+     "name": "Vallendar",
+     "note": "",
+     "address": "56179 Vallendar",
+     "lat": 50.3997167,
+     "lng": 7.6100385
+    },
+    {
+     "name": "Neuwied Engers",
+     "note": "",
+     "address": "Engers, 56566 Neuwied",
+     "lat": 50.42617,
+     "lng": 7.5466999999999995
+    },
+    {
+     "name": "Leutesdorf",
+     "note": "",
+     "address": "56599 Leutesdorf",
+     "lat": 50.447665,
+     "lng": 7.392236
+    },
+    {
+     "name": "Rheinbrohl Bf",
+     "note": "",
+     "address": "56598 Rheinbrohl",
+     "lat": 50.489383,
+     "lng": 7.3336121
+    },
+    {
+     "name": "Bad Hönningen",
+     "note": "",
+     "address": "53557 Bad Hönningen",
+     "lat": 50.513653399999995,
+     "lng": 7.3106845
+    },
+    {
+     "name": "Leubsdorf",
+     "note": "",
+     "address": "53547 Leubsdorf",
+     "lat": 50.5473375,
+     "lng": 7.2860913
+    },
+    {
+     "name": "Erpel (Rhein)",
+     "note": "",
+     "address": "53579 Erpel",
+     "lat": 50.582063899999994,
+     "lng": 7.2415978999999995
+    },
+    {
+     "name": "Unkel",
+     "note": "",
+     "address": "Unkel, 53572 Unkel",
+     "lat": 50.602992,
+     "lng": 7.219678
+    },
+    {
+     "name": "Niederdollendorf",
+     "note": "",
+     "address": "53639 Königswinter",
+     "lat": 50.695279799999994,
+     "lng": 7.1811931
+    },
+    {
+     "name": "Königswinter",
+     "note": "",
+     "address": "Bahnhofsallee, 53639 Königswinter",
+     "lat": 50.678799999999995,
+     "lng": 7.1931413
+    },
+    {
+     "name": "Bad Honnef",
+     "note": "",
+     "address": "53604 Bad Honnef",
+     "lat": 50.6397767,
+     "lng": 7.2196497
+    },
+    {
      "name": "Bubenreuth",
      "note": "",
      "address": "91088 Bubenreuth",
@@ -10188,5 +10272,5 @@
    ]
   }
  ],
- "updated": "2026-12-20T21:30:52Z"
+ "updated": "2026-12-21T16:52:46Z"
 }
