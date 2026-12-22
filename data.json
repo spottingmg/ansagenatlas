@@ -2395,8 +2395,8 @@
      "name": "Bonn Vilich Bf",
      "note": "",
      "address": "Beuel, 53225 Bonn",
-     "lat": 50.751481,
-     "lng": 7.132471
+     "lat": 50.751526,
+     "lng": 7.1326965
     },
     {
      "name": "Bocholt-Mussum",
@@ -10286,5 +10286,5 @@
    ]
   }
  ],
- "updated": "2026-12-22T14:57:47Z"
+ "updated": "2026-12-22T20:50:38Z"
 }
