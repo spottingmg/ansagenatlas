@@ -3669,8 +3669,8 @@
      "name": "Westbarthausen",
      "note": "",
      "address": "",
-     "lat": 52.096975,
-     "lng": 8.2326421
+     "lat": 52.0969,
+     "lng": 8.23285
     },
     {
      "name": "Ubbedissen",
@@ -3739,8 +3739,8 @@
      "name": "Künsebeck",
      "note": "",
      "address": "",
-     "lat": 52.036702999999996,
-     "lng": 8.38434
+     "lat": 52.03689,
+     "lng": 8.38407
     },
     {
      "name": "Hx-Ottbergen",
@@ -10279,5 +10279,5 @@
    ]
   }
  ],
- "updated": "2026-12-21T23:33:36Z"
+ "updated": "2026-12-22T06:39:10Z"
 }
