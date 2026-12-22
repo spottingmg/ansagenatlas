@@ -2168,6 +2168,13 @@
    "speaker": "Alisa Palmer",
    "places": [
     {
+     "name": "Scheeßel",
+     "note": "",
+     "address": "",
+     "lat": 53.166066799999996,
+     "lng": 9.4974054
+    },
+    {
      "name": "Gräfenberg",
      "note": "",
      "address": "91322 Gräfenberg",
@@ -3361,8 +3368,8 @@
      "name": "Heidkrug",
      "note": "",
      "address": "27751 Delmenhorst",
-     "lat": 53.05713,
-     "lng": 8.68008
+     "lat": 53.057089999999995,
+     "lng": 8.6802
     },
     {
      "name": "Eystrup",
@@ -4033,8 +4040,8 @@
      "name": "Bremen-Lesum",
      "note": "Premium",
      "address": "",
-     "lat": 53.1707859,
-     "lng": 8.6856279
+     "lat": 53.1707846,
+     "lng": 8.6856899
     },
     {
      "name": "Bremen-St. Magnus",
@@ -10279,5 +10286,5 @@
    ]
   }
  ],
- "updated": "2026-12-22T06:39:10Z"
+ "updated": "2026-12-22T14:57:47Z"
 }
