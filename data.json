@@ -2168,6 +2168,13 @@
    "speaker": "Alisa Palmer",
    "places": [
     {
+     "name": "Rheinhausen Ost",
+     "note": "",
+     "address": "Rheinhausen, 47226 Duisburg",
+     "lat": 51.40186,
+     "lng": 6.7241208
+    },
+    {
      "name": "Scheeßel",
      "note": "",
      "address": "",
@@ -10286,5 +10293,5 @@
    ]
   }
  ],
- "updated": "2026-12-22T20:50:38Z"
+ "updated": "2026-12-23T01:20:39Z"
 }
