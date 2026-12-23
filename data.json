@@ -2126,8 +2126,8 @@
      "name": "Magdeburg Hauptbahnhof",
      "note": "",
      "address": "",
-     "lat": 52.1303789,
-     "lng": 11.627942899999999
+     "lat": 52.1303688,
+     "lng": 11.6279474
     },
     {
      "name": "Rostock Hauptbahnhof",
@@ -2167,6 +2167,20 @@
    "system": "",
    "speaker": "Alisa Palmer",
    "places": [
+    {
+     "name": "Baltersweiler",
+     "note": "",
+     "address": "66640 Namborn",
+     "lat": 49.493784999999995,
+     "lng": 7.166538
+    },
+    {
+     "name": "Neunkirchen (Saar)-Wellesweiler",
+     "note": "Premium",
+     "address": "",
+     "lat": 49.349508199999995,
+     "lng": 7.2269331999999995
+    },
     {
      "name": "Rheinhausen Ost",
      "note": "",
@@ -5286,8 +5300,8 @@
      "name": "Bad Schwartau",
      "note": "Premium + IRIS+ mit Heiko Grauel",
      "address": "23611 Bad Schwartau",
-     "lat": 53.916506,
-     "lng": 10.7025987
+     "lat": 53.916475899999995,
+     "lng": 10.7025413
     },
     {
      "name": "Vechelde, Bahnhof",
@@ -9752,8 +9766,8 @@
      "name": "Quelle-Kupferheide",
      "note": "",
      "address": "",
-     "lat": 51.9941356,
-     "lng": 8.4764605
+     "lat": 51.994107199999995,
+     "lng": 8.476638
     },
     {
      "name": "Quelle",
@@ -10293,5 +10307,5 @@
    ]
   }
  ],
- "updated": "2026-12-23T08:43:59Z"
+ "updated": "2026-12-23T16:34:08Z"
 }
