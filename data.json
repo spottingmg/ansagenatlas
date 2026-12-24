@@ -2168,6 +2168,13 @@
    "speaker": "Alisa Palmer",
    "places": [
     {
+     "name": "Niedaltdorf",
+     "note": "",
+     "address": "66780 Rehlingen-Siersburg",
+     "lat": 49.3438397,
+     "lng": 6.593687
+    },
+    {
      "name": "Herbolzheim (Jagst)",
      "note": "",
      "address": "74861 Neudenau",
@@ -10321,5 +10328,5 @@
    ]
   }
  ],
- "updated": "2026-12-24T17:15:20Z"
+ "updated": "2026-12-24T21:59:29Z"
 }
