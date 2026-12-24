@@ -2168,6 +2168,20 @@
    "speaker": "Alisa Palmer",
    "places": [
     {
+     "name": "Herbolzheim (Jagst)",
+     "note": "",
+     "address": "74861 Neudenau",
+     "lat": 49.2814961,
+     "lng": 9.2597201
+    },
+    {
+     "name": "Siglingen",
+     "note": "",
+     "address": "74861 Neudenau",
+     "lat": 49.2972837,
+     "lng": 9.3053704
+    },
+    {
      "name": "Baltersweiler",
      "note": "",
      "address": "66640 Namborn",
@@ -10307,5 +10321,5 @@
    ]
   }
  ],
- "updated": "2026-12-24T10:13:42Z"
+ "updated": "2026-12-24T17:15:20Z"
 }
