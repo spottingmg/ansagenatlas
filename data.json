@@ -2168,6 +2168,20 @@
    "speaker": "Alisa Palmer",
    "places": [
     {
+     "name": "Norheim, Bahnhof",
+     "note": "",
+     "address": "55585 Norheim",
+     "lat": 49.80872,
+     "lng": 7.811909999999999
+    },
+    {
+     "name": "Niederheimbach",
+     "note": "",
+     "address": "55413 Niederheimbach",
+     "lat": 50.0359747,
+     "lng": 7.8052459
+    },
+    {
      "name": "Niedaltdorf",
      "note": "",
      "address": "66780 Rehlingen-Siersburg",
@@ -2199,8 +2213,8 @@
      "name": "Neunkirchen (Saar)-Wellesweiler",
      "note": "Premium",
      "address": "",
-     "lat": 49.349508199999995,
-     "lng": 7.2269331999999995
+     "lat": 49.3495086,
+     "lng": 7.2269333
     },
     {
      "name": "Rheinhausen Ost",
@@ -3039,8 +3053,8 @@
      "name": "St. Michaelisdonn",
      "note": "",
      "address": "",
-     "lat": 53.9898829,
-     "lng": 9.117128899999999
+     "lat": 53.989886299999995,
+     "lng": 9.1171506
     },
     {
      "name": "Igel",
@@ -3375,8 +3389,8 @@
      "name": "Bremen-Oslebshausen",
      "note": "Premium, mit Zugbetrieb Ansage",
      "address": "",
-     "lat": 53.135307999999995,
-     "lng": 8.741052999999999
+     "lat": 53.1353,
+     "lng": 8.7408
     },
     {
      "name": "Bennemühlen",
@@ -6420,8 +6434,8 @@
      "name": "Knesebeck",
      "note": "Premium",
      "address": "",
-     "lat": 52.6781258,
-     "lng": 10.690616499999999
+     "lat": 52.6781307,
+     "lng": 10.690619199999999
     },
     {
      "name": "Wahrenholz",
@@ -10328,5 +10342,5 @@
    ]
   }
  ],
- "updated": "2026-12-25T02:31:07Z"
+ "updated": "2026-12-25T10:22:40Z"
 }
