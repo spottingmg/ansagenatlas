@@ -3235,8 +3235,8 @@
      "name": "Oker",
      "note": "",
      "address": "Oker, 38642 Goslar",
-     "lat": 51.9049676,
-     "lng": 10.4781192
+     "lat": 51.9049743,
+     "lng": 10.4781053
     },
     {
      "name": "Ringelheim(Salzgitter) Bahnhof",
@@ -4692,7 +4692,7 @@
      "note": "",
      "address": "33098 Paderborn",
      "lat": 51.7161975,
-     "lng": 8.7616128
+     "lng": 8.761614
     },
     {
      "name": "Welver, Bahnhof",
@@ -10342,5 +10342,5 @@
    ]
   }
  ],
- "updated": "2026-12-25T10:22:40Z"
+ "updated": "2026-12-25T17:42:31Z"
 }
