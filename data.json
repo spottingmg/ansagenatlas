@@ -7183,8 +7183,8 @@
      "name": "Kirchweyhe(Weyhe)",
      "note": "",
      "address": "",
-     "lat": 52.9839352,
-     "lng": 8.8473243
+     "lat": 52.9835747,
+     "lng": 8.8474252
     },
     {
      "name": "Großenhain Cottbuser",
@@ -8961,8 +8961,8 @@
      "name": "Höxter-Godelheim",
      "note": "",
      "address": "",
-     "lat": 51.734973399999994,
-     "lng": 9.356939299999999
+     "lat": 51.7349568,
+     "lng": 9.3569333
     },
     {
      "name": "Halbe",
@@ -10315,8 +10315,8 @@
      "name": "Verden",
      "note": "Nur Zugdurchfahten",
      "address": "Bahnhofstraße 14, 27283 Verden (Aller)",
-     "lat": 52.920866999999994,
-     "lng": 9.237845199999999
+     "lat": 52.9207944,
+     "lng": 9.23749
     },
     {
      "name": "Hannover Hauptbahnhof",
@@ -10328,5 +10328,5 @@
    ]
   }
  ],
- "updated": "2026-12-24T21:59:29Z"
+ "updated": "2026-12-25T02:31:07Z"
 }
