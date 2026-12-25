@@ -4152,8 +4152,8 @@
      "name": "Schwedt (Oder) Mitte",
      "note": "",
      "address": "16303 Schwedt",
-     "lat": 53.06829,
-     "lng": 14.2716
+     "lat": 53.0682779,
+     "lng": 14.271620799999999
     },
     {
      "name": "Gelsenkirchen Zoo",
@@ -10322,8 +10322,8 @@
      "name": "Kirchweyhe(Weyhe)",
      "note": "Nur Zugdurchfahten",
      "address": "28844 Weyhe",
-     "lat": 52.9839352,
-     "lng": 8.8473243
+     "lat": 52.9835747,
+     "lng": 8.8474252
     },
     {
      "name": "Verden",
@@ -10342,5 +10342,5 @@
    ]
   }
  ],
- "updated": "2026-12-25T17:42:31Z"
+ "updated": "2026-12-25T22:49:27Z"
 }
