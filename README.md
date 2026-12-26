@@ -28,9 +28,10 @@ Unten auf der Seite: Takeout-CSV importieren, Text aus Google Maps einfügen, Ba
 
 Braucht nur ein Google-Konto, kein Cloudflare und keinen GitHub-Token. Die manuellen Einträge landen in einer Google Tabelle, die ihr auch direkt bearbeiten könnt. Änderungen sind für alle sofort sichtbar.
 
-1. **Tabelle anlegen:** sheets.new → Name z. B. „Ansagen-Atlas Einträge“.
-2. **Skript einfügen:** In der Tabelle *Erweiterungen → Apps Script*. Den Inhalt von `apps-script/Code.gs` komplett hineinkopieren (vorhandenen Code ersetzen). Oben bei `PASSWORT` euer gemeinsames Passwort eintragen. Speichern.
-3. **Bereitstellen:** *Bereitstellen → Neue Bereitstellung* → Typ (Zahnrad) *Web-App*. „Ausführen als“: **Ich**. „Zugriff“: **Jeder**. → *Bereitstellen* → Google fragt nach Berechtigung für die Tabelle → zulassen (bei „Google hat diese App nicht überprüft“: *Erweitert → Weiter zu …*).
+1. **Projekt anlegen:** script.google.com öffnen → *Neues Projekt*. (Sind im Browser mehrere Google-Konten angemeldet, zeigt Google oft „Datei kann derzeit nicht geöffnet werden“ – dann in einem privaten/Inkognito-Fenster nur mit einem Konto anmelden.)
+2. **Code einfügen:** Den Inhalt von `apps-script/Code.gs` komplett hineinkopieren (vorhandenen Code ersetzen). Oben bei `PASSWORT` euer gemeinsames Passwort eintragen. Speichern.
+3. **Einmal einrichten:** Oben in der Funktionsauswahl `einrichten` wählen → *Ausführen* → Berechtigung zulassen (bei „Google hat diese App nicht überprüft“: *Erweitert → Weiter zu …*). Das legt in eurem Drive die Tabelle „Ansagen-Atlas Einträge“ an.
+   **Bereitstellen:** *Bereitstellen → Neue Bereitstellung* → Typ (Zahnrad) *Web-App*. „Ausführen als“: **Ich**. „Zugriff“: **Jeder**. → *Bereitstellen*.
 4. **Adresse eintragen:** Die angezeigte Web-App-URL (`https://script.google.com/macros/s/…/exec`) in `config.json` bei `"api"` eintragen und committen.
 
 Fertig. In der Tabelle steht im Blatt „Einträge“ pro Bahnhof eine Zeile. Spalte „Systeme“ im Format `IRIS+: Heiko Grauel; DSA+: Alisa Palmer`, Spalte „Ausgeblendet“ mit `ja` blendet einen Maps-Eintrag aus. Wer das Skript später ändert: *Bereitstellen → Bereitstellungen verwalten → Bearbeiten → Version: Neu*, sonst bleibt die alte Fassung aktiv.

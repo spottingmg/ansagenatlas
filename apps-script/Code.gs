@@ -2,6 +2,8 @@
  * Ansagen-Atlas – Schnittstelle für manuelle Einträge (Google Apps Script + Google Tabelle)
  *
  * Einrichten: siehe README, Abschnitt „Schnittstelle mit Google Tabelle“.
+ * Am einfachsten: script.google.com → Neues Projekt → diesen Code einfügen → Passwort ändern →
+ * oben „einrichten“ auswählen → Ausführen → Bereitstellen als Web-App (Zugriff: Jeder).
  * Die Einträge stehen im Blatt „Einträge“ und können dort auch direkt bearbeitet werden.
  *   Spalte „Systeme“: z. B.  DSA+: Alisa Palmer; IRIS+: Heiko Grauel
  *   Spalte „Ausgeblendet“: ja  → Bahnhof wird aus den Maps-Daten ausgeblendet
@@ -97,8 +99,26 @@ function pruefen_(e, von, datumBehalten) {
   out.updated = datumBehalten && e.updated && !isNaN(Date.parse(e.updated)) ? new Date(e.updated).toISOString() : new Date().toISOString();
   return out;
 }
+// Funktioniert an eine Tabelle gebunden (Erweiterungen → Apps Script) und als eigenes Projekt
+// auf script.google.com: dann wird beim ersten Speichern die Tabelle „Ansagen-Atlas Einträge“ angelegt.
+function tabelle_() {
+  const aktiv = SpreadsheetApp.getActiveSpreadsheet();
+  if (aktiv) return aktiv;
+  const props = PropertiesService.getScriptProperties();
+  const id = props.getProperty('TABELLE_ID');
+  if (id) { try { return SpreadsheetApp.openById(id); } catch (e) {} }
+  const neu = SpreadsheetApp.create('Ansagen-Atlas Einträge');
+  props.setProperty('TABELLE_ID', neu.getId());
+  return neu;
+}
+// Einmal im Editor ausführen (oben „einrichten“ wählen → Ausführen): legt die Tabelle an und fragt die Berechtigungen ab.
+function einrichten() {
+  const ss = tabelle_();
+  blatt_();
+  Logger.log('Tabelle: ' + ss.getUrl());
+}
 function blatt_() {
-  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const ss = tabelle_();
   let sh = ss.getSheetByName(BLATT);
   if (!sh) {
     sh = ss.insertSheet(BLATT);
