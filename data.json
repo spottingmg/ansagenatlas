@@ -2168,6 +2168,13 @@
    "speaker": "Alisa Palmer",
    "places": [
     {
+     "name": "Hagen-Vorhalle",
+     "note": "",
+     "address": "",
+     "lat": 51.388236299999996,
+     "lng": 7.4337569
+    },
+    {
      "name": "Bahnhof Niederdreisbach",
      "note": "",
      "address": "",
@@ -10349,5 +10356,5 @@
    ]
   }
  ],
- "updated": "2026-12-26T16:19:05Z"
+ "updated": "2026-12-26T20:50:34Z"
 }
