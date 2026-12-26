@@ -560,7 +560,9 @@ async function share(name, btn){
 // ---------- Speichern: mit Schnittstelle für alle, sonst nur in diesem Browser ----------
 async function post(body){
   // text/plain: funktioniert mit Google Apps Script und Cloudflare ohne CORS-Vorabfrage
-  const r = await fetch(API, {method: 'POST', headers: {'Content-Type': 'text/plain;charset=utf-8'}, body: JSON.stringify(body), redirect: 'follow'});
+  let r;
+  try { r = await fetch(API, {method: 'POST', headers: {'Content-Type': 'text/plain;charset=utf-8'}, body: JSON.stringify(body), redirect: 'follow'}); }
+  catch (e) { throw new Error('Schnittstelle nicht erreichbar. Meist ist die Web-App nicht für „Jeder“ freigegeben oder noch nicht autorisiert – Adresse aus config.json direkt im Browser öffnen, dort muss {"entries":[…]} stehen.'); }
   const j = await r.json().catch(() => ({}));
   if (!r.ok || j.error) throw new Error(j.error || 'Fehler ' + r.status);
   return j;
