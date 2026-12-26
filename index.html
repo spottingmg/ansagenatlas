@@ -584,24 +584,28 @@ async function gas(params){
   }
 }
 async function post(body){
-  if (isGAS()) {
-    const send = async b => { const j = await gas({payload: JSON.stringify(b)}); if (!j || j.error) throw new Error((j && j.error) || 'Keine Antwort'); return j; };
-    const list = Array.isArray(body.entries) ? body.entries : null;
-    if (!list) return send(body);
-    // in Häppchen, damit die Adresse kurz genug bleibt
-    const chunks = []; let cur = [];
-    const len = arr => encodeURIComponent(JSON.stringify({...body, entries: arr})).length;
-    for (const e of list) { if (cur.length && len(cur.concat([e])) > 5500) { chunks.push(cur); cur = []; } cur.push(e); }
-    chunks.push(cur);
-    let j = null;
-    for (let i = 0; i < chunks.length; i++) j = await send({...body, action: i && body.action === 'replace' ? 'merge' : body.action, entries: chunks[i]});
+  // Apps Script direkt: Abruf/JSONP. Sonst (Cloudflare-Vermittler o. Ä.): normales POST.
+  const send = async b => {
+    let j;
+    if (isGAS()) j = await gas({payload: JSON.stringify(b)});
+    else {
+      let r;
+      try { r = await fetch(API, {method: 'POST', headers: {'Content-Type': 'text/plain;charset=utf-8'}, body: JSON.stringify(b), credentials: 'omit'}); }
+      catch (e) { throw new Error('Schnittstelle nicht erreichbar.'); }
+      j = await r.json().catch(() => ({error: 'Ungültige Antwort (HTTP ' + r.status + ')'}));
+    }
+    if (!j || j.error) throw new Error((j && j.error) || 'Keine Antwort');
     return j;
-  }
-  let r;
-  try { r = await fetch(API, {method: 'POST', headers: {'Content-Type': 'text/plain;charset=utf-8'}, body: JSON.stringify(body), redirect: 'follow'}); }
-  catch (e) { throw new Error('Schnittstelle nicht erreichbar.'); }
-  const j = await r.json().catch(() => ({}));
-  if (!r.ok || j.error) throw new Error(j.error || 'Fehler ' + r.status);
+  };
+  const list = Array.isArray(body.entries) ? body.entries : null;
+  if (!list) return send(body);
+  // in Häppchen, damit jede Anfrage kurz genug bleibt
+  const chunks = []; let cur = [];
+  const len = arr => encodeURIComponent(JSON.stringify({...body, entries: arr})).length;
+  for (const e of list) { if (cur.length && len(cur.concat([e])) > 5500) { chunks.push(cur); cur = []; } cur.push(e); }
+  chunks.push(cur);
+  let j = null;
+  for (let i = 0; i < chunks.length; i++) j = await send({...body, action: i && body.action === 'replace' ? 'merge' : body.action, entries: chunks[i]});
   return j;
 }
 const cred = () => ({pw: ls.get('atlas-pw'), by: ls.get('atlas-by')});
