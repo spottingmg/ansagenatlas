@@ -24,7 +24,20 @@ https://spottingmg.github.io/ansagenatlas/
 
 Unten auf der Seite: Takeout-CSV importieren, Text aus Google Maps einfügen, Bahnhof von Hand eintragen, mit anderen teilen (JSON), JSON-Editor. Ohne Schnittstelle wird nur im eigenen Browser gespeichert (Teilen per „Daten kopieren“). Mit Schnittstelle (unten) wird für alle gespeichert.
 
-### Schnittstelle einrichten (einmalig)
+### Schnittstelle mit Google Tabelle (empfohlen, ca. 5 Minuten)
+
+Braucht nur ein Google-Konto, kein Cloudflare und keinen GitHub-Token. Die manuellen Einträge landen in einer Google Tabelle, die ihr auch direkt bearbeiten könnt. Änderungen sind für alle sofort sichtbar.
+
+1. **Tabelle anlegen:** sheets.new → Name z. B. „Ansagen-Atlas Einträge“.
+2. **Skript einfügen:** In der Tabelle *Erweiterungen → Apps Script*. Den Inhalt von `apps-script/Code.gs` komplett hineinkopieren (vorhandenen Code ersetzen). Oben bei `PASSWORT` euer gemeinsames Passwort eintragen. Speichern.
+3. **Bereitstellen:** *Bereitstellen → Neue Bereitstellung* → Typ (Zahnrad) *Web-App*. „Ausführen als“: **Ich**. „Zugriff“: **Jeder**. → *Bereitstellen* → Google fragt nach Berechtigung für die Tabelle → zulassen (bei „Google hat diese App nicht überprüft“: *Erweitert → Weiter zu …*).
+4. **Adresse eintragen:** Die angezeigte Web-App-URL (`https://script.google.com/macros/s/…/exec`) in `config.json` bei `"api"` eintragen und committen.
+
+Fertig. In der Tabelle steht im Blatt „Einträge“ pro Bahnhof eine Zeile. Spalte „Systeme“ im Format `IRIS+: Heiko Grauel; DSA+: Alisa Palmer`, Spalte „Ausgeblendet“ mit `ja` blendet einen Maps-Eintrag aus. Wer das Skript später ändert: *Bereitstellen → Bereitstellungen verwalten → Bearbeiten → Version: Neu*, sonst bleibt die alte Fassung aktiv.
+
+Einträge, die vorher nur im eigenen Browser lagen, schiebt man oben bei „Daten pflegen“ mit „Jetzt für alle speichern“ hoch.
+
+### Alternative: Schnittstelle mit Cloudflare (einmalig einrichten)
 
 Auf der Seite gibt es „Bearbeiten“ und „Bahnhof hinzufügen“ sowie unten einen JSON-Editor. Gespeichert wird in `manual.json` im Repo. Dafür braucht es eine kleine Schreib-Schnittstelle bei Cloudflare (kostenlos), weil die Seite selbst kein GitHub-Passwort enthalten darf. Ihr drei braucht danach nur ein gemeinsames Passwort.
 

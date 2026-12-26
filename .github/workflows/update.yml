@@ -55,7 +55,9 @@ jobs:
           cp data.json _site/ 2>/dev/null || echo '{"lists":[]}' > _site/data.json
           cp manual.json _site/ 2>/dev/null || echo '[]' > _site/manual.json
           cp config.json _site/ 2>/dev/null || echo '{"api":""}' > _site/config.json
-          cp stations.json _site/
+          cp stations.json _site/ 2>/dev/null || echo "[]" > _site/stations.json
+          echo "{\"checked\":\"$(date -u +%Y-%m-%dT%H:%M:%SZ)\",\"ok\":${{ steps.fetch.outcome == 'success' }}}" > _site/status.json
+          cat _site/status.json
       - uses: actions/configure-pages@v5
         with:
           enablement: true

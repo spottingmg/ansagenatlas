@@ -14,7 +14,7 @@
 //   REPO           spottingmg/ansagenatlas
 //   ORIGIN         https://spottingmg.github.io
 
-const SYS = ['IRIS+', 'IRIS(+)', 'IRIS', 'DSA+', 'DSA', '?'];
+const SYS = ['IRIS+', 'IRIS(+)', 'IRIS', 'DSA+', 'DSA', 'S-Bahn Berlin', 'S-Bahn Hamburg', 'S-Bahn München', '?'];
 const NETS = ['S-Bahn Berlin', 'S-Bahn Hamburg', 'S-Bahn München'];
 const SPK = ['Alisa Palmer', 'Heiko Grauel', 'Alisa Palmer + Heiko Grauel', 'Alisa Palmer (nur Abfertigung/Zugbetrieb)', '?'];
 const OLD = ['DSA', 'IRIS'];
@@ -30,14 +30,13 @@ function clean(e, by) {
   const out = { name };
   if (e.hidden) out.hidden = true;
   else {
-    let net = NETS.includes(e.net) ? e.net : null;
+    const net = NETS.includes(e.net) ? e.net : null;   // ältere Einträge: Netz → System
     const f = (Array.isArray(e.f) ? e.f : []).slice(0, 10).map(x => ({ sys: str(x && x.sys, 30), spk: str(x && x.spk, 60) }))
-      .map(x => NETS.includes(x.sys) ? ((net = net || x.sys), { sys: 'IRIS(+)', spk: x.spk }) : x)
+      .map(x => net && x.sys === 'IRIS(+)' ? { sys: net, spk: x.spk } : x)
       .filter(x => SYS.includes(x.sys) && SPK.includes(x.spk))
       .map(x => OLD.includes(x.sys) && x.spk.includes('Heiko') ? { sys: x.sys, spk: 'Alisa Palmer' } : x);
     if (!f.length) throw new Error(`Kein gültiges System bei „${name}“`);
     out.f = f;
-    if (net) out.net = net;
     const note = str(e.note, 500); if (note) out.note = note;
     const url = str(e.url, 500); if (/^https:\/\//.test(url)) out.url = url;
     const lat = Number(e.lat), lng = Number(e.lng);

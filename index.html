@@ -492,7 +492,7 @@ function renderSources(){
       <a href="${/^https:\/\//.test(l.url) ? esc(l.url) : '#'}" target="_blank" rel="noopener">in Google Maps öffnen</a>${l.description ? `<span class="mut" style="flex-basis:100%">${esc(l.description)}</span>` : ''}</div>`).join('') : '<p class="mut">Noch keine Liste abgerufen.</p>')
     + `<div class="srow"><b>Manuell (für alle)</b><span class="mut">${manual.length} Einträge</span>${API ? '' : '<span class="mut" style="flex-basis:100%">Schnittstelle noch nicht eingerichtet (config.json → api).</span>'}</div>`
     + (local.length ? `<div class="srow"><b>Lokal (nur dieser Browser)</b><span class="mut">${local.length} Einträge</span></div>` : '')
-    + `<p class="small mut">Letzte Änderung der Maps-Listen: ${esc(when)}. Suche über alle ${allSt.length} DB-Bahnhöfe: Stationsdaten der Deutschen Bahn (Open Data, über das Paket db-stations).</p>`;
+    + `<p class="small mut">${meta.status && meta.status.checked ? `Zuletzt bei Google abgefragt: ${esc(new Date(meta.status.checked).toLocaleString('de-DE', {dateStyle: 'medium', timeStyle: 'short'}))}${meta.status.ok === false ? ' – <b>Abruf fehlgeschlagen</b>, es gilt der letzte Stand' : ''}. ` : ''}Letzte Änderung der Maps-Listen: ${esc(when)}. Suche über alle ${allSt.length} DB-Bahnhöfe: Stationsdaten der Deutschen Bahn (Open Data, über das Paket db-stations).</p>`;
   $('js').value = JSON.stringify(API ? manual : local, null, 1);
   $('jsPw').hidden = !API;
 }
@@ -559,9 +559,10 @@ async function share(name, btn){
 
 // ---------- Speichern: mit Schnittstelle für alle, sonst nur in diesem Browser ----------
 async function post(body){
-  const r = await fetch(API, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)});
+  // text/plain: funktioniert mit Google Apps Script und Cloudflare ohne CORS-Vorabfrage
+  const r = await fetch(API, {method: 'POST', headers: {'Content-Type': 'text/plain;charset=utf-8'}, body: JSON.stringify(body), redirect: 'follow'});
   const j = await r.json().catch(() => ({}));
-  if (!r.ok) throw new Error(j.error || 'Fehler ' + r.status);
+  if (!r.ok || j.error) throw new Error(j.error || 'Fehler ' + r.status);
   return j;
 }
 const cred = () => ({pw: ls.get('atlas-pw'), by: ls.get('atlas-by')});
@@ -863,9 +864,10 @@ document.addEventListener('click', e => {
 const getJSON = (u, opt) => fetch(u, opt).then(r => r.ok ? r.json() : Promise.reject(new Error(u + ': ' + r.status)));
 (async () => {
   try { API = ((await getJSON('config.json?' + Date.now(), {cache: 'no-store'})).api || '').trim(); } catch (e) {}
-  try { const j = await getJSON('data.json?' + Date.now(), {cache: 'no-store'}); meta = {updated: j.updated, lists: j.lists || []}; mapsRecs = build(j); }
+  try { meta.status = await getJSON('status.json?' + Date.now(), {cache: 'no-store'}); } catch (e) {}
+  try { const j = await getJSON('data.json?' + Date.now(), {cache: 'no-store'}); meta = {...meta, updated: j.updated, lists: j.lists || []}; mapsRecs = build(j); }
   catch (e) { $('src').innerHTML = `<p class="mut">data.json konnte nicht geladen werden (${esc(e.message)}).</p>`; }
-  try { const m = API ? (await getJSON(API, {cache: 'no-store'})).entries : await getJSON('manual.json?' + Date.now(), {cache: 'no-store'}); manual = Array.isArray(m) ? m : []; }
+  try { const m = API ? (await getJSON(API + (API.includes('?') ? '&' : '?') + 't=' + Date.now(), {cache: 'no-store'})).entries : await getJSON('manual.json?' + Date.now(), {cache: 'no-store'}); manual = Array.isArray(m) ? m : []; }
   catch (e) { try { const m = await getJSON('manual.json?' + Date.now()); manual = Array.isArray(m) ? m : []; } catch (e2) {} }
   try { allSt = (await getJSON('stations.json')).map(x => ({name: x[0], lat: x[1], lng: x[2], k: key(x[0])})); } catch (e) {}
   apply(); render(); renderSources(); renderMode();
