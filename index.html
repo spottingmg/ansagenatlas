@@ -573,9 +573,19 @@ function jsonp(params){
     document.head.appendChild(sc);
   });
 }
+// Erst normaler Abruf ohne Google-Anmeldung (klappt auch bei mehreren angemeldeten Konten), sonst JSONP
+async function gas(params){
+  const url = API + (API.includes('?') ? '&' : '?') + new URLSearchParams({...params, t: Date.now()});
+  try {
+    const r = await fetch(url, {credentials: 'omit', cache: 'no-store', redirect: 'follow'});
+    return JSON.parse(await r.text());
+  } catch (e) {
+    return jsonp(params);
+  }
+}
 async function post(body){
   if (isGAS()) {
-    const send = async b => { const j = await jsonp({payload: JSON.stringify(b)}); if (!j || j.error) throw new Error((j && j.error) || 'Keine Antwort'); return j; };
+    const send = async b => { const j = await gas({payload: JSON.stringify(b)}); if (!j || j.error) throw new Error((j && j.error) || 'Keine Antwort'); return j; };
     const list = Array.isArray(body.entries) ? body.entries : null;
     if (!list) return send(body);
     // in Häppchen, damit die Adresse kurz genug bleibt
@@ -896,7 +906,7 @@ const getJSON = (u, opt) => fetch(u, opt).then(r => r.ok ? r.json() : Promise.re
   try { meta.status = await getJSON('status.json?' + Date.now(), {cache: 'no-store'}); } catch (e) {}
   try { const j = await getJSON('data.json?' + Date.now(), {cache: 'no-store'}); meta = {...meta, updated: j.updated, lists: j.lists || []}; mapsRecs = build(j); }
   catch (e) { $('src').innerHTML = `<p class="mut">data.json konnte nicht geladen werden (${esc(e.message)}).</p>`; }
-  try { const m = API ? (isGAS() ? (await jsonp({})).entries : (await getJSON(API + (API.includes('?') ? '&' : '?') + 't=' + Date.now(), {cache: 'no-store'})).entries) : await getJSON('manual.json?' + Date.now(), {cache: 'no-store'}); manual = Array.isArray(m) ? m : []; }
+  try { const m = API ? (isGAS() ? (await gas({})).entries : (await getJSON(API + (API.includes('?') ? '&' : '?') + 't=' + Date.now(), {cache: 'no-store'})).entries) : await getJSON('manual.json?' + Date.now(), {cache: 'no-store'}); manual = Array.isArray(m) ? m : []; }
   catch (e) { try { const m = await getJSON('manual.json?' + Date.now()); manual = Array.isArray(m) ? m : []; } catch (e2) {} }
   try { allSt = (await getJSON('stations.json')).map(x => ({name: x[0], lat: x[1], lng: x[2], k: key(x[0])})); } catch (e) {}
   apply(); render(); renderSources(); renderMode();
