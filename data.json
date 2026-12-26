@@ -2168,6 +2168,13 @@
    "speaker": "Alisa Palmer",
    "places": [
     {
+     "name": "Heilsbronn",
+     "note": "",
+     "address": "91560 Heilsbronn",
+     "lat": 49.345650799999994,
+     "lng": 10.790899999999999
+    },
+    {
      "name": "Hagen-Vorhalle",
      "note": "",
      "address": "",
@@ -10356,5 +10363,5 @@
    ]
   }
  ],
- "updated": "2026-12-26T20:50:34Z"
+ "updated": "2026-12-26T22:21:21Z"
 }
