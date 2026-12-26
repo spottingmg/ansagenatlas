@@ -51,7 +51,7 @@ Auf der Seite gibt es „Bearbeiten“ und „Bahnhof hinzufügen“ sowie unten
    - `EDIT_PASSWORD` (Secret): euer gemeinsames Passwort
 4. Die Adresse des Workers (z. B. `https://ansagenatlas.DEINNAME.workers.dev`) in `config.json` bei `"api"` eintragen und committen.
 
-Danach: Bearbeiten speichert sofort (andere sehen es nach Neuladen), die GitHub-Seite selbst zieht 1–2 Minuten später nach. Manuelle Einträge gehen vor die Maps-Daten; „Aus dem Atlas ausblenden“ versteckt falsche Maps-Einträge; „Manuelle Änderung zurücksetzen“ macht es rückgängig. Bei DSA und IRIS (ohne +) lässt sich Heiko nicht auswählen.
+Danach: Bearbeiten speichert sofort (andere sehen es nach Neuladen), die GitHub-Seite selbst zieht 1–2 Minuten später nach. Manuelle Einträge gehen vor die Maps-Daten; „Aus dem Atlas ausblenden“ versteckt falsche Maps-Einträge; „Manuelle Änderung zurücksetzen“ macht es rückgängig.
 
 ## Wenn der Abruf scheitert
 

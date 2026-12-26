@@ -17,7 +17,7 @@
 const SYS = ['IRIS+', 'IRIS(+)', 'IRIS', 'DSA+', 'DSA', 'S-Bahn Berlin', 'S-Bahn Hamburg', 'S-Bahn München', '?'];
 const NETS = ['S-Bahn Berlin', 'S-Bahn Hamburg', 'S-Bahn München'];
 const SPK = ['Alisa Palmer', 'Heiko Grauel', 'Alisa Palmer + Heiko Grauel', 'Alisa Palmer (nur Abfertigung/Zugbetrieb)', '?'];
-const OLD = ['DSA', 'IRIS'];
+const OLD = [];
 const MAX = 5000;
 
 const str = (v, n) => String(v ?? '').replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, n);

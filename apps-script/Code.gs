@@ -15,7 +15,7 @@ const BLATT = 'Einträge';
 const KOPF = ['Bahnhof', 'Systeme', 'Notiz', 'Ausgeblendet', 'Breite', 'Länge', 'Maps-Link', 'Von', 'Geändert'];
 const SYS = ['IRIS+', 'IRIS(+)', 'IRIS', 'DSA+', 'DSA', 'S-Bahn Berlin', 'S-Bahn Hamburg', 'S-Bahn München', '?'];
 const SPK = ['Alisa Palmer', 'Heiko Grauel', 'Alisa Palmer + Heiko Grauel', 'Alisa Palmer (nur Abfertigung/Zugbetrieb)', '?'];
-const ALT = ['DSA', 'IRIS'];   // dort spricht nie Heiko
+const ALT = [];   // keine Sperre: bei jedem System jeder Sprecher erlaubt
 const MAX = 5000;
 
 // Lesen:     GET …/exec                       → {"entries":[…]}

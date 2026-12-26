@@ -249,7 +249,7 @@ const ABF = 'Alisa Palmer (nur Abfertigung/Zugbetrieb)';   // Wert bleibt, Anzei
 const SPKS = ['Alisa Palmer', 'Heiko Grauel', BOTH, ABF, '?'];
 const SYS = ['IRIS+','IRIS(+)','IRIS','DSA+','DSA','S-Bahn Berlin','S-Bahn Hamburg','S-Bahn München','?'];
 const NETS = ['S-Bahn Berlin','S-Bahn Hamburg','S-Bahn München'];
-const OLD = ['DSA', 'IRIS'];           // dort spricht nie Heiko
+const OLD = [];                        // keine Sperre mehr: überall alles wählbar
 const SPK = {[ABF]:'#ffd08a','Alisa Palmer':'#ff7a59','Heiko Grauel':'#5cc8ff',[BOTH]:'linear-gradient(90deg,#ff7a59 50%,#5cc8ff 50%)','?':'#9aa5bd'};
 const lbl = v => v === '?' ? 'unbekannt' : v === ABF ? 'Alisa Palmer eingeschränkt' : v === 'IRIS(+)' ? 'IRIS / IRIS+' : v;
 const short = v => v === '?' ? 'unbekannt' : v === BOTH ? 'Alisa + Heiko' : v === ABF ? 'Alisa eingeschr.' : v.split(' ')[0];
