@@ -2168,6 +2168,13 @@
    "speaker": "Alisa Palmer",
    "places": [
     {
+     "name": "Bahnhof Niederdreisbach",
+     "note": "",
+     "address": "",
+     "lat": 50.755790999999995,
+     "lng": 7.9220127
+    },
+    {
      "name": "Bürstadt (Ried)",
      "note": "Nur Gleis 1&2 oben",
      "address": "",
@@ -10342,5 +10349,5 @@
    ]
   }
  ],
- "updated": "2026-12-26T09:49:56Z"
+ "updated": "2026-12-26T16:19:05Z"
 }
