@@ -9,7 +9,7 @@
  *   Spalte „Ausgeblendet“: ja  → Bahnhof wird aus den Maps-Daten ausgeblendet
  */
 
-const PASSWORT = 'HIER-EUER-PASSWORT';   // ← vor dem Bereitstellen ändern
+const PASSWORT = 'AnsagenAtlas';   // ← vor dem Bereitstellen ändern
 
 const BLATT = 'Einträge';
 const KOPF = ['Bahnhof', 'Systeme', 'Notiz', 'Ausgeblendet', 'Breite', 'Länge', 'Maps-Link', 'Von', 'Geändert'];
