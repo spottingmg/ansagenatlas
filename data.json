@@ -2168,6 +2168,13 @@
    "speaker": "Alisa Palmer",
    "places": [
     {
+     "name": "Bürstadt (Ried)",
+     "note": "Nur Gleis 1&2 oben",
+     "address": "",
+     "lat": 49.645592,
+     "lng": 8.4586385
+    },
+    {
      "name": "Norheim, Bahnhof",
      "note": "",
      "address": "55585 Norheim",
@@ -3396,8 +3403,8 @@
      "name": "Bennemühlen",
      "note": "",
      "address": "30900 Wedemark",
-     "lat": 52.580239,
-     "lng": 9.7275486
+     "lat": 52.5804518,
+     "lng": 9.7274797
     },
     {
      "name": "Wiltingen (Saar), Bahnhof",
@@ -3858,8 +3865,8 @@
      "name": "Dissen-Bad Rothenfelde",
      "note": "",
      "address": "",
-     "lat": 52.1120704,
-     "lng": 8.1848989
+     "lat": 52.1118813,
+     "lng": 8.185259799999999
     },
     {
      "name": "Brakel(Höxter)",
@@ -7866,13 +7873,6 @@
      "lng": 8.765232
     },
     {
-     "name": "Bürstadt (Ried)",
-     "note": "Nur Gleis 1&2 oben",
-     "address": "",
-     "lat": 49.645592,
-     "lng": 8.4586385
-    },
-    {
      "name": "Altenbamberg",
      "note": "",
      "address": "",
@@ -10342,5 +10342,5 @@
    ]
   }
  ],
- "updated": "2026-12-25T22:49:27Z"
+ "updated": "2026-12-26T02:57:22Z"
 }
