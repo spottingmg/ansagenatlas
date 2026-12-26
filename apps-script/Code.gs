@@ -2,14 +2,14 @@
  * Ansagen-Atlas – Schnittstelle für manuelle Einträge (Google Apps Script + Google Tabelle)
  *
  * Einrichten: siehe README, Abschnitt „Schnittstelle mit Google Tabelle“.
- * Am einfachsten: script.google.com → Neues Projekt → diesen Code einfügen → Passwort ändern →
+ * Am einfachsten: script.google.com → Neues Projekt → diesen Code einfügen → (optional Passwort setzen) →
  * oben „einrichten“ auswählen → Ausführen → Bereitstellen als Web-App (Zugriff: Jeder).
  * Die Einträge stehen im Blatt „Einträge“ und können dort auch direkt bearbeitet werden.
  *   Spalte „Systeme“: z. B.  DSA+: Alisa Palmer; IRIS+: Heiko Grauel
  *   Spalte „Ausgeblendet“: ja  → Bahnhof wird aus den Maps-Daten ausgeblendet
  */
 
-const PASSWORT = 'HIER-EUER-PASSWORT';   // ← vor dem Bereitstellen ändern
+const PASSWORT = '';   // leer = jeder mit dem Link darf bearbeiten; sonst Passwort eintragen
 
 const BLATT = 'Einträge';
 const KOPF = ['Bahnhof', 'Systeme', 'Notiz', 'Ausgeblendet', 'Breite', 'Länge', 'Maps-Link', 'Von', 'Geändert'];
@@ -38,7 +38,7 @@ function doPost(e) {
 }
 
 function verarbeiten_(body) {
-  if (!body || body.password !== PASSWORT || PASSWORT === 'HIER-EUER-PASSWORT') {
+  if (!body || (PASSWORT && body.password !== PASSWORT)) {
     Utilities.sleep(800);
     return { error: 'Falsches Passwort' };
   }

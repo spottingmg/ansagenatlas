@@ -256,7 +256,7 @@ const short = v => v === '?' ? 'unbekannt' : v === BOTH ? 'Alisa + Heiko' : v ==
 const hint = v => v === 'Heiko Grauel' ? 'schon umgestellt' : v === 'Alisa Palmer' ? 'noch Alisa' : v === BOTH ? 'normal Alisa, Sonderansagen Heiko' : v === ABF ? 'Alisa nur Abfertigung/Zugbetrieb/Durchfahrten' : '';
 const ls = {get(k){ try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } }, set(k, v){ try { localStorage.setItem(k, v); } catch (e) {} }};
 
-let API = '', mapsRecs = [], manual = [], local = [], data = [], allSt = [], extra = [], meta = {lists: []}, map = null, layer = null, listN = 60;
+let API = '', NEED_PW = false, mapsRecs = [], manual = [], local = [], data = [], allSt = [], extra = [], meta = {lists: []}, map = null, layer = null, listN = 60;
 try { const l = JSON.parse(ls.get('atlas-local') || '[]'); if (Array.isArray(l)) local = l; } catch (e) {}
 const saveLocal = () => ls.set('atlas-local', JSON.stringify(local));
 
@@ -494,7 +494,7 @@ function renderSources(){
     + (local.length ? `<div class="srow"><b>Lokal (nur dieser Browser)</b><span class="mut">${local.length} Einträge</span></div>` : '')
     + `<p class="small mut">${meta.status && meta.status.checked ? `Zuletzt bei Google abgefragt: ${esc(new Date(meta.status.checked).toLocaleString('de-DE', {dateStyle: 'medium', timeStyle: 'short'}))}${meta.status.ok === false ? ' – <b>Abruf fehlgeschlagen</b>, es gilt der letzte Stand' : ''}. ` : ''}Letzte Änderung der Maps-Listen: ${esc(when)}. Suche über alle ${allSt.length} DB-Bahnhöfe: Stationsdaten der Deutschen Bahn (Open Data, über das Paket db-stations).</p>`;
   $('js').value = JSON.stringify(API ? manual : local, null, 1);
-  $('jsPw').hidden = !API;
+  $('jsPw').hidden = !(API && NEED_PW);
 }
 
 function setURL(name){
@@ -612,7 +612,7 @@ const cred = () => ({pw: ls.get('atlas-pw'), by: ls.get('atlas-by')});
 async function store(op, payload){
   const {pw, by} = cred();
   if (API && payload.forceLocal !== true) {
-    if (!pw) throw new Error('Bitte oben bei „Daten pflegen“ das Passwort eintragen.');
+    if (NEED_PW && !pw) throw new Error('Bitte oben bei „Daten pflegen“ das Passwort eintragen.');
     const j = await post({action: op, ...payload, password: pw, by});
     manual = j.entries || manual;
   } else {
@@ -656,6 +656,7 @@ function openEd(name){
   $('edBy').value = ls.get('atlas-by');
   $('edPw').value = ls.get('atlas-pw');
   $('edCred').hidden = !API;
+  $('edPw').parentElement.hidden = !NEED_PW;
   $('edReset').hidden = !(d && d.man);
   $('edHide').hidden = !d;
   $('edHide').textContent = 'Aus dem Atlas ausblenden'; delete $('edHide').dataset.sure;
@@ -666,7 +667,7 @@ function openEd(name){
 }
 function closeEd(){ $('ov').hidden = true; }
 async function send(op, payload, okMsg){
-  if (API) { ls.set('atlas-pw', $('edPw').value); ls.set('atlas-by', $('edBy').value.trim()); syncCred(); }
+  if (API) { if (NEED_PW) ls.set('atlas-pw', $('edPw').value); ls.set('atlas-by', $('edBy').value.trim()); syncCred(); }
   $('edMsg').textContent = 'Speichere …';
   try { await store(op, payload); $('edMsg').textContent = okMsg; return true; }
   catch (e) { $('edMsg').textContent = 'Nicht gespeichert: ' + e.message; return false; }
@@ -706,7 +707,7 @@ function renderMode(){
     ? `<b>Änderungen werden für alle gespeichert.</b>${local.length ? `<span class="small mut">${local.length} Einträge liegen noch nur in diesem Browser. <a href="#" id="pushL">Jetzt für alle speichern</a></span>` : ''}`
     : `<b>Änderungen werden nur in diesem Browser gespeichert.</b><span class="small mut">Zum Teilen „Daten kopieren“ nutzen. Für alle speichern geht, sobald die Schnittstelle eingerichtet ist (README).</span>`)
     + `<input id="gBy" placeholder="Dein Name" aria-label="Dein Name" maxlength="40" style="flex:0 1 180px">`
-    + (API ? `<input id="gPw" type="password" placeholder="Passwort" aria-label="Passwort" autocomplete="current-password" style="flex:0 1 180px">` : '');
+    + (API && NEED_PW ? `<input id="gPw" type="password" placeholder="Passwort" aria-label="Passwort" autocomplete="current-password" style="flex:0 1 180px">` : '');
   syncCred();
   $('push').hidden = !(API && local.length);
   $('shInfo').textContent = API
@@ -887,7 +888,7 @@ $('jsSave').addEventListener('click', async () => {
   let entries;
   try { entries = JSON.parse($('js').value); if (!Array.isArray(entries)) throw new Error('Es muss eine Liste [ … ] sein.'); }
   catch (e) { msg('jsMsg', 'Kein gültiges JSON: ' + e.message); return; }
-  if (API) ls.set('atlas-pw', $('jsPw').value);
+  if (API && NEED_PW) ls.set('atlas-pw', $('jsPw').value);
   msg('jsMsg', 'Speichere …');
   try { await store('replace', {entries}); msg('jsMsg', `Gespeichert: ${jsData().length} Einträge.`); }
   catch (e) { msg('jsMsg', 'Nicht gespeichert: ' + e.message); }
@@ -906,7 +907,7 @@ document.addEventListener('click', e => {
 // Laden
 const getJSON = (u, opt) => fetch(u, opt).then(r => r.ok ? r.json() : Promise.reject(new Error(u + ': ' + r.status)));
 (async () => {
-  try { API = ((await getJSON('config.json?' + Date.now(), {cache: 'no-store'})).api || '').trim(); } catch (e) {}
+  try { const cfg = await getJSON('config.json?' + Date.now(), {cache: 'no-store'}); API = (cfg.api || '').trim(); NEED_PW = cfg.passwort === true; } catch (e) {}
   try { meta.status = await getJSON('status.json?' + Date.now(), {cache: 'no-store'}); } catch (e) {}
   try { const j = await getJSON('data.json?' + Date.now(), {cache: 'no-store'}); meta = {...meta, updated: j.updated, lists: j.lists || []}; mapsRecs = build(j); }
   catch (e) { $('src').innerHTML = `<p class="mut">data.json konnte nicht geladen werden (${esc(e.message)}).</p>`; }

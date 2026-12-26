@@ -29,7 +29,7 @@ Unten auf der Seite: Takeout-CSV importieren, Text aus Google Maps einfügen, Ba
 Braucht nur ein Google-Konto, kein Cloudflare und keinen GitHub-Token. Die manuellen Einträge landen in einer Google Tabelle, die ihr auch direkt bearbeiten könnt. Änderungen sind für alle sofort sichtbar.
 
 1. **Projekt anlegen:** script.google.com öffnen → *Neues Projekt*. (Sind im Browser mehrere Google-Konten angemeldet, zeigt Google oft „Datei kann derzeit nicht geöffnet werden“ – dann in einem privaten/Inkognito-Fenster nur mit einem Konto anmelden.)
-2. **Code einfügen:** Den Inhalt von `apps-script/Code.gs` komplett hineinkopieren (vorhandenen Code ersetzen). Oben bei `PASSWORT` euer gemeinsames Passwort eintragen. Speichern.
+2. **Code einfügen:** Den Inhalt von `apps-script/Code.gs` komplett hineinkopieren (vorhandenen Code ersetzen). `PASSWORT` leer lassen = jeder mit dem Link darf bearbeiten (Standard). Wer ein Passwort will: dort eintragen und in `config.json` zusätzlich `"passwort": true` setzen. Speichern.
 3. **Einmal einrichten:** Oben in der Funktionsauswahl `einrichten` wählen → *Ausführen* → Berechtigung zulassen (bei „Google hat diese App nicht überprüft“: *Erweitert → Weiter zu …*). Das legt in eurem Drive die Tabelle „Ansagen-Atlas Einträge“ an.
    **Bereitstellen:** *Bereitstellen → Neue Bereitstellung* → Typ (Zahnrad) *Web-App*. „Ausführen als“: **Ich**. „Zugriff“: **Jeder**. → *Bereitstellen*.
 4. **Adresse eintragen:** Die angezeigte Web-App-URL (`https://script.google.com/macros/s/…/exec`) in `config.json` bei `"api"` eintragen und committen.
