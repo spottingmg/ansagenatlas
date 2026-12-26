@@ -558,11 +558,38 @@ async function share(name, btn){
 }
 
 // ---------- Speichern: mit Schnittstelle für alle, sonst nur in diesem Browser ----------
+// Google Apps Script: per JSONP (Skript-Tag) – Browser blockieren POST/fetch dorthin oft.
+const isGAS = () => /script\.google(usercontent)?\.com/.test(API);
+let cbN = 0;
+function jsonp(params){
+  return new Promise((res, rej) => {
+    const name = '__atlas' + (++cbN) + '_' + Date.now();
+    const sc = document.createElement('script');
+    const done = () => { clearTimeout(t); try { delete window[name]; } catch (e) { window[name] = undefined; } sc.remove(); };
+    const t = setTimeout(() => { done(); rej(new Error('Schnittstelle antwortet nicht (Zeitüberschreitung).')); }, 30000);
+    window[name] = d => { done(); res(d); };
+    sc.onerror = () => { done(); rej(new Error('Schnittstelle nicht erreichbar. Adresse aus config.json direkt im Browser öffnen, dort muss {"entries":[…]} stehen.')); };
+    sc.src = API + (API.includes('?') ? '&' : '?') + new URLSearchParams({...params, callback: name, t: Date.now()});
+    document.head.appendChild(sc);
+  });
+}
 async function post(body){
-  // text/plain: funktioniert mit Google Apps Script und Cloudflare ohne CORS-Vorabfrage
+  if (isGAS()) {
+    const send = async b => { const j = await jsonp({payload: JSON.stringify(b)}); if (!j || j.error) throw new Error((j && j.error) || 'Keine Antwort'); return j; };
+    const list = Array.isArray(body.entries) ? body.entries : null;
+    if (!list) return send(body);
+    // in Häppchen, damit die Adresse kurz genug bleibt
+    const chunks = []; let cur = [];
+    const len = arr => encodeURIComponent(JSON.stringify({...body, entries: arr})).length;
+    for (const e of list) { if (cur.length && len(cur.concat([e])) > 5500) { chunks.push(cur); cur = []; } cur.push(e); }
+    chunks.push(cur);
+    let j = null;
+    for (let i = 0; i < chunks.length; i++) j = await send({...body, action: i && body.action === 'replace' ? 'merge' : body.action, entries: chunks[i]});
+    return j;
+  }
   let r;
   try { r = await fetch(API, {method: 'POST', headers: {'Content-Type': 'text/plain;charset=utf-8'}, body: JSON.stringify(body), redirect: 'follow'}); }
-  catch (e) { throw new Error('Schnittstelle nicht erreichbar. Meist ist die Web-App nicht für „Jeder“ freigegeben oder noch nicht autorisiert – Adresse aus config.json direkt im Browser öffnen, dort muss {"entries":[…]} stehen.'); }
+  catch (e) { throw new Error('Schnittstelle nicht erreichbar.'); }
   const j = await r.json().catch(() => ({}));
   if (!r.ok || j.error) throw new Error(j.error || 'Fehler ' + r.status);
   return j;
@@ -869,7 +896,7 @@ const getJSON = (u, opt) => fetch(u, opt).then(r => r.ok ? r.json() : Promise.re
   try { meta.status = await getJSON('status.json?' + Date.now(), {cache: 'no-store'}); } catch (e) {}
   try { const j = await getJSON('data.json?' + Date.now(), {cache: 'no-store'}); meta = {...meta, updated: j.updated, lists: j.lists || []}; mapsRecs = build(j); }
   catch (e) { $('src').innerHTML = `<p class="mut">data.json konnte nicht geladen werden (${esc(e.message)}).</p>`; }
-  try { const m = API ? (await getJSON(API + (API.includes('?') ? '&' : '?') + 't=' + Date.now(), {cache: 'no-store'})).entries : await getJSON('manual.json?' + Date.now(), {cache: 'no-store'}); manual = Array.isArray(m) ? m : []; }
+  try { const m = API ? (isGAS() ? (await jsonp({})).entries : (await getJSON(API + (API.includes('?') ? '&' : '?') + 't=' + Date.now(), {cache: 'no-store'})).entries) : await getJSON('manual.json?' + Date.now(), {cache: 'no-store'}); manual = Array.isArray(m) ? m : []; }
   catch (e) { try { const m = await getJSON('manual.json?' + Date.now()); manual = Array.isArray(m) ? m : []; } catch (e2) {} }
   try { allSt = (await getJSON('stations.json')).map(x => ({name: x[0], lat: x[1], lng: x[2], k: key(x[0])})); } catch (e) {}
   apply(); render(); renderSources(); renderMode();

@@ -18,52 +18,69 @@ const SPK = ['Alisa Palmer', 'Heiko Grauel', 'Alisa Palmer + Heiko Grauel', 'Ali
 const ALT = ['DSA', 'IRIS'];   // dort spricht nie Heiko
 const MAX = 5000;
 
-function doGet() {
-  return antwort_({ entries: lesen_() });
+// Lesen:     GET …/exec                       → {"entries":[…]}
+// Schreiben: GET …/exec?payload=<JSON>         (die Seite nutzt das, weil Browser POST an Apps Script blockieren)
+// Mit &callback=name kommt die Antwort als JSONP (name({...});) – funktioniert ohne CORS.
+function doGet(e) {
+  const p = (e && e.parameter) || {};
+  if (p.payload) {
+    let body;
+    try { body = JSON.parse(p.payload); } catch (err) { return antwort_({ error: 'Ungültige Anfrage' }, p.callback); }
+    return antwort_(verarbeiten_(body), p.callback);
+  }
+  return antwort_({ entries: lesen_() }, p.callback);
 }
 
 function doPost(e) {
   let body;
   try { body = JSON.parse(e.postData.contents); } catch (err) { return antwort_({ error: 'Ungültige Anfrage' }); }
+  return antwort_(verarbeiten_(body));
+}
+
+function verarbeiten_(body) {
   if (!body || body.password !== PASSWORT || PASSWORT === 'HIER-EUER-PASSWORT') {
     Utilities.sleep(800);
-    return antwort_({ error: 'Falsches Passwort' });
+    return { error: 'Falsches Passwort' };
   }
   const von = text_(body.by, 40);
   const lock = LockService.getScriptLock();
-  if (!lock.tryLock(20000)) return antwort_({ error: 'Gerade speichert jemand anderes, bitte nochmal versuchen' });
+  if (!lock.tryLock(20000)) return { error: 'Gerade speichert jemand anderes, bitte nochmal versuchen' };
   try {
     let eintraege = lesen_();
     const ohne = names => eintraege.filter(x => !names.has(schluessel_(x.name)));
     if (body.action === 'upsert' || body.action === 'merge') {
       const liste = body.action === 'upsert' ? [body.entry] : body.entries;
-      if (!Array.isArray(liste) || !liste.length) return antwort_({ error: 'Keine Einträge' });
+      if (!Array.isArray(liste) || !liste.length) return { error: 'Keine Einträge' };
       const neu = new Map();
       liste.slice(0, MAX).forEach(x => { const c = pruefen_(x, von); neu.set(schluessel_(c.name), c); });
       eintraege = ohne(new Set(neu.keys())).concat([...neu.values()]);
     } else if (body.action === 'delete') {
       eintraege = ohne(new Set([schluessel_(body.name)]));
     } else if (body.action === 'replace') {
-      if (!Array.isArray(body.entries)) return antwort_({ error: 'entries muss eine Liste sein' });
+      if (!Array.isArray(body.entries)) return { error: 'entries muss eine Liste sein' };
       const neu = new Map();
       body.entries.slice(0, MAX).forEach(x => { const c = pruefen_(x, von, true); neu.set(schluessel_(c.name), c); });
       eintraege = [...neu.values()];
     } else {
-      return antwort_({ error: 'Unbekannte Aktion' });
+      return { error: 'Unbekannte Aktion' };
     }
     eintraege.sort((a, b) => a.name.localeCompare(b.name, 'de'));
     schreiben_(eintraege);
-    return antwort_({ entries: eintraege });
+    return { entries: eintraege };
   } catch (err) {
-    return antwort_({ error: String(err && err.message || err) });
+    return { error: String(err && err.message || err) };
   } finally {
     lock.releaseLock();
   }
 }
 
 // ---------- Hilfsfunktionen ----------
-function antwort_(obj) {
-  return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
+function antwort_(obj, callback) {
+  const json = JSON.stringify(obj);
+  if (callback && /^[A-Za-z_$][\w$.]{0,60}$/.test(callback)) {
+    return ContentService.createTextOutput(callback + '(' + json + ');').setMimeType(ContentService.MimeType.JAVASCRIPT);
+  }
+  return ContentService.createTextOutput(json).setMimeType(ContentService.MimeType.JSON);
 }
 function text_(v, n) {
   return String(v == null ? '' : v).replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, n);
