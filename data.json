@@ -9595,13 +9595,6 @@
      "lng": 8.494207399999999
     },
     {
-     "name": "Magdeburg Südost",
-     "note": "",
-     "address": "",
-     "lat": 52.0704566,
-     "lng": 11.6695864
-    },
-    {
      "name": "Gau-Algesheim, Bahnhof",
      "note": "",
      "address": "",
@@ -10356,5 +10349,5 @@
    ]
   }
  ],
- "updated": "2026-12-27T00:41:07Z"
+ "updated": "2026-12-27T14:30:04Z"
 }
