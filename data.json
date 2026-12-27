@@ -8601,13 +8601,6 @@
      "lng": 12.9843151
     },
     {
-     "name": "Pirschheide",
-     "note": "",
-     "address": "",
-     "lat": 52.3723282,
-     "lng": 13.0110385
-    },
-    {
      "name": "Dreieich-Götzenhain",
      "note": "",
      "address": "",
@@ -9150,8 +9143,8 @@
      "name": "Langwedel",
      "note": "Premium",
      "address": "",
-     "lat": 52.977782299999994,
-     "lng": 9.19558
+     "lat": 52.977705699999994,
+     "lng": 9.1950579
     },
     {
      "name": "Friedrichstal St-Riquier-Platz",
@@ -10363,5 +10356,5 @@
    ]
   }
  ],
- "updated": "2026-12-26T22:21:21Z"
+ "updated": "2026-12-27T00:41:07Z"
 }
