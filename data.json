@@ -2168,6 +2168,20 @@
    "speaker": "Alisa Palmer",
    "places": [
     {
+     "name": "Weißenburg Bahnhof",
+     "note": "Premium",
+     "address": "91781 Weissenburg in Bayern",
+     "lat": 49.02962,
+     "lng": 10.965718599999999
+    },
+    {
+     "name": "Walkenried Bahnhof",
+     "note": "",
+     "address": "",
+     "lat": 51.5847919,
+     "lng": 10.6093792
+    },
+    {
      "name": "Heilsbronn",
      "note": "",
      "address": "91560 Heilsbronn",
@@ -10349,5 +10363,5 @@
    ]
   }
  ],
- "updated": "2026-12-27T19:41:55Z"
+ "updated": "2026-12-27T23:47:41Z"
 }
