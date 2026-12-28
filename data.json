@@ -2168,6 +2168,118 @@
    "speaker": "Alisa Palmer",
    "places": [
     {
+     "name": "Rednitzhembach",
+     "note": "",
+     "address": "91126 Rednitzhembach",
+     "lat": 49.3041274,
+     "lng": 11.063543
+    },
+    {
+     "name": "Kersbach",
+     "note": "",
+     "address": "",
+     "lat": 49.686702499999996,
+     "lng": 11.060829199999999
+    },
+    {
+     "name": "Eggolsheim",
+     "note": "",
+     "address": "91330 Eggolsheim",
+     "lat": 49.774484799999996,
+     "lng": 11.0371131
+    },
+    {
+     "name": "Mühlstetten",
+     "note": "",
+     "address": "Mühlstetten, 91187 Röttenbach",
+     "lat": 49.151579299999995,
+     "lng": 11.0080869
+    },
+    {
+     "name": "Buttenheim",
+     "note": "",
+     "address": "96146 Altendorf",
+     "lat": 49.7997175,
+     "lng": 11.013639399999999
+    },
+    {
+     "name": "Solnhofen",
+     "note": "",
+     "address": "91807 Solnhofen",
+     "lat": 48.891987,
+     "lng": 10.993983
+    },
+    {
+     "name": "Georgensgmünd",
+     "note": "Premium",
+     "address": "Friedrichsgmünd, 91166 Georgensgmünd",
+     "lat": 49.1841477,
+     "lng": 11.016515199999999
+    },
+    {
+     "name": "Seligenstadt (b Würzburg)",
+     "note": "",
+     "address": "",
+     "lat": 49.8544171,
+     "lng": 10.1028085
+    },
+    {
+     "name": "Reichelsdorfer Keller",
+     "note": "",
+     "address": "Süd, 90453 Nuremberg",
+     "lat": 49.368136199999995,
+     "lng": 11.040213699999999
+    },
+    {
+     "name": "Pappenheim",
+     "note": "",
+     "address": "91788 Pappenheim",
+     "lat": 48.926816699999996,
+     "lng": 10.9640168
+    },
+    {
+     "name": "Lohr Bahnhof",
+     "note": "Premium",
+     "address": "97816 Lohr a. Main",
+     "lat": 50.0040808,
+     "lng": 9.5808415
+    },
+    {
+     "name": "Tauberfeld",
+     "note": "",
+     "address": "85114 Buxheim",
+     "lat": 48.8193738,
+     "lng": 11.2757492
+    },
+    {
+     "name": "Marktbreit",
+     "note": "",
+     "address": "97340 Marktbreit",
+     "lat": 49.6640571,
+     "lng": 10.1460432
+    },
+    {
+     "name": "Ochsenfurt",
+     "note": "",
+     "address": "97199 Ochsenfurt",
+     "lat": 49.6632726,
+     "lng": 10.071573899999999
+    },
+    {
+     "name": "Winterhausen",
+     "note": "",
+     "address": "Hintere G. 7, 97286 Winterhausen",
+     "lat": 49.709063099999995,
+     "lng": 10.0114526
+    },
+    {
+     "name": "Süd",
+     "note": "Im Bau",
+     "address": "Sanderau, 97072 Würzburg",
+     "lat": 49.7884998,
+     "lng": 9.9439049
+    },
+    {
      "name": "Weißenburg Bahnhof",
      "note": "Premium",
      "address": "91781 Weissenburg in Bayern",
@@ -10067,6 +10179,13 @@
    "speaker": "Alisa Palmer (nur Abfertigung/Zugbetrieb)",
    "places": [
     {
+     "name": "Ingolstadt North",
+     "note": "Nur Zugdurchfahrten",
+     "address": "Nordwest, 85256 Vierkirchen",
+     "lat": 48.773295499999996,
+     "lng": 11.431995299999999
+    },
+    {
      "name": "Bergedorf",
      "note": "Nur Zugdurchfahten (2. Teil Petra TTS)",
      "address": "21029 Bergedorf",
@@ -10363,5 +10482,5 @@
    ]
   }
  ],
- "updated": "2026-12-27T23:47:41Z"
+ "updated": "2026-12-28T16:38:20Z"
 }
