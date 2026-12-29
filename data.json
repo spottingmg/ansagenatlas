@@ -2311,8 +2311,8 @@
      "name": "Bahnhof Niederdreisbach",
      "note": "",
      "address": "",
-     "lat": 50.755790999999995,
-     "lng": 7.9220127
+     "lat": 50.755843,
+     "lng": 7.922036899999999
     },
     {
      "name": "Bürstadt (Ried)",
@@ -3900,8 +3900,8 @@
      "name": "Steinhagen(Westf) Bahnhof Bielefelder Straße",
      "note": "",
      "address": "",
-     "lat": 52.011441399999995,
-     "lng": 8.436248899999999
+     "lat": 52.011420799999996,
+     "lng": 8.4362409
     },
     {
      "name": "Scharmede",
@@ -5496,8 +5496,8 @@
      "name": "Vechelde, Bahnhof",
      "note": "Mit Zugbetrieb über DSA+",
      "address": "38159 Vechelde",
-     "lat": 52.257661999999996,
-     "lng": 10.3590857
+     "lat": 52.2572683,
+     "lng": 10.359691999999999
     },
     {
      "name": "Pfronten-Steinach",
@@ -8709,8 +8709,8 @@
      "name": "Vlotho Bahnhof",
      "note": "",
      "address": "",
-     "lat": 52.1719947,
-     "lng": 8.8641432
+     "lat": 52.1714238,
+     "lng": 8.8640094
     },
     {
      "name": "Caputh-Schwielowsee",
@@ -10482,5 +10482,5 @@
    ]
   }
  ],
- "updated": "2026-12-29T08:17:58Z"
+ "updated": "2026-12-29T17:12:31Z"
 }
