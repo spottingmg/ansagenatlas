@@ -3718,8 +3718,8 @@
      "name": "Rathaus",
      "note": "",
      "address": "",
-     "lat": 51.772904999999994,
-     "lng": 9.3822858
+     "lat": 51.7728646,
+     "lng": 9.3822903
     },
     {
      "name": "Hövelriege",
@@ -7022,8 +7022,8 @@
      "name": "Bremerhaven-Lehe",
      "note": "Premium",
      "address": "Bürgermeister-Kirschbaum-Platz 7, 27580 Bremerhaven",
-     "lat": 53.5663919,
-     "lng": 8.6007835
+     "lat": 53.566401199999994,
+     "lng": 8.600789899999999
     },
     {
      "name": "Weiterstadt",
@@ -7617,8 +7617,8 @@
      "name": "Soltau",
      "note": "Premium",
      "address": "",
-     "lat": 52.982974999999996,
-     "lng": 9.8314513
+     "lat": 52.983239999999995,
+     "lng": 9.83136
     },
     {
      "name": "Blankenburg (Harz)",
@@ -10482,5 +10482,5 @@
    ]
   }
  ],
- "updated": "2026-12-28T16:38:20Z"
+ "updated": "2026-12-29T08:17:58Z"
 }
