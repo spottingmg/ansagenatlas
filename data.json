@@ -2227,8 +2227,8 @@
      "name": "Seligenstadt (b Würzburg)",
      "note": "",
      "address": "",
-     "lat": 49.8544171,
-     "lng": 10.1028085
+     "lat": 49.8544158,
+     "lng": 10.1028092
     },
     {
      "name": "Reichelsdorfer Keller",
@@ -10496,5 +10496,5 @@
    ]
   }
  ],
- "updated": "2026-12-31T16:21:50Z"
+ "updated": "2026-12-31T22:39:28Z"
 }
