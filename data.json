@@ -2168,6 +2168,13 @@
    "speaker": "Alisa Palmer",
    "places": [
     {
+     "name": "Lambrecht (Pfalz)",
+     "note": "Premium",
+     "address": "67466 Lambrecht",
+     "lat": 49.3730677,
+     "lng": 8.0743963
+    },
+    {
      "name": "Rednitzhembach",
      "note": "",
      "address": "91126 Rednitzhembach",
@@ -2178,8 +2185,8 @@
      "name": "Kersbach",
      "note": "",
      "address": "",
-     "lat": 49.686702499999996,
-     "lng": 11.060829199999999
+     "lat": 49.6867017,
+     "lng": 11.0608291
     },
     {
      "name": "Eggolsheim",
@@ -2787,8 +2794,8 @@
      "name": "Bordesholm",
      "note": "",
      "address": "24582 Bordesholm",
-     "lat": 54.1744625,
-     "lng": 10.043670599999999
+     "lat": 54.1744833,
+     "lng": 10.0436107
     },
     {
      "name": "Amstetten (Württ)",
@@ -3074,8 +3081,8 @@
      "name": "Vöhrum",
      "note": "",
      "address": "Vöhrum, 31228 Peine",
-     "lat": 52.3357355,
-     "lng": 10.1681366
+     "lat": 52.3357339,
+     "lng": 10.1681393
     },
     {
      "name": "Lage (Lippe)",
@@ -4166,8 +4173,8 @@
      "name": "Langenau",
      "note": "Premium",
      "address": "",
-     "lat": 48.493406199999995,
-     "lng": 10.1259192
+     "lat": 48.4934089,
+     "lng": 10.125874
     },
     {
      "name": "Limbach (b Homburg,Saar)",
@@ -10489,5 +10496,5 @@
    ]
   }
  ],
- "updated": "2026-12-31T07:55:36Z"
+ "updated": "2026-12-31T16:21:50Z"
 }
