@@ -3984,8 +3984,8 @@
      "name": "Halle (Westf) OWL-Arena",
      "note": "",
      "address": "",
-     "lat": 52.061780999999996,
-     "lng": 8.343369599999999
+     "lat": 52.061862299999994,
+     "lng": 8.3431106
     },
     {
      "name": "Goch",
@@ -6518,8 +6518,8 @@
      "name": "Klitten",
      "note": "",
      "address": "",
-     "lat": 51.3489478,
-     "lng": 14.5886508
+     "lat": 51.3487988,
+     "lng": 14.5893988
     },
     {
      "name": "Uhyst",
@@ -9486,8 +9486,8 @@
      "name": "Rügendamm",
      "note": "",
      "address": "",
-     "lat": 54.3053209,
-     "lng": 13.1075214
+     "lat": 54.3056206,
+     "lng": 13.1069511
     },
     {
      "name": "Trechtingshausen",
@@ -10179,6 +10179,13 @@
    "speaker": "Alisa Palmer (nur Abfertigung/Zugbetrieb)",
    "places": [
     {
+     "name": "Langenhagen Mitte",
+     "note": "Nur Zugdurchfahrten",
+     "address": "",
+     "lat": 52.4405346,
+     "lng": 9.726023399999999
+    },
+    {
      "name": "Ingolstadt North",
      "note": "Nur Zugdurchfahrten",
      "address": "Nordwest, 85256 Vierkirchen",
@@ -10482,5 +10489,5 @@
    ]
   }
  ],
- "updated": "2026-12-29T17:12:31Z"
+ "updated": "2026-12-31T01:00:31Z"
 }
