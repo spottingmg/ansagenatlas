@@ -6329,8 +6329,8 @@
      "name": "Dedenhausen",
      "note": "",
      "address": "31311 Uetze",
-     "lat": 52.432235399999996,
-     "lng": 10.2390916
+     "lat": 52.432154,
+     "lng": 10.2383052
     },
     {
      "name": "Wemmetsweiler Rathaus",
@@ -8646,8 +8646,8 @@
      "name": "Suchsdorf",
      "note": "",
      "address": "",
-     "lat": 54.349423599999994,
-     "lng": 10.0910931
+     "lat": 54.3496363,
+     "lng": 10.0909376
     },
     {
      "name": "Kronshagen",
@@ -8800,8 +8800,8 @@
      "name": "Felde",
      "note": "",
      "address": "",
-     "lat": 54.3099547,
-     "lng": 9.9471148
+     "lat": 54.3099548,
+     "lng": 9.9470868
     },
     {
      "name": "Süderdeich",
@@ -9157,8 +9157,8 @@
      "name": "Hesseln",
      "note": "",
      "address": "",
-     "lat": 52.0684408,
-     "lng": 8.3120192
+     "lat": 52.0684417,
+     "lng": 8.3120139
     },
     {
      "name": "Gladbeck-Zweckel",
@@ -10489,5 +10489,5 @@
    ]
   }
  ],
- "updated": "2026-12-31T01:00:31Z"
+ "updated": "2026-12-31T07:55:36Z"
 }
