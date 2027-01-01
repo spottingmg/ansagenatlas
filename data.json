@@ -3907,8 +3907,8 @@
      "name": "Steinhagen(Westf) Bahnhof Bielefelder Straße",
      "note": "",
      "address": "",
-     "lat": 52.011420799999996,
-     "lng": 8.4362409
+     "lat": 52.011415199999995,
+     "lng": 8.436246299999999
     },
     {
      "name": "Scharmede",
@@ -4845,8 +4845,8 @@
      "name": "Paderborn Nord",
      "note": "",
      "address": "33102 Paderborn",
-     "lat": 51.7281755,
-     "lng": 8.758967499999999
+     "lat": 51.728425599999994,
+     "lng": 8.7583062
     },
     {
      "name": "Kasseler Tor",
@@ -5209,8 +5209,8 @@
      "name": "Rethen(Leine)",
      "note": "Nur Taster-Ansage",
      "address": "30880 Laatzen",
-     "lat": 52.286139999999996,
-     "lng": 9.819749999999999
+     "lat": 52.285216399999996,
+     "lng": 9.8203845
     },
     {
      "name": "Isernhagen",
@@ -6112,7 +6112,7 @@
      "name": "Steinheim(Westf) Bahnhof",
      "note": "",
      "address": "",
-     "lat": 51.868346599999995,
+     "lat": 51.8683462,
      "lng": 9.088380299999999
     },
     {
@@ -8884,8 +8884,8 @@
      "name": "Schierbrok",
      "note": "",
      "address": "",
-     "lat": 53.085055499999996,
-     "lng": 8.5785044
+     "lat": 53.0850516,
+     "lng": 8.5785401
     },
     {
      "name": "Dodendorf",
@@ -10496,5 +10496,5 @@
    ]
   }
  ],
- "updated": "2027-01-01T12:44:26Z"
+ "updated": "2027-01-01T20:50:45Z"
 }
