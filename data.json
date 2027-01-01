@@ -5552,8 +5552,8 @@
      "name": "Bad Harzburg Bahnhof",
      "note": "Premium",
      "address": "38667 Bad Harzburg",
-     "lat": 51.888251399999994,
-     "lng": 10.5544054
+     "lat": 51.887884299999996,
+     "lng": 10.5551362
     },
     {
      "name": "Hochstadt-Marktzeuln",
@@ -10496,5 +10496,5 @@
    ]
   }
  ],
- "updated": "2026-12-31T22:39:28Z"
+ "updated": "2027-01-01T03:46:35Z"
 }
