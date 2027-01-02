@@ -2168,6 +2168,13 @@
    "speaker": "Alisa Palmer",
    "places": [
     {
+     "name": "Kaub",
+     "note": "",
+     "address": "Bahnstraße 1, 56349 Kaub",
+     "lat": 50.083600999999994,
+     "lng": 7.7684633
+    },
+    {
      "name": "Winterberg, Bahnhof",
      "note": "",
      "address": "Bahnhofstraße 12, 59955 Winterberg",
@@ -2516,13 +2523,6 @@
      "address": "56112 Lahnstein",
      "lat": 50.316593,
      "lng": 7.599929899999999
-    },
-    {
-     "name": "Kaub",
-     "note": "Mit und ohne Premium",
-     "address": "Bahnstraße 1, 56349 Kaub",
-     "lat": 50.083600999999994,
-     "lng": 7.7684633
     },
     {
      "name": "Oberlahnstein",
@@ -5237,8 +5237,8 @@
      "name": "Hannover-Bornum",
      "note": "",
      "address": "",
-     "lat": 52.3505082,
-     "lng": 9.6800772
+     "lat": 52.350522899999994,
+     "lng": 9.6800604
     },
     {
      "name": "Hämelerwald",
@@ -10510,5 +10510,5 @@
    ]
   }
  ],
- "updated": "2027-01-02T01:58:10Z"
+ "updated": "2027-01-02T09:03:21Z"
 }
