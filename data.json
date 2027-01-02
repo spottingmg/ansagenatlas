@@ -2168,6 +2168,20 @@
    "speaker": "Alisa Palmer",
    "places": [
     {
+     "name": "Winterberg, Bahnhof",
+     "note": "",
+     "address": "Bahnhofstraße 12, 59955 Winterberg",
+     "lat": 51.1985757,
+     "lng": 8.532579499999999
+    },
+    {
+     "name": "Nürnberg Nordost",
+     "note": "",
+     "address": "",
+     "lat": 49.473864999999996,
+     "lng": 11.1057391
+    },
+    {
      "name": "Lambrecht (Pfalz)",
      "note": "Premium",
      "address": "67466 Lambrecht",
@@ -6105,8 +6119,8 @@
      "name": "Schieder",
      "note": "",
      "address": "",
-     "lat": 51.922289,
-     "lng": 9.151629999999999
+     "lat": 51.9222125,
+     "lng": 9.1528716
     },
     {
      "name": "Steinheim(Westf) Bahnhof",
@@ -10496,5 +10510,5 @@
    ]
   }
  ],
- "updated": "2027-01-01T20:50:45Z"
+ "updated": "2027-01-02T01:58:10Z"
 }
